@@ -59,6 +59,11 @@ svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-widt
 .zaehler { background: var(--platte); border-radius: 18px; padding: 14px; } .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .zaehler .gross { font-size: 34px; margin: 4px 0 10px; }
 
+/* Zuckerwürfel */
+.wuerfelreihe { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; } .wuerfel { min-height: 62px; display: grid; justify-items: center; align-content: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--leise); transition: transform .3s var(--druck); border-radius: 12px; }
+.wuerfel svg { width: 100%; max-width: 46px; } .wuerfel:active { transform: scale(.82); } .wuerfel.heute { color: var(--text); } .wuerfel.heute span { border-bottom: 3px solid var(--butter); }
+.zuckerknoepfe { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; } .zuckerknoepfe .kn { padding: 0 10px; line-height: 1.15; }
+
 /* Poster-Reihen */
 .reihe { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--rand); padding: 12px var(--rand) 4px; scrollbar-width: none; }
 .poster { flex: none; width: 172px; scroll-snap-align: start; border-radius: 18px; overflow: hidden; color: var(--dunkel); position: relative; transition: transform .3s var(--druck); display: flex; flex-direction: column; }

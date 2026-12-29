@@ -13,7 +13,7 @@ const zitat = () => QUOTES_365[(jahrestag() - 1) % QUOTES_365.length];
 function leer() {
   return { ziel: { kcal: 2100, p: 150, c: 200, f: 65, wasser: 3000, schritte: 10000, kg: 73 }, gewichte: [], wasser: {}, schritte: {},
     saetze: {}, cardio: {}, verlauf: {}, workouts: {}, alteTrainings: 0, notizen: {}, tausch: {}, tagebuch: {}, artikel: {}, boxen: [], plan: [], wagen: {}, eigene: [],
-    buch: [], vorrat: {}, produkte: {}, preise: {}, markt: 'rewe', bio: false, zitatTag: '', pause: true, health: '' };
+    zucker: {}, buch: [], vorrat: {}, produkte: {}, preise: {}, markt: 'rewe', bio: false, zitatTag: '', pause: true, health: '' };
 }
 function laden() {
   const d = leer(); let roh = null, alt = null;
@@ -99,8 +99,19 @@ function wertung(q, name) {
 }
 const suche = (liste, q, n = 8, min = .7) => liste.map(x => [wertung(q, x.name + ' ' + (x.marke || '')), x]).filter(x => x[0] >= min).sort((a, b) => b[0] - a[0] || a[1].name.length - b[1].name.length).slice(0, n).map(x => x[1]);
 
+/* ---------- Ohne Zucker ---------- */
+/* S.zucker[Tag] = 'frei' oder 'doch'. Heute darf noch offen sein, ohne dass die Serie reißt. */
+const ZUCKER_ZIELE = [3, 7, 14, 21, 30, 50, 75, 100, 150, 200, 365];
+function zuckerSerie() { let n = 0, o = S.zucker[tag()] ? 0 : -1; while (S.zucker[tag(o)] === 'frei') { n++; o--; } return n; }
+function zuckerRekord() { let m = 0, n = 0, v = ''; Object.keys(S.zucker).filter(d => S.zucker[d] === 'frei').sort().forEach(d => { n = v && tag(1, v) === d ? n + 1 : 1; v = d; m = Math.max(m, n); }); return m; }
+const SUESS = /\bcola\b|schoko|gummib|eistee|energydrink|limo|fanta|sprite|nuss nougat|nutella|marmelade|honig|keks|kuchen|\beis\b|croissant|milchreis|fruchtjoghurt|radler|saft|schorle|waffel|germknodel|crepes|pudding|ketchup|cornflakes|donut|bonbon/;
+function suessHeute(d = tag()) { return [...new Set((S.tagebuch[d] || []).filter(e => { const n = norm(e.name); return SUESS.test(n) && !/zuckerfrei|ohne zucker|zuckerarm|\bzero\b|light|protein|ungesusst/.test(n); }).map(e => e.name))]; }
+
 /* ---------- Mensa ---------- */
-let MENSA = { tage: {} };
+let MENSA = { tage: {}, archiv: {} };
+/* Schlüssel: '2026-10-14' = Rotenbühl, 'a:2026-10-14' = Archiv Alt-Saarbrücken */
+const mensaTag = k => (k.startsWith('a:') ? (MENSA.archiv || {})[k.slice(2)] : (MENSA.tage || {})[k]) || [];
+function mensaArchiv(q, n, min) { const l = (o, v) => Object.entries(o || {}).flatMap(([d, g]) => g.map((x, i) => ({ name: x.n, k: v + d, d, i }))).sort((a, b) => a.d < b.d ? 1 : -1), eins = a => { const s = new Set(); return a.filter(x => !s.has(x.name) && s.add(x.name)).slice(0, n); }; return { crb: eins(suche(l(MENSA.tage, ''), q, 60, min)), alt: eins(suche(l(MENSA.archiv, 'a:'), q, 60, min)) }; }
 async function mensaLaden() { try { const r = await fetch('data/mensa.json', { cache: 'no-cache' }); if (r.ok) MENSA = await r.json(); } catch (e) {} }
 const FUELL = /\b(mit|und|in|an|auf|dazu|aus|der|die|das|vom|von|zu|oder|vegan|klimateller|mensavital|biologischem|biologischer|anbau|hausgemachte?r?|art)\b/g;
 const NEBEN = /^(gebacken|gebraten|paniert|uberbacken|marinier|gemuse$|kraut|kase$|sosse|sahne|natur|scharf|bunt|frisch|vegan|veget|gerieben|grun|knoblauch|backteig|tempura|wiener|ungarisch|rumanisch|indisch)/;
@@ -172,7 +183,7 @@ function offProdukt(p) {
   const n = p.nutriments || {}, kcal = n['energy-kcal_100g'] ?? (n['energy_100g'] ? n['energy_100g'] / 4.184 : undefined); if (kcal === undefined) return null;
   const marke = Array.isArray(p.brands) ? p.brands[0] : (p.brands || '').split(',')[0], name = p.product_name_de || p.product_name; if (!name) return null;
   const g = +p.serving_quantity || 100;
-  return { id: 'b:' + p.code, code: String(p.code), name: (marke && !norm(name).includes(norm(marke)) ? marke + ' ' : '') + name, kcal: Math.round(kcal), p: +n.proteins_100g || 0, c: +n.carbohydrates_100g || 0, f: +n.fat_100g || 0, g, portion: +p.serving_quantity ? '1 Portion' : '100 g', packung: +p.product_quantity || undefined };
+  return { id: 'b:' + p.code, code: String(p.code), name: (marke && !norm(name).includes(norm(marke)) ? marke + ' ' : '') + name, kcal: Math.round(kcal), p: +n.proteins_100g || 0, c: +n.carbohydrates_100g || 0, f: +n.fat_100g || 0, zucker: n.sugars_100g === undefined ? undefined : +n.sugars_100g, g, portion: +p.serving_quantity ? '1 Portion' : '100 g', packung: +p.product_quantity || undefined };
 }
 async function offHolen(url) { const c = new AbortController(), t = setTimeout(() => c.abort(), 12000); try { const r = await fetch(url, { signal: c.signal }); if (r.status === 404) return {}; if (!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(t); } }
 async function offCode(code) { const j = await offHolen(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=${offFelder}`); return j.product ? offProdukt({ code, ...j.product }) : null; }
