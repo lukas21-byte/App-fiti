@@ -2,6 +2,7 @@
 const ICONS = {
   heute: '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>', training: '<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>', kueche: '<rect x="3" y="4" width="8" height="13" rx="2"/><rect x="13" y="4" width="8" height="13" rx="2"/><path d="M7 17v3M17 17v3"/>',
   essen: '<path d="M7 3v7a3 3 0 0 0 3-3V3M4 3v4a3 3 0 0 0 3 3v11M18 3c-3 2-4 5-4 9h4zM18 12v9"/>', bro: '<circle cx="12" cy="6" r="3.5"/><path d="M4 21c0-7 3-10 8-10s8 3 8 10z"/>',
+  wuerfel: '<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', haken: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', rad: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.3"/><circle cx="8" cy="17" r="2.3"/>',
   scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9v6M12 9v6M16 9v6"/>', tausch: '<path d="M4 8h14l-3-3M20 16H6l3 3"/>', uhr: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', links: '<path d="m15 5-7 7 7 7"/>', rechts: '<path d="m9 5 7 7-7 7"/>', teilen: '<path d="M12 15V4M8 7.5 12 4l4 3.5M5 12v7h14v-7"/>', info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11.5V16M12 8v.1"/>', muell: '<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>'
 };
@@ -41,7 +42,7 @@ function boxenReihe() {
   if (!S.boxen.length) return '';
   return `<div class="reihe">${S.boxen.map(b => { const r = REZEPTE.find(x => x.id === b.r), rest = boxTage(r) - Math.round((new Date(tag()) - new Date(b.d)) / 864e5); return `<button class="poster${hellText(r.farbe)}" style="background:${r.farbe}" ${dazu('box', b.id)}><img src="${korbBild(r)}" alt=""><span class="marke">${b.n} ${b.n === 1 ? 'Box' : 'Boxen'}</span><span class="text"><h3>${esc(r.name)}</h3><span class="werte">${rest < 0 ? 'Zu alt, besser weg' : rest === 0 ? 'Heute essen' : `Noch ${rest} ${rest === 1 ? 'Tag' : 'Tage'} gut`}</span></span></button>`; }).join('')}</div>`;
 }
-const mensaZeile = (g, i, d) => { const n = mensaSchaetzung(g.n), b = (g.b || []).map(beilageZu).filter(Boolean), k = n ? n.kcal + (n.extra ? b.reduce((s, x) => s + x.kcal, 0) : 0) : 0; return `<button class="eintrag" ${dazu('mensaPlan', d + '|' + i)}><span class="fuell"><b>${esc(g.n)}</b><small>${esc([g.l, ...(g.b || [])].filter(Boolean).join(', '))}</small></span><span class="kcal z">${k ? 'ca. ' + zahl(k) : 'öffnen'}</span></button>`; };
+const mensaZeile = (g, i, d) => { const n = mensaSchaetzung(g.n), b = beilagenVon(g), k = n ? n.kcal + (n.extra ? b.reduce((s, x) => s + x.kcal, 0) : 0) : 0; return `<button class="eintrag" ${dazu('mensaPlan', d + '|' + i)}><span class="fuell"><b>${esc(g.n)}</b><small>${esc([g.l, ...(g.b || [])].filter(Boolean).join(', '))}</small></span><span class="kcal z">${k ? 'ca. ' + zahl(k) : 'öffnen'}</span></button>`; };
 
 /* ---------- Seiten ---------- */
 const SEITEN = {
@@ -53,6 +54,7 @@ const SEITEN = {
     <button class="kn" ${dazu('los')}>${fertig ? 'Training ansehen' : gym ? (f.ok ? `Weiter bei ${f.ok} von ${f.n}` : 'Training starten') : 'Plan ansehen'}</button></section>
     ${p.type === 'strength' ? `<div class="block"><h2>Deine Sätze heute</h2><div class="liste ab">${p.exercises.map(ex => { const c = ex.mode === 'cardio', st = c ? [{ ok: S.cardio[cardioKey(di, ex)] }] : saetze(di, ex); return `<button class="eintrag" ${dazu('zuUebung', ex.id)}><span class="fuell"><b>${esc(exName(ex))}</b><small class="z">${c ? ex.targetMin + ' Minuten' : ex.mode === 'time' ? `${st.length} × ${st[0].sek} Sekunden` : `${st.length} × ${esc(ex.reps)} mit ${zahl(st[0].kg, 1)} kg`}</small></span><span class="punkte">${st.map(x => `<i class="${x.ok ? 'ok' : ''}"></i>`).join('')}</span></button>`; }).join('')}</div></div>` : ''}
     <div class="block"><div class="messer"><div><div class="gross" style="font-size:64px">${zahl(Math.abs(rest))}</div><div class="leise">kcal ${rest >= 0 ? 'übrig' : 'über dem Ziel'}</div></div><button class="kn haupt" ${dazu('suche', slotJetzt())}>${ic('plus')}Essen</button></div><div class="ab">${balken(s.kcal, S.ziel.kcal)}</div>${makros(s)}</div>
+    ${zuckerKarte()}
     <div class="block duo">${zaehler()}</div>
     ${S.boxen.length ? `<div class="block"><h2>Boxen im Kühlschrank</h2></div>${boxenReihe()}` : ''}
     ${m && m.length ? `<div class="block"><h2>Heute in der Mensa</h2><p class="leise klein" style="margin-top:6px">Campus Rotenbühl, Kalorien geschätzt</p><div class="liste ab">${m.map((g, i) => mensaZeile(g, i, tag())).join('')}</div></div>` : ''}
@@ -124,6 +126,26 @@ const KUECHE = {
 };
 function makros(s) { return `<div class="makros z klein leise"><div><b style="color:var(--text)">${zahl(s.p)} / ${S.ziel.p} g</b>${balken(s.p, S.ziel.p, 'p')}Protein</div><div><b style="color:var(--text)">${zahl(s.c)} / ${S.ziel.c} g</b>${balken(s.c, S.ziel.c, 'c')}Carbs</div><div><b style="color:var(--text)">${zahl(s.f)} / ${S.ziel.f} g</b>${balken(s.f, S.ziel.f, 'f')}Fett</div></div>`; }
 function zaehler(d = tag()) { return `<div class="zaehler"><b>Wasser</b><div class="gross z">${zahl((S.wasser[d] || 0) / 1000, 2)} l</div>${balken(S.wasser[d] || 0, S.ziel.wasser, 'c')}<div class="zwischen ab"><button class="rund" style="background:var(--hell)" ${dazu('wasser', d + '|-250')} aria-label="250 ml weniger">${ic('minus')}</button><button class="rund" style="background:var(--himmel);color:var(--dunkel)" ${dazu('wasser', d + '|250')} aria-label="250 ml mehr">${ic('plus')}</button></div></div><div class="zaehler"><b>Schritte</b><div class="gross z">${zahl(S.schritte[d] || 0)}</div>${balken(S.schritte[d] || 0, S.ziel.schritte, 'f')}<button class="kn flach breit ab" ${dazu('schritte', d)}>Eintragen</button></div>`; }
+function wuerfel(d) {
+  const z = S.zucker[d], n = datum(d, { weekday: 'long', day: 'numeric', month: 'long' }), f = z === 'frei' ? ['#6FE3A5', '#3FB87A', '#2C9560'] : z === 'doch' ? ['#FF6B4A', '#D94B2C', '#B23A1F'] : ['#1D5860', '#14434A', '#103A40'];
+  return `<button class="wuerfel ${d === tag() ? 'heute' : ''}" ${dazu('zuckerTag', d)} aria-label="${n}: ${z === 'frei' ? 'ohne Zucker' : z === 'doch' ? 'Zucker gegessen' : 'nicht eingetragen'}. Antippen zum Ändern"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 2 37 11 20 20 3 11Z" fill="${f[0]}"/><path d="M3 11 20 20V40L3 31Z" fill="${f[1]}"/><path d="M37 11 20 20V40L37 31Z" fill="${f[2]}"/>${z === 'frei' ? '<path d="m13 11 5 3.5 9-7" fill="none" stroke="#0A2226" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' : z === 'doch' ? '<path d="m15 8 10 6M25 8 15 14" stroke="#0A2226" stroke-width="3" stroke-linecap="round"/>' : ''}</svg><span>${datum(d, { weekday: 'short' }).slice(0, 2)}</span></button>`;
+}
+function zuckerKarte() {
+  const s = zuckerSerie(), h = S.zucker[tag()], nx = ZUCKER_ZIELE.find(z => z > s), sues = suessHeute(), hat = Object.keys(S.zucker).length;
+  return `<div class="block" id="zucker"><div class="zwischen"><h2>Ohne Zucker</h2><button class="rund" ${dazu('zuckerInfo')} aria-label="Zucker-Verlauf">${ic('wuerfel')}</button></div>
+  <div class="zeile ab" style="align-items:flex-end"><span class="gross z" style="font-size:64px">${s}</span><span class="leise" style="padding-bottom:9px">${s === 1 ? 'Tag' : 'Tage'} am Stück${s && nx ? `<br>noch ${nx - s} bis ${nx}` : ''}</span></div>
+  <div class="wuerfelreihe">${[-6, -5, -4, -3, -2, -1, 0].map(o => wuerfel(tag(o))).join('')}</div>
+  ${h ? `<p class="ab">${h === 'frei' ? 'Heute ist sauber. Stark.' : 'Heute gab es Zucker. Morgen startet die nächste Serie.'} <button style="text-decoration:underline;font-weight:700;min-height:44px" ${dazu('zuckerSetzen', '')}>Ändern</button></p>` : `<div class="zuckerknoepfe ab"><button class="kn gut" ${dazu('zuckerSetzen', 'frei')}>${ic('haken')}Heute ohne Zucker</button><button class="kn" ${dazu('zuckerSetzen', 'doch')}>Es gab Zucker</button></div>`}
+  ${sues.length && h !== 'doch' ? `<p class="hinweis">Im Tagebuch steht heute: ${esc(sues.slice(0, 2).join(', '))}. Da ist meistens Zucker drin.</p>` : ''}${hat && !S.zucker[tag(-1)] ? '<p class="leise klein ab">Gestern fehlt noch. Tipp auf den Würfel, um es nachzutragen.</p>' : ''}</div>`;
+}
+function zuckerFeier(vorher) { const s = zuckerSerie(); if (s > vorher && ZUCKER_ZIELE.includes(s)) { konfetti(); meldung(`${s} Tage ohne Zucker!`); } }
+function zuckerBlatt(halten) {
+  const w = [], mo = tag(-wochentag()), alle = Object.keys(S.zucker), frei = alle.filter(d => S.zucker[d] === 'frei').length;
+  for (let i = -28; i < 7; i++) { const d = tag(i, mo); w.push(d > tag() ? '<span></span>' : wuerfel(d)); }
+  blatt(`<h2>Ohne Zucker</h2><div class="vier z ab" style="grid-template-columns:repeat(3,1fr)"><div><div class="gross">${zuckerSerie()}</div><small>Tage am Stück</small></div><div><div class="gross">${zuckerRekord()}</div><small>Rekord</small></div><div><div class="gross">${frei}</div><small>Tage gesamt</small></div></div>
+  <h3 class="ab2">Letzte fünf Wochen</h3><p class="leise klein" style="margin-top:4px">Antippen wechselt zwischen ohne Zucker, Zucker gegessen und leer.</p><div class="wuerfelreihe">${w.join('')}</div>
+  <h3 class="ab2">Was zählt als Zucker?</h3><p class="ab">Zugesetzter Zucker: Süßes, Softdrinks, gesüßter Joghurt, viele Soßen. Auch Honig, Sirup und Saft zählen mit. Ganzes Obst und Milch natur sind in Ordnung.</p><p class="leise ab">Auf Zutatenlisten heißt er auch Glukosesirup, Dextrose, Maltodextrin, Fruktose oder Invertzucker. Beim Scannen zeigt die App dir den Zucker pro 100 g.</p>`, halten);
+}
 function tipps() { const rnd = zufall(tag()); return REZEPTE.map(r => [rnd(), r]).sort((a, b) => a[0] - b[0]).slice(0, 5).map(x => x[1]); }
 function cardioKarte(di, ex, ganz) {
   const k = cardioKey(di, ganz ? null : ex), ok = !!S.cardio[k];
@@ -191,10 +213,9 @@ function treffer() {
       + gr('Schnell dabei', GRUNDSTOCK.filter(x => /^(Skyr natur|Whey|Banane|Ei Größe|Magerquark|Haferflocken|Brötchen|Kaffee)/.test(x.name)).map(jePortion).join(''))
       + `<div class="koerbe ab2"><button class="kn" ${dazu('mensa')}>Mensa</button><button class="kn" ${dazu('eigen')}>Selbst eintippen</button></div>`; return;
   }
-  const mens = suche(MENSA_GERICHTE, q, 5);
-  const archiv = suche(Object.entries(MENSA.tage || {}).flatMap(([d, l]) => l.map((g, i) => ({ name: g.n, d, i }))).sort((a, b) => a.d < b.d ? 1 : -1), q, 4, .85);
+  const mens = suche(MENSA_GERICHTE, q, 5), archiv = mensaArchiv(q, 4, .85);
   const erg = gr('Meine Artikel', suche(eig, q, 6).map(jePortion).join('')) + gr('Lebensmittel', suche(GRUNDSTOCK, q, 8).map(jePortion).join(''))
-    + gr('Gab es am Campus Rotenbühl', archiv.map(a => mensaZeile(MENSA.tage[a.d][a.i], a.i, a.d)).join('')) + gr('Mensa', mens.map(g => trefferZeile('mensaGericht', g.id, g.name, g.extra ? 'ohne Beilagen, geschätzt' : 'komplettes Gericht, geschätzt', 'ca. ' + g.kcal)).join(''))
+    + gr('Gab es am Campus Rotenbühl', archivListe(archiv)) + gr('Mensa', mens.map(g => trefferZeile('mensaGericht', g.id, g.name, g.extra ? 'ohne Beilagen, geschätzt' : 'komplettes Gericht, geschätzt', 'ca. ' + g.kcal)).join(''))
     + gr('Rezepte', suche(REZEPTE, q, 3).map(r => { const n = naehrwert(r); return trefferZeile('rezeptEssen', r.id, r.name, `1 Portion, ${n.p} g Protein`, n.kcal); }).join(''));
   const on = sz.online;
   e.innerHTML = (erg || (on ? '' : `<p class="ab">Nichts Passendes gespeichert.</p>`)) + (on === 'laedt' ? '<p class="ab2">Suche läuft …</p>' : on === 'fehler' ? '<p class="ab2">Die Online-Datenbank antwortet gerade nicht. Prüf deine Verbindung und versuch es noch mal.</p>' : Array.isArray(on) ? gr('Online gefunden', on.map(jePortion).join('')) || '<p class="ab2">Online gibt es dazu auch nichts. Scann den Barcode oder tipp die Werte ab.</p>' : '')
@@ -203,7 +224,7 @@ function treffer() {
 let po = null; /* offene Portion */
 function portionBlatt(x, eintrag) {
   po = { x, g: eintrag ? eintrag.g : x.g || 100, slot: eintrag ? eintrag.slot : sz?.slot || slotJetzt(), eintrag };
-  blatt(`<h2>${esc(x.name)}</h2><p class="leise klein z">Je 100 g: ${zahl(x.kcal)} kcal, ${zahl(x.p, 1)} g Protein, ${zahl(x.c, 1)} g Carbs, ${zahl(x.f, 1)} g Fett</p><div class="ab2" id="pw"></div>
+  blatt(`<h2>${esc(x.name)}</h2><p class="leise klein z">Je 100 g: ${zahl(x.kcal)} kcal, ${zahl(x.p, 1)} g Protein, ${zahl(x.c, 1)} g Carbs, ${zahl(x.f, 1)} g Fett${x.zucker === undefined ? '' : `, <b style="color:${x.zucker > 5 ? 'var(--butter)' : 'var(--minze)'}">${zahl(x.zucker, 1)} g Zucker</b>`}</p><div class="ab2" id="pw"></div>
   <div class="zeile ab2"><div class="feld fuell"><input id="pg" inputmode="decimal" value="${po.g}" aria-label="Menge in Gramm"><em>g</em></div><button class="rund" ${dazu('pmal', .5)} aria-label="Halbe Menge">½</button><button class="rund" ${dazu('pmal', 2)} aria-label="Doppelte Menge">2×</button></div>
   <div class="chips ab">${x.g === 100 ? '' : `<button class="chip" ${dazu('pg', x.g)}>${esc(x.portion || 'Portion')}</button>`}<button class="chip" ${dazu('pg', 100)}>100 g</button>${x.packung ? `<button class="chip" ${dazu('pg', x.packung)}>Ganze Packung</button>` : ''}</div>
   <div class="chips ab" id="ps"></div><button class="kn haupt breit ab2" ${dazu('portionOk')}>${eintrag ? 'Änderung speichern' : 'Eintragen'}</button>${S.artikel[x.id] && !eintrag ? `<button class="kn weg breit" ${dazu('artikelWeg', x.id)}>Aus meinen Artikeln löschen</button>` : ''}${eintrag ? `<button class="kn weg breit" ${dazu('eintragWeg', eintrag.id)}>Eintrag löschen</button>` : ''}`); portionNeu();
@@ -216,10 +237,11 @@ function mensaListe(q = '') {
   const m = (MENSA.tage || {})[V.essenTag]; sz = sz || { slot: 'Mittag' };
   blatt(`<h2>Mensa</h2><p class="leise">Tipp das Gericht ein, Beilagen kommen danach. Alle Kalorien sind Schätzungen, weil die Mensa keine veröffentlicht.</p><div class="such"><input id="mq" type="search" placeholder="Zum Beispiel Seelachsfilet" autocomplete="off" value="${esc(q)}" aria-label="Mensa-Gericht suchen"></div><div id="mt"></div>`); mensaTreffer(m);
 }
+const archivListe = l => l.map(x => mensaZeile(MENSA.tage[x.d][x.i], x.i, x.d)).join('');
 function mensaTreffer() {
   const q = $('#mq').value.trim(), m = (MENSA.tage || {})[V.essenTag] || [], d = V.essenTag;
-  const arch = q ? suche(Object.entries(MENSA.tage || {}).flatMap(([d, l]) => l.map((g, i) => ({ name: g.n, d, i }))).sort((a, b) => a.d < b.d ? 1 : -1), q, 6, .8) : [];
-  $('#mt').innerHTML = (!q && m.length ? `<h3 class="ab">Speiseplan ${datum(d, { weekday: 'long', day: 'numeric', month: 'numeric' })}</h3><div class="liste">${m.map((g, i) => mensaZeile(g, i, d)).join('')}</div>` : '') + (arch.length ? `<h3 class="ab">Gab es am Campus Rotenbühl</h3><div class="liste">${arch.map(a => mensaZeile(MENSA.tage[a.d][a.i], a.i, a.d)).join('')}</div>` : '')
+  const arch = q ? mensaArchiv(q, 8, .8) : [];
+  $('#mt').innerHTML = (!q && m.length ? `<h3 class="ab">Speiseplan ${datum(d, { weekday: 'long', day: 'numeric', month: 'numeric' })}</h3><div class="liste">${m.map((g, i) => mensaZeile(g, i, d)).join('')}</div>` : '') + (arch.length ? `<h3 class="ab">Gab es am Campus Rotenbühl</h3><div class="liste">${archivListe(arch)}</div>` : '')
     + `<h3 class="ab2">Typische Gerichte</h3><div class="liste">${(q ? suche(MENSA_GERICHTE, q, 14, .6) : MENSA_GERICHTE.slice(0, 14)).map(g => trefferZeile('mensaGericht', g.id, g.name, g.extra ? 'ohne Beilagen' : 'komplettes Gericht', 'ca. ' + g.kcal)).join('') || `<p class="ab">Kenne ich nicht. <button style="text-decoration:underline" ${dazu('eigen')}>Selbst eintippen</button></p>`}</div>`;
 }
 function tellerBlatt(name, g, beilagen) { me = { name, g, b: new Set(beilagen), groesse: 1, slot: 'Mittag' }; tellerNeu(); }
@@ -281,6 +303,9 @@ const A = {
   exInfo(id) { const ex = exFinden(id), v = Object.entries(S.verlauf[exKey(ex)] || {}).sort((a, b) => a[0] < b[0] ? 1 : -1).slice(0, 6); blatt(`<h2>${esc(exName(ex))}</h2><p class="ab">${esc(ex.tip)}</p><button class="kn breit ab" ${dazu('tauschen', id)}>${ic('tausch')}${esc(S.tausch[id] ? ex.name : ex.alt)} stattdessen</button><form data-form="notiz" data-k="${id}" class="ab2"><label><b>Notiz zum Gerät</b><textarea name="t" rows="2" placeholder="Sitzhöhe 4, enger Griff" style="margin-top:8px">${esc(S.notizen[id] || '')}</textarea></label><button class="kn haupt breit ab">Notiz speichern</button></form>${v.length ? `<h3 class="ab2">Verlauf</h3><div class="liste">${v.map(([d, s]) => `<div class="eintrag"><span class="fuell"><b>${datum(d, { day: 'numeric', month: 'long' })}</b><small class="z">${s.map(x => x.sek ? x.sek + ' s' : `${zahl(x.kg, 1)}×${x.reps}`).join(', ')}</small></span></div>`).join('')}</div>` : ''}`); },
   tauschen(id) { if (S.tausch[id]) delete S.tausch[id]; else S.tausch[id] = true; trainingPruefen(V.tag); sichern(); blattZu(); neu(); },
   trainingInfo() { const w = Object.entries(S.workouts).sort((a, b) => a[0] < b[0] ? 1 : -1).slice(0, 30); blatt(`<h2>Deine Trainings</h2>${w.length ? `<div class="liste ab">${w.map(([d, x]) => `<div class="eintrag"><span class="fuell"><b>${esc(WEEK_PLAN[x.di].shortTitle)}</b><small>${datum(d)}</small></span>${x.vol ? `<span class="kcal z">${zahl(x.vol)} kg</span>` : ''}</div>`).join('')}</div>` : '<p class="ab leise">Sobald du alle Sätze eines Tages abhakst, steht das Training hier.</p>'}`); },
+  zuckerSetzen(x) { const v = zuckerSerie(); if (x) S.zucker[tag()] = x; else delete S.zucker[tag()]; klick(); sichern(); neu(); zuckerFeier(v); },
+  zuckerTag(d) { const v = zuckerSerie(), z = S.zucker[d]; if (!z) S.zucker[d] = 'frei'; else if (z === 'frei') S.zucker[d] = 'doch'; else delete S.zucker[d]; klick(); sichern(); if (!$('#blatt').hidden) zuckerBlatt(true); neu(); zuckerFeier(v); },
+  zuckerInfo() { zuckerBlatt(); },
   wasser(x) { const [d, n] = x.split('|'); S.wasser[d] = Math.max(0, (S.wasser[d] || 0) + +n); klick(); sichern(); neu(); }, schritte(d) { blatt(`<h2>Schritte</h2><form data-form="schritte" data-k="${d}" class="ab"><input name="t" inputmode="numeric" value="${S.schritte[d] || ''}" placeholder="8500" aria-label="Schritte"><button class="kn haupt breit ab">Schritte speichern</button></form>`); $('#inhalt input').focus(); },
   kueche(x) { V.kueche = x; zeichnen(true); }, rezept(x) { const p = S.plan.find(p => p.r === x); rz = { r: REZEPTE.find(r => r.id === x), n: p ? p.n : 3 }; rezeptBlatt(); }, port(x) { rz.n = Math.max(1, Math.min(4, rz.n + +x)); rezeptBlatt(true); },
   aufZettel() { const p = S.plan.find(p => p.r === rz.r.id && p.st === 'liste'); if (p) p.n = rz.n; else S.plan.push({ id: uid(), r: rz.r.id, n: rz.n, st: 'liste' }); sichern(); blattZu(); V.tab = 'kueche'; V.kueche = 'liste'; zeichnen(true); meldung('Zutaten stehen auf dem Zettel'); },
@@ -299,7 +324,7 @@ const A = {
   portionOk() { const { x, g, slot, eintrag: e } = po, f = g / 100; if (!(g > 0)) return meldung('Wie viel Gramm waren es?'); const d = V.tab === 'essen' ? V.essenTag : tag(); if (e) S.tagebuch[d] = S.tagebuch[d].filter(q => q.id !== e.id); eintragen(d, slot, { name: x.name, kcal: x.kcal * f, p: x.p * f, c: x.c * f, f: x.f * f, g, ref: x.id }); const a = S.artikel[x.id]; S.artikel[x.id] = { ...x, n: (a?.n || 0) + (e ? 0 : 1), zuletzt: tag(), g: x.g }; fertigEssen(x.name); },
   artikelWeg(x) { delete S.artikel[x]; sichern(); blattZu(); neu(); }, eintrag(x) { const e = S.tagebuch[V.essenTag].find(q => q.id === x), a = e.ref && finde(e.ref); if (a && e.g) portionBlatt(a, e); else blatt(`<h2>${esc(e.name)}</h2><div class="ab">${vier(e)}</div><button class="kn weg breit ab" ${dazu('eintragWeg', x)}>Eintrag löschen</button>`); }, eintragWeg(x) { S.tagebuch[V.essenTag] = S.tagebuch[V.essenTag].filter(q => q.id !== x); sichern(); blattZu(); neu(); },
   kopieren() { const d = V.essenTag; S.tagebuch[d] = (S.tagebuch[tag(-1, d)] || []).map(x => ({ ...x, id: uid() })); sichern(); neu(); }, eigen() { eigenBlatt($('#q')?.value || $('#mq')?.value || ''); },
-  mensa() { mensaListe(); }, mensaGericht(x) { const g = MENSA_GERICHTE.find(g => g.id === x); tellerBlatt(g.name, g, []); }, mensaPlan(x) { const [d, i] = x.split('|'), g = MENSA.tage[d][+i], n = mensaSchaetzung(g.n); tellerBlatt(g.n, n || { name: g.n, kcal: 550, p: 22, c: 62, f: 23, unsicher: true }, n && n.extra ? (g.b || []).map(beilageZu).filter(Boolean).map(b => b.name) : []); },
+  mensa() { mensaListe(); }, mensaGericht(x) { const g = MENSA_GERICHTE.find(g => g.id === x); tellerBlatt(g.name, g, []); }, mensaPlan(x) { const [d, i] = x.split('|'), g = MENSA.tage[d][+i], n = mensaSchaetzung(g.n); tellerBlatt(g.n, n || { name: g.n, kcal: 550, p: 22, c: 62, f: 23, unsicher: true }, n && n.extra ? beilagenVon(g).map(b => b.name) : []); },
   beilage(x) { me.b.has(x) ? me.b.delete(x) : me.b.add(x); klick(); tellerNeu(true); }, groesse(x) { me.groesse = +x; tellerNeu(true); }, tellerOk() { eintragen(V.tab === 'essen' ? V.essenTag : tag(), sz?.slot && sz.slot !== 'Snacks' ? sz.slot : 'Mittag', { name: 'Mensa: ' + me.name + (me.b.size ? ' mit ' + [...me.b].join(', ') : ''), ...tellerWert() }); fertigEssen('Teller'); },
   wackeln(x, e) { e.classList.remove('wackel'); void e.offsetWidth; e.classList.add('wackel'); klick(); }, broEcht() { V.bro = null; neu(); },
   wiegen() { const l = S.gewichte[S.gewichte.length - 1]; blatt(`<h2>Gewicht heute</h2><form data-form="gewicht" class="ab"><div class="feld"><input name="t" inputmode="decimal" value="${l ? zahl(l.kg, 1) : ''}" placeholder="90,5" aria-label="Gewicht in Kilo"><em>kg</em></div><button class="kn haupt breit ab">Gewicht speichern</button></form>`); $('#inhalt input').select(); },
@@ -309,7 +334,7 @@ const A = {
     <div class="zwischen ab2"><b>Pausenuhr nach jedem Satz</b><button class="chip ${S.pause ? 'an' : ''}" ${dazu('pauseAn')}>${S.pause ? 'An' : 'Aus'}</button></div>
     <h3 class="ab2">Deine Daten</h3><p class="leise ab">Alles liegt nur auf diesem Gerät. Mach ab und zu ein Backup.</p><div class="koerbe ab"><button class="kn" ${dazu('backup')}>Backup sichern</button><label class="kn">Backup laden<input type="file" accept=".json,application/json" id="datei" hidden></label></div>
     <h3 class="ab2">Apple Health</h3><p class="leise ab">Bau in der App Kurzbefehle eine Automation, die diese Adresse mit deinen Schritten und deinem Gewicht öffnet. Das klappt nur im selben Browser, in dem du FORM. nutzt.</p><p class="klein ab" style="overflow-wrap:anywhere">${esc(url)}</p>
-    <p class="leise klein ab2">Produktdaten: Open Food Facts (ODbL). Speiseplan: Studierendenwerk Saarland${MENSA.stand ? ', Stand ' + esc(MENSA.stand) : ', noch nicht geladen'}. Kalorien der Mensa sind geschätzt.</p>`);
+    <p class="leise klein ab2">Produktdaten: Open Food Facts (ODbL). Speiseplan: Studierendenwerk Saarland und OpenMensa${MENSA.stand ? ', Stand ' + esc(MENSA.stand) : ', noch nicht geladen'}. Kalorien der Mensa sind geschätzt.</p>`);
   },
   pauseAn() { S.pause = !S.pause; sichern(); A.einstellungen(); }, backup() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = `form-backup-${tag()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 };

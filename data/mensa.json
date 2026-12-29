@@ -2,587 +2,7003 @@
  "stand": "29.12.2026",
  "quelle": "https://www.stw-saarland.de/gastro/htw-campus-rotenbuehl/",
  "tage": {
-  "2026-01-02": [
+  "2026-01-05": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Putengeschnetzeltes",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Broccoli-Nussecke mit Kräuter-Dip",
+    "b": [
+     "Salzkartoffeln",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Low Carb Schweinerückensteak mit Avocadocreme-Cocktailtomaten-Salsa",
+    "b": [
+     "Ingwer Shot"
+    ]
+   }
+  ],
+  "2026-01-06": [
+   {
+    "l": "Menü 1",
+    "n": "Frikadelle (Rind) mit Rahmsoße „Crema“ und Bratkartoffeln",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Pasta mit Tomatensoße und Käse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Low Carb Tandoori-Hähnchenbrustfilet mit Karottengemüse und Ingwer Shot"
+   }
+  ],
+  "2026-01-07": [
+   {
+    "l": "Menü 1",
+    "n": "Schweinegeschnetzeltes in Senfsoße",
+    "b": [
+     "Nudeln",
+     "Karottensalat",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Cous Cous mit Ratatouille-Gemüse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Low Carb Putensteak auf Belugalinsengemüse",
+    "b": [
+     "Ingwer Shot"
+    ]
+   }
+  ],
+  "2026-01-08": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Hähnchenschnitzel mit Paprikasoße",
+    "b": [
+     "Pommes Wedges",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Pasta mit Zucchini-Tomaten und Hartkäse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Low Carb Zucchini-Kürbis-Hackfleischauflauf",
+    "b": [
+     "Ingwer Shot"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Tagesessen: Geschnetzeltes (Schwein, Rind, Hähnchen) in Senfsoße mit Nudeln oder Reis",
+    "b": [
+     "Solange der Vorrat reicht!"
+    ]
    }
   ],
   "2026-01-09": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Gebackenes Seelachsfilet in Eihülle mit Kräutersoße",
+    "b": [
+     "Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Kartoffel-Wirsing-Auflauf",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Low Carb Mini-Hackbällchen in Cocktailtomatensoße",
+    "b": [
+     "Ingwer Shot"
+    ]
+   }
+  ],
+  "2026-01-12": [
+   {
+    "l": "Menü 1",
+    "n": "Spaghetti Bolognese",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Hausgemachte Kartoffelsuppe",
+    "b": [
+     "Brötchen",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Merguezfrikadelle",
+    "b": [
+     "Bratkartoffeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Kräuterdressing"
+    ]
+   }
+  ],
+  "2026-01-13": [
+   {
+    "l": "Menü 1",
+    "n": "Gnocchi mit Pesto-Tomatensoße und Käse",
+    "b": [
+     "Karottensalat",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Pilzpfanne mit Ebly",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gemüselasagne"
+   }
+  ],
+  "2026-01-14": [
+   {
+    "l": "Menü 1",
+    "n": "Gebratene Rindswurst",
+    "b": [
+     "Kartoffelpüree",
+     "Rotkohl",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Mini Frühlingsrolle dazu Süß-Sauer Soße",
+    "b": [
+     "LangkornreisBlattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinefilet mit Curry-Kokos-Soße",
+    "b": [
+     "Langkornreis"
+    ]
+   }
+  ],
+  "2026-01-15": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Seelachsfilet mit Salzkartoffeln oder Reis",
+    "b": [
+     "Kräuter-Dip",
+     "Karottensalat",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Pasta „Mediterran“ mit Käse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "„Indisches“ Butter-Turkey mit Basmatireis"
    }
   ],
   "2026-01-16": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Paniertes Hähnchenschnitzel mit Jäger- oder Paprikasoße",
+    "b": [
+     "Spätzle oder Bratkartoffeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Vegan: Asiatisches Gemüse mit Kokosmilch und Basmatireis",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Gulaschsuppe mit Brötchen"
+   }
+  ],
+  "2026-01-19": [
+   {
+    "l": "Menü 1",
+    "n": "Gebratene Hähnchenbrust mit Champignon-Rahmsoße",
+    "b": [
+     "Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Auberginen-Gemüsecurry (Vegan)",
+    "b": [
+     "Bulgur",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Mini-Hackbällchen in Currysoße",
+    "b": [
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-01-20": [
+   {
+    "l": "Menü 1",
+    "n": "Nasi Goreng (Putenfleisch und Ei)",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Spätzle-Gemüsepfanne mit Käse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Lachsfilet mit Dill-Sahnesoße",
+    "b": [
+     "Cous Cous"
+    ]
+   }
+  ],
+  "2026-01-21": [
+   {
+    "l": "Menü 1",
+    "n": "Kartoffel-Fleischwurst-Pfanne",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Vegan: Kichererbsencurry",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Pizza Kebab mit Kebab-Soße"
+   }
+  ],
+  "2026-01-22": [
+   {
+    "l": "Menü 1",
+    "n": "Hähnchenschnitzel „Wiener Art“ oder Paniertes Schnitzel vom Schwein „Jäger Art“ oder Paprikasoße",
+    "b": [
+     "Nudeln oder Kartoffeln",
+     "Karottensalat oder Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Obst oder Latte Macchiato Pudding"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüseschnitzel oder veganer Cornflakes Schnitzel „Chicken Style“ „Jäger Art“ oder mit Paprikasoße",
+    "b": [
+     "Beilage Nudeln oder Kartoffeln",
+     "Karottensalat oder Blattsalat",
+     "Kräuterdressing",
+     "Dessert Obst oder Apfelmus"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Rindergeschnetzeltes mit Bohnen und Zwiebeln",
+    "b": [
+     "Nudel oder Kartoffeln",
+     "Reis"
+    ]
    }
   ],
   "2026-01-23": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet im Kartoffelmantel mit Joghurt-Kräuter-Dip",
+    "b": [
+     "Pommes Frites",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Chili sin Carne",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Erbseneintopf mit Putenwiener",
+    "b": [
+     "Brötchen"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Tagesessen: Rindergeschnetzeltes mit Bohnen und Zwiebeln dazu Reis oder Nudeln",
+    "b": [
+     "Solange der Vorrat reicht!"
+    ]
+   }
+  ],
+  "2026-01-26": [
+   {
+    "l": "Menü 1",
+    "n": "Pfannengyros (Schweinegeschnetzeltes) mit Tzatziki und Reis",
+    "b": [
+     "Weisskrautsalat",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse-Nudeln mit Tomatensoße",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Hähnchenbrustfilet mit Erdnusssoße und Langkornreis"
+   }
+  ],
+  "2026-01-27": [
+   {
+    "l": "Menü 1",
+    "n": "Schupfnudelpfanne mit Gemüse",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse \"à la Crème“ mit Reis",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gebratene Aubergine mit Tomaten-Chutneysoße und Basmatireis"
+   }
+  ],
+  "2026-01-28": [
+   {
+    "l": "Menü 1",
+    "n": "Gebackene Hähnchenkeule „Jäger Art“",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Vegan: Buntes Gemüse",
+    "b": [
+     "Pommes Wedges",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Kohlroulade mit Zwiebelsoße",
+    "b": [
+     "Salzkartoffeln"
+    ]
+   }
+  ],
+  "2026-01-29": [
+   {
+    "l": "Menü 1",
+    "n": "Pasta con Carne (Rind)",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Risotto con funghi",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Paniertes Schweineschnitzel „Elsässer Art“",
+    "b": [
+     "Beilage"
+    ]
    }
   ],
   "2026-01-30": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet auf Tomatensoße",
+    "b": [
+     "Langkornreis",
+     "Gurkensalat",
+     "Dessert siehe Aushang"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Gebratene Nudeln mit Gemüse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Moussaka (Rinderhackfleisch)"
+   }
+  ],
+  "2026-02-02": [
+   {
+    "l": "Menü 1",
+    "n": "Pasta Bolognese",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüsereis",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Merguezfrikadelle",
+    "b": [
+     "Bratkartoffeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Kräuterdressing"
+    ]
+   }
+  ],
+  "2026-02-03": [
+   {
+    "l": "Menü 1",
+    "n": "Cevapcici mit Ajvar",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Allgäuer Käsespätzle mit Zwiebeln und Petersilie",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinerückensteak überbacken mit Tomaten-Mozzarella dazu Tomatensoße",
+    "b": [
+     "Beilagen: Nudeln oder Reis"
+    ]
+   }
+  ],
+  "2026-02-04": [
+   {
+    "l": "Menü 1",
+    "n": "Köttbullar mit Rahmsoße „Crema“",
+    "b": [
+     "Bratkartoffeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Semmelknödel mit Pilzrahmsoße",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gulaschsuppe",
+    "b": [
+     "Brötchen"
+    ]
+   }
+  ],
+  "2026-02-05": [
+   {
+    "l": "Menü 1",
+    "n": "Schweinegeschnetzeltes in Rahmsoße",
+    "b": [
+     "Spätzle",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Bohnen-Karotten-Chili",
+    "b": [
+     "Cous Cous",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Paniertes Putenschnitzel mit Zitrone und Wildpreiselbeeren",
+    "b": [
+     "Bratkartoffeln"
+    ]
    }
   ],
   "2026-02-06": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet in Knusperpanade mit Kräuter-Dip",
+    "b": [
+     "Salzkartoffeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Überbackene Pasta mit Tomatensoße und Käse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Lasagne"
+   }
+  ],
+  "2026-02-09": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Hähnchenschnitzel „Jäger Art“",
+    "b": [
+     "Spätzle",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Ratatouillegemüse",
+    "b": [
+     "Cous Cous",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinefiletpfanne mit Champignon-Rahmsoße",
+    "b": [
+     "Spätzle"
+    ]
+   }
+  ],
+  "2026-02-10": [
+   {
+    "l": "Menü 1",
+    "n": "Gebratene Asia-Nudeln mit Gemüse",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Hausgemachte Kartoffelsuppe",
+    "b": [
+     "Körnerbaguette",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Panierter Fetakäse mit Tomatensoße",
+    "b": [
+     "Langkornreis"
+    ]
+   }
+  ],
+  "2026-02-11": [
+   {
+    "l": "Menü 1",
+    "n": "Putengeschnetzeltes „Teriyaki“",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Pasta mit Pesto aus Karotten, Sonnenblumenkernen und Cocktailtomaten",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Flammkuchen „Elsässer Art“"
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Tagesessen: Schweinefiletpfanne mit Reis oder Nudeln",
+    "b": [
+     "Solange der Vorrat reicht!"
+    ]
+   }
+  ],
+  "2026-02-12": [
+   {
+    "l": "Menü 1",
+    "n": "Gebackenes Seelachsfilet in Eihülle mit Kräutersoße",
+    "b": [
+     "Salzkartoffeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse mit Erdnusssoße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinebraten mit Senfsoße",
+    "b": [
+     "Bratkartoffeln"
+    ]
    }
   ],
   "2026-02-13": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Frikadelle (Rind) mit Erbsen-Karottengemüse „a la Creme“",
+    "b": [
+     "Nudeln",
+     "Weißkrautsalat",
+     "Dessert siehe Aushang"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Thai Gemüsecurry (Vegan)",
+    "b": [
+     "Asia Nudeln",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Putensteak mit Paprika-Rahmsoße",
+    "b": [
+     "Reis oder Nudeln"
+    ]
+   }
+  ],
+  "2026-02-17": [
+   {
+    "l": "Menü 1",
+    "n": "Chickentaler mit Süß-Sauersoße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "4 Kartoffeltaschen mit Kräuter-Dip",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweine-Schwenkbraten mit Chili Dip",
+    "b": [
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-02-18": [
+   {
+    "l": "Menü 1",
+    "n": "Spaghetti „Carbonara“",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse-Paella mit Knoblauch-Dip",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Heringsfilet „Hausfrauen Art“",
+    "b": [
+     "Salzkartoffeln"
+    ]
+   }
+  ],
+  "2026-02-19": [
+   {
+    "l": "Menü 1",
+    "n": "Pangasius Fischfilet mit Tomaten-Kräutersoße",
+    "b": [
+     "Gemüse-Cous-Cous",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Broccoli-Kartoffel-Auflauf",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinefilet im Baconmantel mit Käse überbacken und Paprika-Rahmsoße",
+    "b": [
+     "Langkornreis"
+    ]
    }
   ],
   "2026-02-20": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Gebratene Hähnchenbrust mit Curry-Kokos-Soße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Burrito mit Gemüse",
+    "b": [
+     "Tomatenreis",
+     "Karottensalat",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Lachsfilet mit Dill-Sahnesoße",
+    "b": [
+     "Salzkartoffeln"
+    ]
+   }
+  ],
+  "2026-02-23": [
+   {
+    "l": "Menü 1",
+    "n": "Hühnerfrikassee",
+    "b": [
+     "Langkornreis",
+     "Rote Bete Salat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Kartoffel-Gemüsepfanne mit Quark",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schnitzelwoche: Paniertes Schweineschnitzel mit Champignon-Rahmsoße",
+    "b": [
+     "Reis oder Nudeln"
+    ]
+   }
+  ],
+  "2026-02-24": [
+   {
+    "l": "Menü 1",
+    "n": "Vegetarischer Gemüsereis mit Erdnüssen und Kokosflocken",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Pasta mit Käse-Gemüsestreifen-Soße",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schnitzelwoche: Sellerieschnitzel mit Kräuterquark",
+    "b": [
+     "dazu-Salzkartoffeln"
+    ]
+   }
+  ],
+  "2026-02-25": [
+   {
+    "l": "Menü 1",
+    "n": "Chop Suey (Schweinegeschnetzeltes)",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert",
+     "Nudeln oder Gemüsereis"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Ebly-Gemüsepfanne",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schnitzelwoche: Paniertes Putenschnitzel mit Zitrone",
+    "b": [
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-02-26": [
+   {
+    "l": "Menü 1",
+    "n": "Wurst mit Currysoße",
+    "b": [
+     "dazuPommes Wedges",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Linsen-chilli",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schnitzelwoche: Käsenudeln mit Knusperschnitzel"
    }
   ],
   "2026-02-27": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Nudelgratin mit Seelachs",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Gemüse-Köttbullar mit Tomatensoße",
+    "b": [
+     "Salzkartoffeln",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Schnitzelwoche: Panierte Auberginenschnitzel „Bolognese“",
+    "b": [
+     "Pasta"
+    ]
+   }
+  ],
+  "2026-03-02": [
+   {
+    "l": "Menü 1",
+    "n": "Rindergeschnetzeltes „Asia“",
+    "b": [
+     "Langkornreis",
+     "Karottensalat",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Zucchini-Paprika-Ragout (Vegan)",
+    "b": [
+     "Penne",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "11. Saarländische Hülsenfrüchtewoche: Vegan: Cornflakes Taler auf Kichererbsen-Curry",
+    "b": [
+     "Basmatireis"
+    ]
+   }
+  ],
+  "2026-03-03": [
+   {
+    "l": "Menü 1",
+    "n": "„Nasi Goreng“ (Hähnchenfleisch und Ei)",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "11. Saarländische Hülsenfrüchtewoche: Linsencurry von roten Linsen",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Merguezfrikadelle",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Kräuterdressing",
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-03-04": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Hähnchenschnitzel mit Rahmsoße",
+    "b": [
+     "Spätzle oder Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Spätzle-Gemüsepfanne mit Käse",
+    "b": [
+     "Rotkrautsalat",
+     "Obst"
+    ]
+   }
+  ],
+  "2026-03-05": [
+   {
+    "l": "Menü 1",
+    "n": "Pfannengyros (Schweinegeschnetzeltes) mit Tzatziki",
+    "b": [
+     "Reis",
+     "Weißkrautsalat",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "11. Saarländische Hülsenfrüchtewoche: Bohnen-Karotten-Chili",
+    "b": [
+     "Ebly oder Spätzle",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Hausgemachter Hackbraten (Rind) mit Rahmsoße „Crema“",
+    "b": [
+     "Bratkartoffeln"
+    ]
    }
   ],
   "2026-03-06": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet in Panade mit Kräuter-Dip",
+    "b": [
+     "Pommes Frites",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Dibbelabbes mit Apfelmus",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   }
+  ],
+  "2026-03-09": [
+   {
+    "l": "Menü 1",
+    "n": "Frikadelle (Rind) „Jäger Art“",
+    "b": [
+     "Hausgemachter Kartoffelstampf",
+     "Weißkrautsalat",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Menü 2",
+    "n": "Bulgur-Pfanne mit grünen Bohnen, Karotten, Champignons und Ingwersoße",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Flammkuchen „Elsässer Art“"
+   }
+  ],
+  "2026-03-10": [
+   {
+    "l": "Menü 1",
+    "n": "Gemüsebolognese mit Pasta und Käse",
+    "b": [
+     "Karottensalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Kartoffeln mit Broccoli-Gemüse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gebackener Camembert mit Wildpreiselbeeren",
+    "b": [
+     "Salzkartoffeln"
+    ]
+   }
+  ],
+  "2026-03-11": [
+   {
+    "l": "Menü 1",
+    "n": "Putenbraten mit Rahmsoße „Brasilien“",
+    "b": [
+     "Kräuterreis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Ratatouillegemüse",
+    "b": [
+     "Cous Cous",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Paniertes Schweineröllchen (Gefüllt mit Käse, Kräuter und Speck) dazu Buttersoße",
+    "b": [
+     "Pasta"
+    ]
+   }
+  ],
+  "2026-03-12": [
+   {
+    "l": "Menü 1",
+    "n": "Geschnetzeltes in Curry-Kokossoße (Schwein und Pute)",
+    "b": [
+     "Asia Nudeln",
+     "Tagesdessert",
+     "Weißkrautsalat"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüseschnitzel mit Pesto aus Karotten und Sonnenblumenkernen",
+    "b": [
+     "Bratkartoffeln - \"",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Indisches Butter Chicken",
+    "b": [
+     "Basmatireis"
+    ]
    }
   ],
   "2026-03-13": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet in Panade mit Cocktail-Dip",
+    "b": [
+     "Salzkartoffeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Spaghetti mit Zucchini, Tomaten und Käse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Chickenburger mit Chilli-Cheese-Soße",
+    "b": [
+     "Pommes Frites"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Tagesessen: Geschnetzeltes in Curry-Kokossoße (Schwein und Pute) mit Kartoffeln oder Nudeln",
+    "b": [
+     "Solange der Vorrat reicht!"
+    ]
+   }
+  ],
+  "2026-03-16": [
+   {
+    "l": "Menü 1",
+    "n": "Hähnchenbrustfilet mit Rahmsoße „Crema“",
+    "b": [
+     "Bratkartoffeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Spaghetti aglio olio",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schwenker vom Schwein",
+    "b": [
+     "Nudelsalat"
+    ]
+   }
+  ],
+  "2026-03-17": [
+   {
+    "l": "Menü 1",
+    "n": "Geschnetzeltes vom Schwein in Paprikasoße",
+    "b": [
+     "Reis",
+     "Gurkensalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gefüllte Zucchini mit Tomatensoße",
+    "b": [
+     "Bulgur",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Pizza mit Salami"
+   }
+  ],
+  "2026-03-18": [
+   {
+    "l": "Menü 1",
+    "n": "Pasta con Carne (Rind)",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse in Erdnussoße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Pulled Turkey",
+    "b": [
+     "Weisskrautsalat",
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-03-19": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Schweineschnitzel",
+    "b": [
+     "Käsesoße",
+     "Pasta",
+     "Karottensalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Kartoffel-Gemüse-Gratin",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Thai Chicken-Gemüsecurry",
+    "b": [
+     "Basmatireis"
+    ]
    }
   ],
   "2026-03-20": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet im Backteig mit Kräuter-Dip",
+    "b": [
+     "Bratkartoffeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Gnocchi in Pesto Rosso",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Wrap „a la Kebab“ mit Kebabsoße"
+   }
+  ],
+  "2026-03-23": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Hähnchenschnitzel mit Rahmsoße „Crema“",
+    "b": [
+     "Spätzle",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Latte Macchiato Pudding"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Vegan: Buntes Gemüse",
+    "b": [
+     "Pommes",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gebackene Hähnchenkeule mit Chili Dip",
+    "b": [
+     "Pommes Frites"
+    ]
+   }
+  ],
+  "2026-03-24": [
+   {
+    "l": "Menü 1",
+    "n": "Kartoffel-Gemüse-Pfanne mit Kräuter-Dip",
+    "b": [
+     "Karottensalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Pilzragout",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Panierter Mozzarella mit Tomatensoße",
+    "b": [
+     "Langkornreis"
+    ]
+   }
+  ],
+  "2026-03-25": [
+   {
+    "l": "Menü 1",
+    "n": "Pasta Bolognese",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Germknödel mit Fruchtfüllung und warmer Vanillesoße",
+    "b": [
+     "Weißkrautsalat",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gebratener Chilli Lyoner mit Ketchup oder Senf",
+    "b": [
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-03-26": [
+   {
+    "l": "Menü 1",
+    "n": "Reis-Hackfleisch-Pfanne",
+    "b": [
+     "Tagesdessert",
+     "Weißkrautsalat"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Bratkartoffeln mit Kräutercreme und Lauchzwiebeln",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinefilet im Bacon-Käsemantel mit Paprika-Rahmsoße",
+    "b": [
+     "Langkornreis"
+    ]
    }
   ],
   "2026-03-27": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet „Natur“ mit Spinatrahmsoße",
+    "b": [
+     "Salzkartoffeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Tortellini vegetarisch mit Käsesahnesoße",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Chop Suey (Hähnchenbrust)",
+    "b": [
+     "Basmatireis"
+    ]
    }
   ],
-  "2026-04-03": [
+  "2026-03-30": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Gebackenes Seelachsfilet in Eihülle",
+    "b": [
+     "Kräutersoße",
+     "Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Chili sin Carne",
+    "b": [
+     "Fusilli",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Schweineschnitzel Überbacken mit Tomaten-Mozzarella",
+    "b": [
+     "Kräuter-Pasta"
+    ]
+   }
+  ],
+  "2026-03-31": [
+   {
+    "l": "Menü 1",
+    "n": "Ungarisches Schweinegulasch",
+    "b": [
+     "Weisskrautsalat",
+     "Dessert siehe Aushang",
+     "Beilage: Reis oder Nudeln"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gefüllte Paprika",
+    "b": [
+     "Tomatensoße",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst",
+     "Langkornreis"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Lasagne"
+   }
+  ],
+  "2026-04-01": [
+   {
+    "l": "Menü 1",
+    "n": "Cevapcici (Schwein und Rind)",
+    "b": [
+     "Cous Cous",
+     "Tomatensoße",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Blumenkohl-Auflauf",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst",
+     "Salzkartoffeln"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Paniertes Putenschnitzel",
+    "b": [
+     "Zitrone",
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-04-02": [
+   {
+    "l": "Menü 1",
+    "n": "Schweinebraten Jäger Art",
+    "b": [
+     "Bratkartoffeln",
+     "Karottensalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Schupfnudelpfanne mit Gemüse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Afrikanischer Hackfleischtopf mit Banane",
+    "b": [
+     "Basmatireis mit Röstzwiebeln"
+    ]
+   }
+  ],
+  "2026-04-07": [
+   {
+    "l": "Menü 1",
+    "n": "Gemüsebolognese",
+    "b": [
+     "Pasta und Käse",
+     "Karottensalat",
+     "Fruchtjoghurt Becher"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "KlimaTeller/Kartoffel-Zucchini-Pfanne",
+    "b": [
+     "Kräuter-Dip",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gebackener Camembert mit Wildpreiselbeeren",
+    "b": [
+     "Salzkartoffeln"
+    ]
+   }
+  ],
+  "2026-04-08": [
+   {
+    "l": "Menü 1",
+    "n": "Geschnetzeltes vom Schwein, Rind und Hähnchen in Currysoße",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Bohnen-Linsen-Chili",
+    "b": [
+     "Cous Cous",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gebratenes Hähnchenbrustfilet mit Champignon-Rahmsoße",
+    "b": [
+     "Spätzle"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Tagesessen: Afrikanischer Hackfleischtopf mit Banane",
+    "b": [
+     "Kartoffeln oder Nudeln"
+    ]
+   }
+  ],
+  "2026-04-09": [
+   {
+    "l": "Menü 1",
+    "n": "Frikadelle (Rind) „Jäger Art“",
+    "b": [
+     "Salzkartoffeln",
+     "Weißkraut-Karottensalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Ebly-Gemüsepfanne",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Überbackener Burrito mit Gemüse gefüllt",
+    "b": [
+     "Cous Cous"
+    ]
    }
   ],
   "2026-04-10": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet in Panade mit Kräuter-Dip",
+    "b": [
+     "Pommes Frites",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Pasta mit Zucchini, Kürbis und Hartkäse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Hausgemachte Kartoffelsuppe",
+    "b": [
+     "Putenwiener",
+     "Körnerflutes"
+    ]
+   }
+  ],
+  "2026-04-13": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Schweineschnitzel mit Paprikasoße",
+    "b": [
+     "Pasta",
+     "Karottensalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüsereis",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Indisches Butter Chicken",
+    "b": [
+     "Basmatireis"
+    ]
+   }
+  ],
+  "2026-04-14": [
+   {
+    "l": "Menü 1",
+    "n": "Gebratene Hähnchenbrust mit Asia Gemüsesoße",
+    "b": [
+     "Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Käsespätzle mit Röstzwiebeln",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gebratener Chilli Lyoner mit Ketchup oder Senf",
+    "b": [
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-04-15": [
+   {
+    "l": "Menü 1",
+    "n": "Köttbullar mit Rahmsoße",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert",
+     "Hausgemachter Kartoffelstampf"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Pasta „Mediterran“ mit Käse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Hähnchenbrustfilet mit Curry-Kokos-Gemüse",
+    "b": [
+     "Basmatireis"
+    ]
+   }
+  ],
+  "2026-04-16": [
+   {
+    "l": "Menü 1",
+    "n": "Pasta mit Bolognese",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Risotto con funghi",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Chickenburger mit Chilli-Cheese-Soße",
+    "b": [
+     "Pommes Frites"
+    ]
    }
   ],
   "2026-04-17": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet natur mit Tomatensoße",
+    "b": [
+     "Kartoffeln oder Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Gebratene Nudeln „Asia“ mit Gemüse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Pulled Turkey mit Weißkrautsalat und Bratkartoffeln"
+   }
+  ],
+  "2026-04-20": [
+   {
+    "l": "Menü 1",
+    "n": "Schweinegeschnetzeltes in Rahmsoße",
+    "b": [
+     "Spätzle",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Thai Gemüsecurry (Vegan)",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Paniertes Putenschnitzel mit Zitrone",
+    "b": [
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-04-21": [
+   {
+    "l": "Menü 1",
+    "n": "Gemüseschnitzel mit Tomatensoße",
+    "b": [
+     "Salzkartoffeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Pasta mit Pesto aus Karotten und Sonnenblumenkernen",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gekochte Eier in Senfsoße, Kartoffeln",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing"
+    ]
+   }
+  ],
+  "2026-04-22": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Hähnchenschnitzel mit Rahmsoße",
+    "b": [
+     "Nudeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse „a la Creme“",
+    "b": [
+     "Cous Cous",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Rindergeschnetzeltes",
+    "b": [
+     "Apfelrotkohl",
+     "Semmelknödel"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Tagesessen: Schweinefleisch in Gemüsecurry mit Langkornreis",
+    "b": [
+     "Solange der Vorrat reicht!"
+    ]
+   }
+  ],
+  "2026-04-23": [
+   {
+    "l": "Menü 1",
+    "n": "Spaghetti „Carbonara“",
+    "b": [
+     "Weißkraut-Karottensalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Kartoffel mit Wirsinggemüse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Cheeseburger",
+    "b": [
+     "Pommes Frites"
+    ]
    }
   ],
   "2026-04-24": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet im Backteig mit Kräuter-Dip",
+    "b": [
+     "Bratkartoffeln oder Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Gemüse mit Glasnudeln in Teriyakisoße",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Schweinefiletpfanne mit Champignon-Rahmsoße",
+    "b": [
+     "Spätzle"
+    ]
    }
   ],
-  "2026-05-01": [
+  "2026-04-27": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Hühnerfrikassee",
+    "b": [
+     "Reis",
+     "Rote Bete Salat",
+     "Dessert siehe Aushang"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Pasta mit Tomaten, Zucchini und Hartkäse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "2 Panierte Schweineschnitzel „Elsässer Art“ mit Käse überbacken",
+    "b": [
+     "Reis oder Nudeln"
+    ]
+   }
+  ],
+  "2026-04-28": [
+   {
+    "l": "Menü 1",
+    "n": "Gebackene Hähnchenkeule mit Ajvar-Soße",
+    "b": [
+     "Reis oder Nudeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Veganes Linsencurry von roten Linsen",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinerückensteak überbacken mit Tomaten-Mozzarella und Tomatensoße",
+    "b": [
+     "Kräuter-Nudeln"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Hühnerfrikassee",
+    "b": [
+     "Langkornreis"
+    ]
+   }
+  ],
+  "2026-04-29": [
+   {
+    "l": "Menü 1",
+    "n": "Kartoffel-Chilli Lyoner-Pfanne",
+    "b": [
+     "Weisskrautsalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gnocchi in Pesto Rosso-Sahnesoße",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Lachsfilet mit Dill-Sahnesoße",
+    "b": [
+     "Salzkartoffeln"
+    ]
+   }
+  ],
+  "2026-04-30": [
+   {
+    "l": "Menü 1",
+    "n": "Nasi Goreng (Hähnchenfleisch und Ei)",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Buntes Gemüse mit Tofu",
+    "b": [
+     "Curry-Bratkartoffeln",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Kartoffel-Chicken-Bowl"
+   }
+  ],
+  "2026-05-04": [
+   {
+    "l": "Menü 1",
+    "n": "Chickentaler mit Teriyaki-Soße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüsebolognese mit Pasta und Käse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Lasagne"
+   }
+  ],
+  "2026-05-05": [
+   {
+    "l": "Menü 1",
+    "n": "Pfannengemüse „a la Gyros“",
+    "b": [
+     "Reis",
+     "Weißkrautsalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Vegan: Buntes Gemüse",
+    "b": [
+     "Pommes Wedges",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Mexico-Bowl mit Reis, Mais, Bohnen und Guacamole"
+   }
+  ],
+  "2026-05-06": [
+   {
+    "l": "Menü 1",
+    "n": "Currywurst mit Currysoße",
+    "b": [
+     "Bratkartoffeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse-Paella mit Knoblauch-Dip",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Kebab-Teller (Hähnchen) mit Kebab-Soße",
+    "b": [
+     "Pommes Frites"
+    ]
+   }
+  ],
+  "2026-05-07": [
+   {
+    "l": "Menü 1",
+    "n": "„Asia“ Spaghetti mit Hähnchenfleisch",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse-Gersten-Pfanne mit Saure-Sahne-Kräuter-Dip",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Putensteak mit Ratatouille Gemüse",
+    "b": [
+     "Cous Cous"
+    ]
    }
   ],
   "2026-05-08": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet paniert mit Kräuter-Dip",
+    "b": [
+     "Salzkartoffeln oder Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Gemüseschnitzel mit Tomaten-Feta-Dip",
+    "b": [
+     "Pasta",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Wrap gefüllt mit Geflügel und Salat dazu Curry-Dip"
+   }
+  ],
+  "2026-05-11": [
+   {
+    "l": "Menü 1",
+    "n": "Frikadelle (Rind) mit Bratensoße",
+    "b": [
+     "Hausgemachter Kartoffel-Möhrenstampf",
+     "Weißkrautsalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Blumenkohl-Käse-Medaillon mit Tomatensoße",
+    "b": [
+     "Reis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gebratene Merguez mit Zwiebelsoße",
+    "b": [
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-05-12": [
+   {
+    "l": "Menü 1",
+    "n": "Ungarisches Schweinegeschnetzeltes",
+    "b": [
+     "Reis",
+     "Karottensalat",
+     "Pudding „Latte Macciato“/ Nussnougat"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Käsespätzle mit Röstzwiebeln",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Hähnchenschwenker",
+    "b": [
+     "Nudelsalat"
+    ]
+   }
+  ],
+  "2026-05-13": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Hähnchenschnitzel mit Rahmsoße",
+    "b": [
+     "Fusilli Pasta",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüsestreifen in Kokos-Tomatensoße mit Tofu",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Fisch-Bowl: Kabeljau, Jasminreis, Gurken, Ingwer, Minze, Limetten-Mayo"
    }
   ],
   "2026-05-15": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Gebackenes Seelachsfilet in Eihülle mit Spinatsoße",
+    "b": [
+     "Reis",
+     "Nudelsalat oder Kartoffeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Bohnen-Chili (Vegan)",
+    "b": [
+     "Cous Cous",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Wurstsalat",
+    "b": [
+     "Pommes Wedges"
+    ]
+   }
+  ],
+  "2026-05-18": [
+   {
+    "l": "Menü 1",
+    "n": "Seelachsfilet paniert",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert",
+     "Kartoffeln in Lauchcremesoße"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Woche der Nachhaltigkeit - Pasta mit veganer Linsenbolognese",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Dessert Kokoks-Vanilie-Pudding (Vegan)"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gebratener Chilli Lyoner mit Ketchup oder Senf",
+    "b": [
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-05-19": [
+   {
+    "l": "Menü 1",
+    "n": "Pasta mit Tomaten, Zucchini und Hartkäse",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Erdbeer Joghurt"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Pilzragout (Vegan)",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Reibekuchen mit Apfelmus"
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Tagesessen: Veganes Linsenbolo mit Reis",
+    "b": [
+     "Solange der Vorrat reicht!"
+    ]
+   }
+  ],
+  "2026-05-20": [
+   {
+    "l": "Menü 1",
+    "n": "Hähnchengeschnetzeltes „Teriyaki“",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Kartoffel mit Wirsinggemüse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "2 Panierte Schweineschnitzel mit Rahmsoße „Crema“",
+    "b": [
+     "Penne"
+    ]
+   }
+  ],
+  "2026-05-21": [
+   {
+    "l": "Menü 1",
+    "n": "Pasta Bolognese",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Broccoli-Nussecke mit Karotten-Pesto",
+    "b": [
+     "Gerstoni",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Indisches Butter Chicken",
+    "b": [
+     "Basmatireis"
+    ]
    }
   ],
   "2026-05-22": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Gebratene Hähnchenbrust mit Paprika-Rahmsoße",
+    "b": [
+     "Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Gemüse in Erdnussoße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Schweinefiletpfanne mit Champignon-Rahmsoße",
+    "b": [
+     "Nudeln"
+    ]
+   }
+  ],
+  "2026-05-26": [
+   {
+    "l": "Menü 1",
+    "n": "Ungarisches Schweinegulasch",
+    "b": [
+     "Reis",
+     "Tagesdessert",
+     "Weißkrautsalat"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Chili sin Carne",
+    "b": [
+     "Cous Cous",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Frischer Spargel mit Sauce Hollandaise, Kartoffeln"
+   }
+  ],
+  "2026-05-27": [
+   {
+    "l": "Menü 1",
+    "n": "Pasta con Carne (Rind)",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Spätzle-Gemüsepfanne",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Paniertes Putenschnitzel",
+    "b": [
+     "Zitrone",
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-05-28": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Schweineschnitzel",
+    "b": [
+     "Rahmsoße",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert",
+     "Langkornreis"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Pasta mit Tomatensoße und Käse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Grillkartoffel",
+    "b": [
+     "Vegan: Soja-Gyros oder",
+     "Hähnchenkebab-Fleisch",
+     "Tomaten mit Zwiebeln",
+     "Bunter Blattsalat",
+     "Rotkraut",
+     "Weisskraut",
+     "Balsamico-Dressing",
+     "veganer Limetten-Dip"
+    ]
    }
   ],
   "2026-05-29": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet natur",
+    "b": [
+     "Zitronenbuttersoße",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert",
+     "Kräuter-Kartoffeln"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Gemüsereis (vegan)",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Schweinebraten",
+    "b": [
+     "Zwiebelsoße",
+     "Bratkartoffeln"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Tagesessen: Rindergeschnetzeltes",
+    "b": [
+     "Spätzle"
+    ]
+   }
+  ],
+  "2026-06-01": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Hähnchenschnitzel mit Tomaten-Käsesoße",
+    "b": [
+     "Pasta",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse in Teriyakisoße",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinefilet in Rotweinsoße",
+    "b": [
+     "Speckbohnen und Nudeln"
+    ]
+   }
+  ],
+  "2026-06-02": [
+   {
+    "l": "Menü 1",
+    "n": "Kartoffel-Gemüse-Pfanne mit Kräuter-Dip",
+    "b": [
+     "Karottensalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Auberginen-Gemüsecurry (Vegan)",
+    "b": [
+     "Cous Cous",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Sellerieschnitzel mit Kräuterquark",
+    "b": [
+     "Salzkartoffeln"
+    ]
+   }
+  ],
+  "2026-06-03": [
+   {
+    "l": "Menü 1",
+    "n": "Schweinegeschnetzeltes mit Gemüse",
+    "b": [
+     "Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Kartoffelgratin",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Chickenburger mit Chilli-Cheese-Soße",
+    "b": [
+     "Pommes Frites"
+    ]
    }
   ],
   "2026-06-05": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet im Backteig mit Kräuter-Dip",
+    "b": [
+     "Bratkartoffeln oder Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Überbackene Pasta mit Tomatensoße und Käse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Chicken-Caesar-Bowl mit Butter-Crostini"
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Tagesessen: Schweinegeschnetzeltes mit Gemüse und Reis",
+    "b": [
+     "Solange der Vorrat reicht!"
+    ]
+   }
+  ],
+  "2026-06-08": [
+   {
+    "l": "Menü 1",
+    "n": "Gebratene Rindswurst mit Kartoffelpüree und Bratensoße",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Pasta mit Zucchini, Pilzen, Tomaten und Hartkäse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Merguez-Frikadelle mit Kartoffelstampf und Bratensoße",
+    "b": [
+     "Gurkensalat"
+    ]
+   }
+  ],
+  "2026-06-09": [
+   {
+    "l": "Menü 1",
+    "n": "Nasi Goreng (Hähnchenfleisch und Ei)",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Vanillapudding"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüseschnitzel mit Currysoße",
+    "b": [
+     "Ebly",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Flammkuchen „Elsässer Art“"
+   }
+  ],
+  "2026-06-10": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Hähnchenschnitzel mit Zitrone",
+    "b": [
+     "Mediterraner Nudelsalat",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Vegan: Kichererbsencurry",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schwenker vom Schwein mit Knoblauch-Paprika Dip",
+    "b": [
+     "Kartoffelsalat"
+    ]
+   }
+  ],
+  "2026-06-11": [
+   {
+    "l": "Menü 1",
+    "n": "Schweinegeschnetzeltes „Teriyaki“",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gnocchi mit Tomatensoße und Käse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Lammcurry",
+    "b": [
+     "Jasminreis"
+    ]
    }
   ],
   "2026-06-12": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Gebackenes Seelachsfilet in Eihülle mit Cocktail-Dip",
+    "b": [
+     "Pommes Frites",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Gemüse mit Gersten und Joghurt-Kräuter-Dip",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Hausgemachter Chili-Rinderhackbraten",
+    "b": [
+     "Pommes Frites",
+     "Weißkrautsalat"
+    ]
    }
   ],
-  "2026-06-19": [
+  "2026-06-15": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Frikadelle (Rind)",
+    "b": [
+     "Paprikasoße",
+     "Pasta",
+     "Karottensalat",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Ratatouillegemüse",
+    "b": [
+     "Bulgur",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Gebratenes Hähnchenbrustfilet",
+    "b": [
+     "Zitronenbuttersoße",
+     "Kräuter-Pasta"
+    ]
+   }
+  ],
+  "2026-06-16": [
+   {
+    "l": "Menü 1",
+    "n": "Veggietag: Asia Gebratene Nudeln mit Gemüse",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Veggietag: Pilzragout (vegan)",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Veggietag: Pizza Caprese (Tomaten-Mozzarella und Basilikum)"
+   }
+  ],
+  "2026-06-17": [
+   {
+    "l": "Menü 1",
+    "n": "Spaghetti Carbonara",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Broccoli-Blumenkohl mit Sauce Hollandaise",
+    "b": [
+     "Salzkartoffeln",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Pommes Loaded (Käsesoße, Burger Patty Rind, Tomaten, Gurken, Jalapenos)"
+   }
+  ],
+  "2026-06-18": [
+   {
+    "l": "Menü 1",
+    "n": "Gebackene Hähnchenkeule mit Zwiebelsoße",
+    "b": [
+     "Pommes Frites",
+     "Weißkrautsalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Sojageschnetzeltes in Kokos-Tomatensoße",
+    "b": [
+     "Cous Cous",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Paniertes Kabeljaufilet mit Zitrone",
+    "b": [
+     "Kartoffel-Gurkensalat"
+    ]
+   }
+  ],
+  "2026-06-22": [
+   {
+    "l": "Menü 1",
+    "n": "Pasta mit Bolognese",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Erdbeerjoghurt"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Paprikagulasch",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Germknödel mit Kirschfüllung und Vanillesoße",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Dressing mit Saure Sahne"
+    ]
+   }
+  ],
+  "2026-06-23": [
+   {
+    "l": "Menü 1",
+    "n": "Putengeschnetzeltes in Currysoße",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Veganes Linsenbolo",
+    "b": [
+     "Pasta",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Pulled Turkey",
+    "b": [
+     "Weißkrautsalat",
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-06-24": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Schweineschnitzel mit Rahmsoße",
+    "b": [
+     "Spätzle",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Zucchini-Gemüsecurry (Vegan)",
+    "b": [
+     "Salzkartoffeln",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Wrap „a la Kebab“",
+    "b": [
+     "Kebabsoße"
+    ]
+   }
+  ],
+  "2026-06-25": [
+   {
+    "l": "Menü 1",
+    "n": "Spaghetti mit Meeresfrüchte",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Vegan Buntes Gemüse",
+    "b": [
+     "Pommes Wedges",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Hähnchenbrustfilet im Backteig dazu Süß-Sauersoße",
+    "b": [
+     "Basmatireis"
+    ]
    }
   ],
   "2026-06-26": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Wikingertopf (Hackbällchen in Rahmsoße)",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Gemüse in Teriyakisoße mit Tofu",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Hähnchenschwenker",
+    "b": [
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-06-29": [
+   {
+    "l": "Menü 1",
+    "n": "Chickentaler mit mit Teriyaki-Soße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse-Paella mit Knoblauch-Dip",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gebratene Merguez mit Zwiebelsoße",
+    "b": [
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-06-30": [
+   {
+    "l": "Menü 1",
+    "n": "Pasta mit Tomaten, Zucchini und Hartkäse",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Käsespätzle mit Röstzwiebeln",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Mexico-Bowl mit Reis, Mais, Bohnen und Guacamole"
+   }
+  ],
+  "2026-07-01": [
+   {
+    "l": "Menü 1",
+    "n": "Gebratene Hähnchenbrust",
+    "b": [
+     "Gemüse",
+     "Cous Cous",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "4 Kartoffeltaschen mit Kräuter-Dip",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Riesen Schweineschnitzel mit Buntem Salat",
+    "b": [
+     "Kräuterdressing",
+     "Dressing mit Saure Sahne"
+    ]
+   }
+  ],
+  "2026-07-02": [
+   {
+    "l": "Menü 1",
+    "n": "Hähnchen Cordon bleu mit Bratensoße",
+    "b": [
+     "Gemüsereis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Vegan: Kichererbsen-Kartoffelcurry-Topf",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Vietnamesische Nudel-Bowl mit Cashewkerne"
    }
   ],
   "2026-07-03": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Fischburger (Cocktailsoße, Salat, Tomaten,Gurken)",
+    "b": [
+     "Tagesdessert",
+     "Bratkartoffeln"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Überbackene Pasta mit Tomatensoße und Käse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Gebratener Chilli Lyoner mit Ketchup oder Senf",
+    "b": [
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-07-06": [
+   {
+    "l": "Menü 1",
+    "n": "Hähnchengeschnetzeltes in Currysoße",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Kartoffel-Gemüse-Pfanne",
+    "b": [
+     "Kräuter-Dip",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinerückensteak überbacken mit Tomaten-Mozzarella",
+    "b": [
+     "Tomatensoße",
+     "Beilagen: Nudeln oder Reis"
+    ]
+   }
+  ],
+  "2026-07-07": [
+   {
+    "l": "Menü 1",
+    "n": "Pasta con Carne (Rind)",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Linsencurry",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst",
+     "Langkornreis"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Paniertes Putenschnitzel",
+    "b": [
+     "Zitrone",
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-07-08": [
+   {
+    "l": "Menü 1",
+    "n": "Schweinegeschnetzeltes in Rahmsoße",
+    "b": [
+     "Spätzle",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Kartoffeln mit Pesto aus Karotten, Sonnenblumenkernen und Cocktailtomaten",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Cheeseburger",
+    "b": [
+     "Pommes Frites"
+    ]
+   }
+  ],
+  "2026-07-09": [
+   {
+    "l": "Menü 1",
+    "n": "Currywurst",
+    "b": [
+     "Currysoße",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert",
+     "Pommes Frites"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Pasta mit Gemüsebolognese und Käse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinefilet im Bacon-Käsemantel",
+    "b": [
+     "Paprika-Rahmsoße",
+     "Langkornreis"
+    ]
    }
   ],
   "2026-07-10": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet paniert",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert",
+     "Kartoffeln in Sahnesoße"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Ratatouillegemüse",
+    "b": [
+     "Bulgur",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Indisches Butter Chicken",
+    "b": [
+     "Basmatireis"
+    ]
+   }
+  ],
+  "2026-07-13": [
+   {
+    "l": "Menü 1",
+    "n": "Nasi Goreng (Schweinefleisch und Ei)",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Cous-Cous-Gemüsepfanne",
+    "b": [
+     "Tomaten-Dip",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Hähnchenbrust auf Thai-Gemüsecurry",
+    "b": [
+     "Basmatireis"
+    ]
+   }
+  ],
+  "2026-07-14": [
+   {
+    "l": "Menü 1",
+    "n": "Gnocchi mit Tomatensoße und Käse",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Risotto con funghi",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gekochte Eier in Senfsoße mit Kartoffeln",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing"
+    ]
+   }
+  ],
+  "2026-07-15": [
+   {
+    "l": "Menü 1",
+    "n": "Chicken in Gemüse-Sahnesoße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Bratkartoffeln mit Kräutercreme und Lauchzwiebeln",
+    "b": [
+     "Bunter Rohkostsalat",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Pizza Kebab",
+    "b": [
+     "Kebabsoße"
+    ]
+   }
+  ],
+  "2026-07-16": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Hähnchenschnitzel",
+    "b": [
+     "Mediterraner Nudelsalat",
+     "Zitrone",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gebratener Blumenkohl",
+    "b": [
+     "Gerste",
+     "Karotten-Dip",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Wurstsalat",
+    "b": [
+     "Bratkartoffeln"
+    ]
    }
   ],
   "2026-07-17": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet paniert",
+    "b": [
+     "Gemüsestreifen in Sahnesoße",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert",
+     "Langkornreis"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Spätzle-Gemüsepfanne",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Mini-Hackbällchen in",
+    "b": [
+     "Tomatensoße",
+     "Langkornreis oder Nudeln"
+    ]
+   }
+  ],
+  "2026-07-20": [
+   {
+    "l": "Menü 1",
+    "n": "Ungarisches Hähnchengulasch",
+    "b": [
+     "Reis",
+     "Weißkrautsalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüsegratin",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst",
+     "Salzkartoffeln"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gebratene Merguez mit Zwiebelsoße",
+    "b": [
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-07-21": [
+   {
+    "l": "Menü 1",
+    "n": "Asia Rinderhackfleisch-Topf",
+    "b": [
+     "Reis oder Nudeln",
+     "Karottensalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Zucchini-Cous-Cous-Pfanne mit Tomatensoße",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Pommes „Loaded“ (Käsesoße, Rinderhack, Tomaten, Gurken, Jalapenos)"
+   }
+  ],
+  "2026-07-22": [
+   {
+    "l": "Menü 1",
+    "n": "Kartoffel-Chilli Lyoner-Pfanne",
+    "b": [
+     "Tagesdessert",
+     "Weißkrautsalat"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Pasta mit Bohnen, Pilze, Tomaten und Hartkäse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Käsenudeln mit Knusperschnitzel"
+   }
+  ],
+  "2026-07-23": [
+   {
+    "l": "Menü 1",
+    "n": "Spaghetti „Carbonara“",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Kartoffel-Broccoli-Pfanne mit Kräuter-Dip",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Überbackener Burrito mit Gemüse gefüllt",
+    "b": [
+     "Cous Cous"
+    ]
    }
   ],
   "2026-07-24": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet natur mit Buttersoße",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Asia Nudeln mit Gemüse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Lasagne"
+   }
+  ],
+  "2026-07-27": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Schweineschnitzel „Jäger Art“",
+    "b": [
+     "Bratkartoffeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüsereis (Vegan)",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Putensteak mit Paprika-Rahmsoße",
+    "b": [
+     "Reis oder Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-07-28": [
+   {
+    "l": "Menü 1",
+    "n": "Schupfnudelpfanne mit Gemüse",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Pasta mit Tomaten-Gemüsesoße und Käse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gebackener Camembert mit Wildpreiselbeeren",
+    "b": [
+     "Salzkartoffeln"
+    ]
+   }
+  ],
+  "2026-07-29": [
+   {
+    "l": "Menü 1",
+    "n": "Hähnchenbrust-Streifen in Teriyaki-Soße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "4 Kartoffeltaschen mit Kräuter-Dip",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinefilet mit Gemüse-Curry-Kokossoße",
+    "b": [
+     "Basmatireis oder Nudeln"
+    ]
+   }
+  ],
+  "2026-07-30": [
+   {
+    "l": "Menü 1",
+    "n": "Pasta con Carne (Schwein)",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüseschnitzel mit Currysoße",
+    "b": [
+     "Ebly oder Cous-Cous",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gemüselasagne"
    }
   ],
   "2026-07-31": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet paniert",
+    "b": [
+     "Kartoffelsalat mit Mayo oder Salzkartoffeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Linsen-Gemüsecurry",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Hähnchenbrustfiletstreifen in Süß-Sauersoße",
+    "b": [
+     "Basmatireis"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Tagesessen: Pasta con Carne (Schwein)",
+    "b": [
+     "Solange der Vorrat reicht!"
+    ]
+   }
+  ],
+  "2026-08-03": [
+   {
+    "l": "Menü 1",
+    "n": "Seelachsfilet im Backteig mit Kräuter-Dip",
+    "b": [
+     "Salzkartoffeln oder Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Ratatouillegemüse",
+    "b": [
+     "Bulgur",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Rindergeschnetzeltes in Thai-Gemüsecurry",
+    "b": [
+     "Basmatireis"
+    ]
+   }
+  ],
+  "2026-08-04": [
+   {
+    "l": "Menü 1",
+    "n": "Bratwurst mit Currysoße",
+    "b": [
+     "Pommes Wedges",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse „a la Creme“",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Kartoffel-Chicken-Bowl"
+   }
+  ],
+  "2026-08-05": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Schweineschnitzel mit Paprika-Rahmsoße",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Vegan: Kichererbsen-Kartoffelcurry-Topf",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Chickenburger mit Chilli-Cheese-Soße",
+    "b": [
+     "Pommes Frites"
+    ]
+   }
+  ],
+  "2026-08-06": [
+   {
+    "l": "Menü 1",
+    "n": "Frikadelle (Rind) mit Rahmsoße „Crema“",
+    "b": [
+     "Spätzle",
+     "Karottensalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse in Teriyakisoße mit Tofu",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Hähnchenschwenker",
+    "b": [
+     "Mediterraner Nudelsalat"
+    ]
    }
   ],
   "2026-08-07": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Putengeschnetzeltes mit Rahmsoße „Brasilien“",
+    "b": [
+     "Kräuterreis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Gnocchi mit Tomatensoße und Käse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Lachsfilet mit Dill-Sahnesoße",
+    "b": [
+     "Salzkartoffeln"
+    ]
+   }
+  ],
+  "2026-08-10": [
+   {
+    "l": "Menü 1",
+    "n": "mensaVital: Hähnchenstreifen in Rucolasoße mit Makkaroni",
+    "b": [
+     "Karottensalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Sojageschnetzeltes in Kokos-Tomatensoße",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst",
+     "Langkornreis"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schwenker vom Schwein",
+    "b": [
+     "Chili Dip",
+     "Pommes Frites"
+    ]
+   }
+  ],
+  "2026-08-11": [
+   {
+    "l": "Menü 1",
+    "n": "Pfannengemüse à la Gyros",
+    "b": [
+     "Tzatziki",
+     "Reis",
+     "Weisskrautsalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Käsespätzle mit Röstzwiebeln",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Reibekuchen mit Apfelmus"
+   }
+  ],
+  "2026-08-12": [
+   {
+    "l": "Menü 1",
+    "n": "Wikingertopf (Hackbällchen in Rahmsoße)",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert",
+     "Penne"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Überbackene Pasta mit Tomatensoße und Käse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Pizza mit Salami"
+   }
+  ],
+  "2026-08-13": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Hähnchenschnitzel",
+    "b": [
+     "Pfeffer-Rahmsoße",
+     "Bratkartoffeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Vegan: Gemüse mit Kichererbsen",
+    "b": [
+     "Gebratener Basmatireis und Röstzwiebeln",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinefiletpfanne",
+    "b": [
+     "Champignon-Rahmsoße",
+     "Spätzle"
+    ]
    }
   ],
   "2026-08-14": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Spaghetti mit Meeresfrüchten",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Broccoli-Nussecke",
+    "b": [
+     "Gemüse-Dip",
+     "Cous Cous",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Wrap mit Pulled Turkey, Salat und Barbecuesoße"
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Tagesessen Schweinefiletpfanne",
+    "b": [
+     "Champignon-Rahmsoße",
+     "Reis oder Nudeln"
+    ]
+   }
+  ],
+  "2026-08-17": [
+   {
+    "l": "Menü 1",
+    "n": "Hühnerfrikassee",
+    "b": [
+     "Rote Bete Salat",
+     "Tagesdessert",
+     "Langkornreis"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse-Cous-Cous-Pfanne",
+    "b": [
+     "Knoblauch-Dip",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Wurstsalat",
+    "b": [
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-08-18": [
+   {
+    "l": "Menü 1",
+    "n": "Bolognese mit Pasta",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Paprikagulasch",
+    "b": [
+     "Ebly",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinerückensteak überbacken mit Tomaten-Mozzarella",
+    "b": [
+     "Tomatensoße",
+     "Beilagen: Nudeln oder Reis"
+    ]
+   }
+  ],
+  "2026-08-19": [
+   {
+    "l": "Menü 1",
+    "n": "Schweinegeschnetzeltes in Sahnesoße",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert",
+     "Langkornreis"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Zucchini-Gemüsecurry (Vegan)",
+    "b": [
+     "Pasta",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Cheeseburger",
+    "b": [
+     "Pommes Frites"
+    ]
+   }
+  ],
+  "2026-08-20": [
+   {
+    "l": "Menü 1",
+    "n": "Chilli Lyoner-Topf",
+    "b": [
+     "Nudeln",
+     "Weisskrautsalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse mit Sauce Hollandaise",
+    "b": [
+     "Salzkartoffeln",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Flammkuchen mit Cocktailtomaten und Basilikumpesto"
    }
   ],
   "2026-08-21": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet paniert",
+    "b": [
+     "Pommes Frites",
+     "Cocktail-Dip",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Blumenkohl-Käse-Medaillon",
+    "b": [
+     "Reis",
+     "Jäger Art",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Cevapcici",
+    "b": [
+     "Ajvar",
+     "Pommes Frites"
+    ]
+   }
+  ],
+  "2026-08-24": [
+   {
+    "l": "Menü 1",
+    "n": "Nasi Goreng (Schweinefleisch und Ei)",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Spätzle-Gemüsepfanne",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Hähnchenschnitzel im Knusperpanade",
+    "b": [
+     "Basmatireis",
+     "Erdnusssoße"
+    ]
+   }
+  ],
+  "2026-08-25": [
+   {
+    "l": "Menü 1",
+    "n": "Kartoffel-Gemüse-Pfanne mit Fetakäse (Kuhmilch)",
+    "b": [
+     "Karottensalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Pilzragout (Vegan)",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gefüllte Aubergine Überbacken",
+    "b": [
+     "Paprikareis"
+    ]
+   }
+  ],
+  "2026-08-26": [
+   {
+    "l": "Menü 1",
+    "n": "Asia Rinderhackfleisch-Topf",
+    "b": [
+     "Reis oder Nudeln",
+     "Weisskrautsalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Belugalinsen-Gemüsecurry",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Riesen Schweineschnitzel",
+    "b": [
+     "Buntem Salat",
+     "Kräuterdressing",
+     "Dressing mit Saure Sahne"
+    ]
+   }
+  ],
+  "2026-08-27": [
+   {
+    "l": "Menü 1",
+    "n": "Gebackene Hähnchenkeule",
+    "b": [
+     "Pommes Frites",
+     "Ketchup",
+     "Weißkrautsalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Ratatouillegemüse",
+    "b": [
+     "Gerste",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Anti-Pasti-Teller",
+    "b": [
+     "Brötchen"
+    ]
    }
   ],
   "2026-08-28": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Schlemmerfilet Bordelaise",
+    "b": [
+     "Salzkartoffeln oder Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Schupfnudelpfanne mit Gemüse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Vietnamesische Nudel-Bowl mit Cashewkerne"
+   }
+  ],
+  "2026-08-31": [
+   {
+    "l": "Menü 1",
+    "n": "Frikadelle (Rind)",
+    "b": [
+     "Currysoße",
+     "Bratkartoffeln",
+     "Karottensalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Chili sin Carne mit Nachos Chips",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst",
+     "Langkornreis"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Chickenburger mit Burgersoße",
+    "b": [
+     "Pommes Frites"
+    ]
+   }
+  ],
+  "2026-09-01": [
+   {
+    "l": "Menü 1",
+    "n": "Putengeschnetzeltes in Curryrahmsoße",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert",
+     "Langkornreis"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüseschnitzel",
+    "b": [
+     "Nudeln",
+     "Tomatensoße",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Merguezfrikadelle",
+    "b": [
+     "Nudelsalat",
+     "Senf"
+    ]
+   }
+  ],
+  "2026-09-02": [
+   {
+    "l": "Menü 1",
+    "n": "Spaghetti Carbonara",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüsestreifen in Kokos-Tomatensoße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Paniertes Putenschnitzel",
+    "b": [
+     "Bratkartoffeln",
+     "Zitrone"
+    ]
+   }
+  ],
+  "2026-09-03": [
+   {
+    "l": "Menü 1",
+    "n": "Pfannengyros (Schweinegeschnetzeltes)",
+    "b": [
+     "Tzatziki",
+     "Reis",
+     "Weisskrautsalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Nudeln mit Tomaten-Sahne Soße",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Indisches Butter Chicken",
+    "b": [
+     "Basmatireis"
+    ]
    }
   ],
   "2026-09-04": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet Paniert",
+    "b": [
+     "Rahmspinatsoße",
+     "Salzkartoffeln oder Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Gemüse-Cous-Cous-Pfanne",
+    "b": [
+     "Tomaten-Feta-Dip",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Gebackener Camembert mit Wildpreiselbeeren",
+    "b": [
+     "Salzkartoffeln"
+    ]
+   }
+  ],
+  "2026-09-07": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Schweineschnitzel",
+    "b": [
+     "Paprika-Rahmsoße",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert",
+     "Langkornreis"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse-Ebly-Paella",
+    "b": [
+     "Knoblauch-Dip",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Putenstreifen in Gemüse-Koskossoße",
+    "b": [
+     "Basmatireis"
+    ]
+   }
+  ],
+  "2026-09-08": [
+   {
+    "l": "Menü 1",
+    "n": "Asia Gebratene Nudeln mit Gemüse",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Paradiescreme Vanille"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse-Köttbullar",
+    "b": [
+     "Tomatensoße",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst",
+     "Langkornreis"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Reibekuchen mit Apfelmus"
+   }
+  ],
+  "2026-09-09": [
+   {
+    "l": "Menü 1",
+    "n": "Ungarisches Schweinegulasch",
+    "b": [
+     "Reis",
+     "Weißkrautsalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Sojageschnetzeltes in Kokossoße",
+    "b": [
+     "Salzkartoffeln",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Paniertes Hähnchenbrustfilet mit Hartkäse",
+    "b": [
+     "Tomatensoße",
+     "Pasta"
+    ]
+   }
+  ],
+  "2026-09-10": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Pangasius Fischfilet",
+    "b": [
+     "Kartoffelsalat",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Pasta mit Pesto aus Karotten und Sonnenblumenkernen",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gnocchi Türkische Art (Rinderhack, Joghurt, Minze)"
    }
   ],
   "2026-09-11": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Bolognese",
+    "b": [
+     "Auflauf",
+     "Weisskrautsalat",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Mini Frühlingsrolle Vegan",
+    "b": [
+     "Reis",
+     "Asia-Gemüse-Soße",
+     "Karottensalat",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Lachsfilet mit Zitronen-Buttersoße",
+    "b": [
+     "Salzkartoffeln oder Reis"
+    ]
+   }
+  ],
+  "2026-09-14": [
+   {
+    "l": "Menü 1",
+    "n": "Schweinegeschnetzeltes Jäger Art",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert",
+     "Langkornreis"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüsebolognese",
+    "b": [
+     "Pasta und Käse",
+     "Karottensalat",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Rindergeschnetzeltes in Senfsoße",
+    "b": [
+     "Reis oder Nudeln"
+    ]
+   }
+  ],
+  "2026-09-15": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Hähnchenschnitzel",
+    "b": [
+     "Rahmsoße",
+     "Spätzle",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Ratatouillegemüse",
+    "b": [
+     "Gerste",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Spaghetti mit Lachsfilet, Spinat und Hartkäse"
+   }
+  ],
+  "2026-09-16": [
+   {
+    "l": "Menü 1",
+    "n": "Putengeschnetzeltes in Tomaten-Paprikasoße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Aktion Faires Menü: Vegan: Asiatische Reispfanne mit Cashewkernen",
+    "b": [
+     "Karottensalat mit Ananas",
+     "Schoko-Apfel-Quark"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Tagesessen: Flammkuchen Tomaten und Käse"
+   }
+  ],
+  "2026-09-17": [
+   {
+    "l": "Menü 1",
+    "n": "Gebratene Käsewurst",
+    "b": [
+     "Senf/Ketchup/Mayonnaise",
+     "Pommes Wedges",
+     "Gurkensalat",
+     "Tomaten",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüseschnitzel",
+    "b": [
+     "Pommes Wedges",
+     "Currysoße",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gebratenes Hähnchenbrustfilet mit Käsesoße",
+    "b": [
+     "Pasta"
+    ]
    }
   ],
   "2026-09-18": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet Paniert",
+    "b": [
+     "Dillrahmsoße",
+     "Salzkartoffeln oder Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Spaghetti (aus biologischem Anbau mit Pesto",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Hacksteak mit Hirtenkäse gefüllt",
+    "b": [
+     "Tomaten-Reis",
+     "Knoblauch-Dip"
+    ]
+   }
+  ],
+  "2026-09-21": [
+   {
+    "l": "Menü 1",
+    "n": "Frikadelle vom Rind",
+    "b": [
+     "Rahmsoße Crema",
+     "Reis oder Nudeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Cous Cous-Gemüsepfanne",
+    "b": [
+     "Karottensalat",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Chili Lyoner mit Bratkartoffeln",
+    "b": [
+     "Senf/Ketchup/Mayonnaise"
+    ]
+   }
+  ],
+  "2026-09-22": [
+   {
+    "l": "Menü 1",
+    "n": "Tortellini vegetarisch mit Tomatensoße",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse a la Creme",
+    "b": [
+     "Reis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "mensaVital: Limettenspaghetti mit Erbsen-Pilzragout"
+   }
+  ],
+  "2026-09-23": [
+   {
+    "l": "Menü 1",
+    "n": "Kartoffel-Hähnchengulasch",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Bananen Joghurt"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Reibekuchen mit Apfelmus",
+    "b": [
+     "Karottensalat",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Pizza mit Salami"
+   }
+  ],
+  "2026-09-24": [
+   {
+    "l": "Menü 1",
+    "n": "Schweinegeschnetzeltes Asia",
+    "b": [
+     "Asia Nudeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Vegetarische Maultaschen",
+    "b": [
+     "Kräutersoße",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Hähnchenbrust",
+    "b": [
+     "Pommes Frites",
+     "Currysoße"
+    ]
    }
   ],
   "2026-09-25": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Gebackenes Fischfilet",
+    "b": [
+     "Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert",
+     "Schnittlauchsoße"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Ebly mit Tomaten-Gemüse-Curry",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Hausgemachter Hackbraten (Rind)",
+    "b": [
+     "Rahmsoße Crema",
+     "Beilage: Reis oder Nudeln"
+    ]
+   }
+  ],
+  "2026-09-28": [
+   {
+    "l": "Menü 1",
+    "n": "Aktion zu gut für die Tonne: Wikingertopf",
+    "b": [
+     "Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Käsespätzle mit Röstzwiebeln",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Bun-Cha-Bowl mit Rinderhack"
+   }
+  ],
+  "2026-09-29": [
+   {
+    "l": "Menü 1",
+    "n": "Nasi Goreng (Hähnchen und Ei)",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Asiatische Nudelpfanne mit Cashewkernen",
+    "b": [
+     "Karottensalat mit Ananas",
+     "Schoko-Bananen-Quark"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinefiletpfanne mit Champignon-Rahmsoße",
+    "b": [
+     "Spätzle"
+    ]
+   }
+  ],
+  "2026-09-30": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Schweineschnitzel",
+    "b": [
+     "Paprikasoße",
+     "Beilage Nudel oder Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Pasta mit Spinatsoße und geriebenem Käse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Rindergeschnetzeltes in Teriyakisoße",
+    "b": [
+     "Beilage: Reis oder Nudel"
+    ]
+   }
+  ],
+  "2026-10-01": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Seelachsfilet",
+    "b": [
+     "Frankfurter Grüne-Soße",
+     "Salzkartoffeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Tomatisiertes Gemüse",
+    "b": [
+     "Bulgur",
+     "Blattsalat",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinebraten",
+    "b": [
+     "Zwiebelsoße",
+     "Bratkartoffeln"
+    ]
    }
   ],
   "2026-10-02": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Hähnchen Cordon bleu",
+    "b": [
+     "Gemüsereis",
+     "Bratensoße",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Spaghetti aglio olio",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Lachsfilet mit Dill-Sahnesoße",
+    "b": [
+     "Salzkartoffeln"
+    ]
+   }
+  ],
+  "2026-10-05": [
+   {
+    "l": "Menü 1",
+    "n": "Puten-Hähnchengeschnetzeltes",
+    "b": [
+     "Teigwaren Farfalle",
+     "Blattsalat",
+     "Dressing",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüseschnitzel",
+    "b": [
+     "Tomaten-Bechamelsoße",
+     "Reis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinerückensteak",
+    "b": [
+     "Speck-Bohnengemüse",
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-10-06": [
+   {
+    "l": "Menü 1",
+    "n": "Indisches Linsencurry",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Cous Cous mit Asia-Kokosgemüse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Burrito mit Gemüse",
+    "b": [
+     "Kräuterquark"
+    ]
+   }
+  ],
+  "2026-10-07": [
+   {
+    "l": "Menü 1",
+    "n": "Schweinegeschnetzeltes Teriyaki",
+    "b": [
+     "Asia Nudeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Champignonpfanne",
+    "b": [
+     "Curry-Bratkartoffeln",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gebratene Hähnchenbrust auf Paprika-Gemüse",
+    "b": [
+     "Chili-Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-10-08": [
+   {
+    "l": "Menü 1",
+    "n": "Hähnchenschnitzel",
+    "b": [
+     "Erbsen-Karottengemüse",
+     "Nudeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Broccoli-Kartoffel-Auflauf",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gebratene Rindswurst",
+    "b": [
+     "Paprikasoße",
+     "Bratkartoffeln"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Tagesessen: Schweinegeschnetzeltes Teriyaki",
+    "b": [
+     "Langkornreis"
+    ]
    }
   ],
   "2026-10-09": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Pangasius Fischfilet",
+    "b": [
+     "Tomaten-Kräutersoße",
+     "Basmatireis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Pasta mit Zucchini-Tomaten und Hartkäse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Hähnchenbrustfilet",
+    "b": [
+     "Curry-Kokos-Gemüse",
+     "Basmatireis"
+    ]
+   }
+  ],
+  "2026-10-12": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Hähnchenschnitzel",
+    "b": [
+     "Spätzle",
+     "Rahmsoße Crema",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse mit Glasnudeln in Teriyakisoße",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst",
+     "Basmatireis"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gebratene Merguez",
+    "b": [
+     "Zwiebelsoße",
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-10-13": [
+   {
+    "l": "Menü 1",
+    "n": "Bolognese mit Pasta",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Kichererbsen-Kartoffelcurry-Topf",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinefiletpfanne",
+    "b": [
+     "Champignon-Rahmsoße",
+     "Spätzle"
+    ]
+   }
+  ],
+  "2026-10-14": [
+   {
+    "l": "Menü 1",
+    "n": "Schweinegeschnetzeltes in Rahmsoße",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Spaghetti a la",
+    "b": [
+     "Pesto",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Chickenburger mit Burgersoße",
+    "b": [
+     "Pommes Frites"
+    ]
+   }
+  ],
+  "2026-10-15": [
+   {
+    "l": "Menü 1",
+    "n": "Gebratene Asia-Nudeln mit Gemüse oder Schweinefleisch",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse in Erdnusssoße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gnocchi Türkische Art (Rinderhack, Joghurt, Minze)"
    }
   ],
   "2026-10-16": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Schlemmerfilet Bordelaise",
+    "b": [
+     "Salzkartoffeln oder Reis",
+     "Kräuter-Sahnesoße",
+     "Karottensalat",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Gemüse-Köttbullar",
+    "b": [
+     "Tomatensoße",
+     "Cous Cous",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Putenstreifen in",
+    "b": [
+     "Gemüse-Koskossoße",
+     "Auswahl an Beilagen: Reis",
+     "Kartoffeln oder Cous-Cous"
+    ]
+   }
+  ],
+  "2026-10-19": [
+   {
+    "l": "Menü 1",
+    "n": "Frikadelle (Rind)",
+    "b": [
+     "Currysoße",
+     "Karottensalat",
+     "Tagesdessert",
+     "Langkornreis oder Kartoffeln"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Ratatouillegemüse",
+    "b": [
+     "Ebly",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Indisches Butter Chicken",
+    "b": [
+     "Basmatireis"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Tagesessen: Putenstreifen in Gemüse-Koskossoße",
+    "b": [
+     "Reis"
+    ]
+   }
+  ],
+  "2026-10-20": [
+   {
+    "l": "Menü 1",
+    "n": "Pasta",
+    "b": [
+     "Tomaten-Gemüsesoße und Käse",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Veganes Linsenbolo",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Kürbiscremesuppe",
+    "b": [
+     "Brötchen"
+    ]
+   }
+  ],
+  "2026-10-21": [
+   {
+    "l": "Menü 1",
+    "n": "Nasi Goreng (Hähnchenbrust und Ei)",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse in Tomatensoße mit Tofu",
+    "b": [
+     "Nudeln",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gebratener Chilli Lyoner mit Ketchup oder Senf",
+    "b": [
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-10-22": [
+   {
+    "l": "Menü 1",
+    "n": "Gebratene Rindswurst",
+    "b": [
+     "Kartoffelpüree",
+     "Bratensoße",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Zucchini-Gemüsecurry (Vegan)",
+    "b": [
+     "Cous Cous",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Hähnchenbrust",
+    "b": [
+     "Erdnusssoße",
+     "Basmatireis"
+    ]
    }
   ],
   "2026-10-23": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet in Knusperpanade",
+    "b": [
+     "Kartoffeln oder Reis",
+     "Kräuter-Dip",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Gemüseschnitzel",
+    "b": [
+     "Tomatensoße",
+     "Nudeln",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Paniertes Putenschnitzel überbacken mit Käse",
+    "b": [
+     "Rahmsoße Crema",
+     "Beilagenauswahl: Nudeln",
+     "Kartoffeln oder Reis"
+    ]
+   }
+  ],
+  "2026-10-26": [
+   {
+    "l": "Menü 1",
+    "n": "Hähnchenbrust",
+    "b": [
+     "Paprika-Rahmsoße",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Dessert siehe Aushang",
+     "Langkornreis"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Kartoffel-Gemüse-Pfanne mit Hirtenkäse (Kuhmilch)",
+    "b": [
+     "Kräuter-Dip",
+     "Karottensalat",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinerückensteak überbacken mit Tomaten-Mozzarella",
+    "b": [
+     "Tomatensoße",
+     "Beilagen: Nudeln oder Reis"
+    ]
+   }
+  ],
+  "2026-10-27": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Schweineschnitzel",
+    "b": [
+     "Pfeffersoße",
+     "Bratkartoffeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse à la Creme",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Spaghetti mit Lachs, Meeresfrüchten, Spinat und Grana Padano"
+   }
+  ],
+  "2026-10-28": [
+   {
+    "l": "Menü 1",
+    "n": "Putengeschnetzeltes in Currysoße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Belugalinsen-Gemüse-Topf",
+    "b": [
+     "Cous Cous",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Cheeseburger",
+    "b": [
+     "Pommes Frites"
+    ]
+   }
+  ],
+  "2026-10-29": [
+   {
+    "l": "Menü 1",
+    "n": "Pasta „Carbonara“",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Kichererbsen-Chili",
+    "b": [
+     "Langkornreis und Röstzwiebeln",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Wrap mit Pulled Turkey, Salat und Barbecuesoße"
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Tagesessen: Putengeschnetzeltes in Currysoße mit Langkornreis",
+    "b": [
+     "Solange der Vorrat reicht!"
+    ]
    }
   ],
   "2026-10-30": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Gebackenes Seelachsfilet in Eihülle",
+    "b": [
+     "Kartoffeln in Sahnelauchsoße",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Griechische Reis-Pfanne mit Hirtenkäse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Hähnchen-Knusperschnitzel mit Käsenudeln"
+   }
+  ],
+  "2026-11-02": [
+   {
+    "l": "Menü 1",
+    "n": "Ungarisches Schweinegulasch",
+    "b": [
+     "Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüsebolognese mit Pasta und Käse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Lachsfilet mit Kräuter-Sahnesoße",
+    "b": [
+     "Salzkartoffeln"
+    ]
+   }
+  ],
+  "2026-11-03": [
+   {
+    "l": "Menü 1",
+    "n": "Käsespätzle mit Röstzwiebeln",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Champignon-Pfanne",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gekochte Eier in Senfsoße mit Kartoffeln",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing"
+    ]
+   }
+  ],
+  "2026-11-04": [
+   {
+    "l": "Menü 1",
+    "n": "Tortellini mit Sahnesoße und Putenschinken",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Gemüse-Gerstepfanne mit Pesto",
+    "b": [
+     "Karottensalat",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Kebab-Teller (Hähnchen) mit Kebab-Soße",
+    "b": [
+     "Pommes Frites"
+    ]
+   }
+  ],
+  "2026-11-05": [
+   {
+    "l": "Menü 1",
+    "n": "Hähnchen Cordon bleu mit Bratensoße",
+    "b": [
+     "Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Ratatouillegemüse",
+    "b": [
+     "Pasta",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinefiletpfanne mit Champignon-Rahmsoße",
+    "b": [
+     "Spätzle"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Tagesessen: Ungarisches Schweinegulasch dazu Gerste mit Gemüse",
+    "b": [
+     "Solange der Vorrat reicht!"
+    ]
    }
   ],
   "2026-11-06": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet natur",
+    "b": [
+     "Kräuter-Kartoffeln",
+     "Zitronenbuttersoße",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Gemüse-Paella",
+    "b": [
+     "Knoblauch-Dip",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Lasagne"
+   }
+  ],
+  "2026-11-09": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Hähnchenschnitzel mit Champignon-Rahmsoße",
+    "b": [
+     "Farfalle Nudeln",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Thai Gemüsecurry",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Kohlroulade mit Zwiebelsoße",
+    "b": [
+     "Salzkartoffeln"
+    ]
+   }
+  ],
+  "2026-11-10": [
+   {
+    "l": "Menü 1",
+    "n": "Gebratene Käsewurst mit Senf/Ketchup/Mayonnaise",
+    "b": [
+     "Pommes Wedges",
+     "Gurkensalat",
+     "Apfeljoghurt"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Spätzle-Gemüsepfanne mit Rahmsoße",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Broccolicreme-Suppe",
+    "b": [
+     "Brötchen"
+    ]
+   }
+  ],
+  "2026-11-11": [
+   {
+    "l": "Menü 1",
+    "n": "Asia Rinderhackfleisch-Topf",
+    "b": [
+     "Asia Nudeln",
+     "Tagesdessert",
+     "Weißkrautsalat"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Kürbisgulasch",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst",
+     "Langkornreis"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gemüse-Burger",
+    "b": [
+     "Pommes Frites"
+    ]
+   }
+  ],
+  "2026-11-12": [
+   {
+    "l": "Menü 1",
+    "n": "Gebackene Hähnchenkeule mit Bratensoße",
+    "b": [
+     "Bratkartoffeln",
+     "Weißkrautsalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Sojageschnetzeltes in Kokos-Tomatensoße",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst",
+     "Basmatireis"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Chop Suey (Schweinefilet)",
+    "b": [
+     "Basmatireis"
+    ]
    }
   ],
   "2026-11-13": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Paniertes Seelachsfilet mit Kräuter-Dip",
+    "b": [
+     "Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Rahmspinat mit Rührei und Salzkartoffeln",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Hähnchenbrustfilet im Käsemantel mit Tomatensoße",
+    "b": [
+     "Makkaroni"
+    ]
+   }
+  ],
+  "2026-11-16": [
+   {
+    "l": "Menü 1",
+    "n": "Pfannengyros (Schweinegeschnetzeltes) mit Tzatziki",
+    "b": [
+     "Reis",
+     "Weißkrautsalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Chili sin Carne mit Nachos Chips",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Pommes Loaded (Käsesoße, Rinderhack, Tomaten, Gurken, Jalapenos)"
+   }
+  ],
+  "2026-11-17": [
+   {
+    "l": "Menü 1",
+    "n": "Kartoffel-Gemüse-Pfanne mit Hirtenkäse",
+    "b": [
+     "Kräuter-Dip",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Linsencurry",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Reibekuchen mit Apfelmus"
+   }
+  ],
+  "2026-11-18": [
+   {
+    "l": "Menü 1",
+    "n": "Pasta con Carne (Schwein)",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Schupfnudelpfanne mit Gemüse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Überbackenes Hähnchen Cordon-Bleu mit Rahmsoße",
+    "b": [
+     "Beilagen Auswahl: Nudeln oder Reis"
+    ]
+   }
+  ],
+  "2026-11-19": [
+   {
+    "l": "Menü 1",
+    "n": "Gebratene Hähnchenbrust mit Asia Gemüsesoße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Kartoffel mit Wirsinggemüse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Thai Rindergeschnetzeltes- Gemüsecurry",
+    "b": [
+     "Basmatireis"
+    ]
    }
   ],
   "2026-11-20": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Fischburger (Cocktailsoße, Salat, Tomaten,Gurken)",
+    "b": [
+     "Bratkartoffeln",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Gemüse in Erdnusssoße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Schweinerückensteak überbacken mit Tomaten-Mozzarella und Tomatensoße",
+    "b": [
+     "Beilagen: Nudeln oder Reis"
+    ]
+   }
+  ],
+  "2026-11-23": [
+   {
+    "l": "Menü 1",
+    "n": "Pasta Bolognese",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "rein pflanzlich“ Bohnen-Linsen-Chili",
+    "b": [
+     "Cous Cous",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Paniertes Putenschnitzel mit Zitrone",
+    "b": [
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2026-11-24": [
+   {
+    "l": "Menü 1",
+    "n": "Hühnerfrikassee",
+    "b": [
+     "Reis",
+     "Rote Bete Salat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Pasta mit Zucchini, Pilze, Tomaten",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Lachsfilet auf Ratatouille Soße",
+    "b": [
+     "Langkornreis"
+    ]
+   }
+  ],
+  "2026-11-25": [
+   {
+    "l": "Menü 1",
+    "n": "Ungarisches Rindergulasch",
+    "b": [
+     "Nudeln",
+     "Karotten-Paprika-Salat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Orange-Day“ ,, rein pflanzlich“ Gerstenrisotto mit Karotten und Kräutern dazu Chili Dip",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "„rein pflanzlich“ Bratwurst mit Bratensoße",
+    "b": [
+     "Erbsen-Kartoffelpüree"
+    ]
+   }
+  ],
+  "2026-11-26": [
+   {
+    "l": "Menü 1",
+    "n": "Frikadelle (Rind) dazu Rahmsoße „Crema“",
+    "b": [
+     "Spätzle",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Kichererbsen-Chili",
+    "b": [
+     "Bulgur und Röstzwiebeln",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Pizza mit Tomaten-Mozzarella und Basilikum-Pesto"
    }
   ],
   "2026-11-27": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Gebackenes Seelachsfilet in Eihülle",
+    "b": [
+     "Kartoffeln in Sahnelauchsoße",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Broccoli-Nussecke mit Gemüse-Dip",
+    "b": [
+     "Cous Cous",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Vietnamesische Nudel-Bowl mit Cashewkernen und Chili-Dip",
+    "b": [
+     "Gemüse-Köttbullar"
+    ]
+   }
+  ],
+  "2026-11-30": [
+   {
+    "l": "Menü 1",
+    "n": "Gebratene Hähnchenbrust mit Tomatensoße",
+    "b": [
+     "Makkaroni",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Buntes Gemüse",
+    "b": [
+     "Pommes Wedges",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinefiletpfanne in Rahmsoße",
+    "b": [
+     "Spätzle"
+    ]
+   }
+  ],
+  "2026-12-01": [
+   {
+    "l": "Menü 1",
+    "n": "Nasi Goreng (Tofu)",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Paprikagulasch",
+    "b": [
+     "Farfalle",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Hausgemachte Kartoffelsuppe",
+    "b": [
+     "Brötchen"
+    ]
+   }
+  ],
+  "2026-12-02": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Schweineschnitzel mit Paprikasoße",
+    "b": [
+     "Pommes Frites",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Käsespätzle mit Röstzwiebeln",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "„rein pflanzlich“ Soja-Gyros-Teller mit Gurken-Kräuter-Dip",
+    "b": [
+     "Pommes Frites"
+    ]
+   }
+  ],
+  "2026-12-03": [
+   {
+    "l": "Menü 1",
+    "n": "Chickentaler mit mit Teriyaki-Soße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Curry-Kartoffelgemüse-Pfanne",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Flammkuchen „Elsässer Art“"
    }
   ],
   "2026-12-04": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachs im Backteig mit Curry-Dip",
+    "b": [
+     "Salzkartoffeln",
+     "Karottensalat",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Überbackene Pasta mit Tomatensoße und Käse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "„rein pflanzlich“ Crunchy-Taler auf Kokosreis und Chili-Gemüse"
+   }
+  ],
+  "2026-12-07": [
+   {
+    "l": "Menü 1",
+    "n": "Tortellini mit Sahnesoße mit Putenschinken",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Chili-Gemüse",
+    "b": [
+     "Bratkartoffeln",
+     "Blattsalat",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Hähnchenbrustfilet in Tomaten-Käsessoße",
+    "b": [
+     "Pasta"
+    ]
+   }
+  ],
+  "2026-12-08": [
+   {
+    "l": "Menü 1",
+    "n": "Schweinegeschnetzeltes in Currysoße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Asiatische Eblypfanne mit Cashewkernen",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Putensteak mit Ratatouille Gemüse",
+    "b": [
+     "Langkornreis"
+    ]
+   }
+  ],
+  "2026-12-09": [
+   {
+    "l": "Menü 1",
+    "n": "Chilli Lyoner-Nudel-Pfanne",
+    "b": [
+     "Tagesdessert",
+     "Weißkrautsalat"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Gemüsebolognese Rucola- Toping",
+    "b": [
+     "Pasta",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gulaschsuppe",
+    "b": [
+     "Brötchen"
+    ]
+   }
+  ],
+  "2026-12-10": [
+   {
+    "l": "Menü 1",
+    "n": "Wikingertopf (Hackbällchen in Rahmsoße)",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Erbseneintopf",
+    "b": [
+     "Brötchen",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gnocchi „Türkische“ Art (Rinderhack, Joghurt, Minze)"
    }
   ],
   "2026-12-11": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Paniertes Seelachsfilet mit Dillrahmsoße",
+    "b": [
+     "Kartoffelpüree",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Gebratenes Gemüse in Teriyakisoße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "Kohlroulade mit Zwiebelsoße",
+    "b": [
+     "Salzkartoffeln"
+    ]
+   }
+  ],
+  "2026-12-14": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Schweineschnitzel „Jäger Art“",
+    "b": [
+     "Spätzle",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Pilzpfanne",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Indisches Butter Chicken",
+    "b": [
+     "Basmatireis"
+    ]
+   }
+  ],
+  "2026-12-15": [
+   {
+    "l": "Menü 1",
+    "n": "Griechische Reis-Pfanne mit Hirtenkäse",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Zucchini-Gulasch",
+    "b": [
+     "Bulgur",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Panierter Fetakäse mit Tomatensoße",
+    "b": [
+     "Salzkartoffeln"
+    ]
+   }
+  ],
+  "2026-12-16": [
+   {
+    "l": "Menü 1",
+    "n": "Weihnachtsessen: Chickenburger",
+    "b": [
+     "Pommes Frites",
+     "Zimt-Kirsch-Quark"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Pasta mit Bohnen und Tomatenwürfel und Pinienkerne",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Curry-Frikadelle (Rind) mit Currysoße",
+    "b": [
+     "Langkornreis"
+    ]
+   }
+  ],
+  "2026-12-17": [
+   {
+    "l": "Menü 1",
+    "n": "Pasta Carbonara",
+    "b": [
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Asia Nudeln mit Gemüse und Tofu",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Weihnachtsessen: Rinderbäckchen",
+    "b": [
+     "Rotkohl",
+     "Spätzle"
+    ]
    }
   ],
   "2026-12-18": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Seelachsfilet natur mit Tomatensoße",
+    "b": [
+     "Salzkartoffeln oder Reis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "Weihnachtsmenü: Burrito mit Gemüse",
+    "b": [
+     "Pommes Wedges",
+     "Karottensalat",
+     "Vanille-Kokosmilch-Pudding mit Pfirsiche"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Wahlessen",
+    "n": "„rein pflanzlich“ Thai Gemüsecurry",
+    "b": [
+     "Basmatireis"
+    ]
    }
   ],
-  "2026-12-25": [
+  "2026-12-21": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Paniertes Hähnchenschnitzel dazu Bratensoße mit Gemüsestreifen",
+    "b": [
+     "Langkornreis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
-   },
-   {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Pasta Pfanne mit dunkler Kräutersoße und Gemüse",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
    }
   ],
-  "2027-01-01": [
+  "2026-12-22": [
    {
-    "n": "Kurzfristige Änderungen des Speiseplans behalten wir uns vor."
+    "l": "Menü 1",
+    "n": "Rinder-Putengulasch",
+    "b": [
+     "Pasta",
+     "Karottensalat",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Wir wünschen Ihnen guten Appetit."
+    "l": "Menü 2",
+    "n": "rein pflanzlich“ Linsencurry",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   }
+  ],
+  "2026-12-23": [
+   {
+    "l": "Menü 1",
+    "n": "Hähnchengeschnetzeltes in Kokoscurrysoße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
    },
    {
-    "n": "Powered by TCPDF (www.tcpdf.org)"
+    "l": "Menü 2",
+    "n": "Tortellini-Wirsing-Auflauf",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   }
+  ],
+  "2027-01-04": [
+   {
+    "l": "Menü 1",
+    "n": "Paniertes Seelachsfilet",
+    "b": [
+     "Kartoffeln in Sahnelauchsoße",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Chili-Gemüse",
+    "b": [
+     "Cous Cous",
+     "Blattsalat",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Gebratener Chilli Lyoner mit Ketchup oder Senf",
+    "b": [
+     "Bratkartoffeln"
+    ]
+   }
+  ],
+  "2027-01-05": [
+   {
+    "l": "Menü 1",
+    "n": "Gebratene Käsewurst",
+    "b": [
+     "Senf/Ketchup/Mayonnaise",
+     "Pommes Wedges",
+     "Karottensalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Käsespätzle mit Röstzwiebeln",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Flammkuchen „Elsässer Art“"
+   }
+  ],
+  "2027-01-06": [
+   {
+    "l": "Menü 1",
+    "n": "Putengeschnetzeltes in Currysoße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Asiatische Eblypfanne mit Cashewkernen",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Pommes Loaded (Käsesoße, Rinderhack, Tomaten, Gurken, Jalapenos)"
+   }
+  ],
+  "2027-01-07": [
+   {
+    "l": "Menü 1",
+    "n": "Bolognese",
+    "b": [
+     "Pasta",
+     "Blattsalat",
+     "Dressing mit Saure Sahne",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "„rein pflanzlich“ Curry-Kartoffelgemüse-Topf",
+    "b": [
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Schweinefiletpfanne",
+    "b": [
+     "in Rahmsoße",
+     "Spätzle"
+    ]
+   }
+  ],
+  "2027-01-08": [
+   {
+    "l": "Menü 1",
+    "n": "Fish and Chips",
+    "b": [
+     "Pommes Frites",
+     "Knoblauch-Dip",
+     "Karottensalat",
+     "Tagesdessert"
+    ]
+   },
+   {
+    "l": "Menü 2",
+    "n": "Tofugeschnetzeltes in Kokos-Tomatensoße",
+    "b": [
+     "Basmatireis",
+     "Blattsalat",
+     "Kräuterdressing",
+     "Obst"
+    ]
+   },
+   {
+    "l": "Wahlessen",
+    "n": "Putenstreifen in",
+    "b": [
+     "Gemüse-Koskossoße",
+     "Basmatireis"
+    ]
    }
   ]
  }

@@ -133,6 +133,64 @@ Spargel mit Hollandaise und Kartoffeln|530|11|43|34|0
 Wiener Würstchen|270|13|1|24|1
 Eiersalat mit Pommes|760|20|58|49|0
 Salatteller groß|180|7|12|11|0
+Seelachsfilet im Backteig|390|24|31|19|1
+Kabeljaufilet paniert|370|27|26|17|1
+Schlemmerfilet Bordelaise|340|26|14|20|1
+Heringsfilet Hausfrauen Art|390|18|11|30|1
+Fischburger|520|23|54|23|0
+Fish and Chips|820|31|80|42|0
+Butter Chicken indisch|430|34|12|27|1
+Hühnerfrikassee|330|34|11|16|1
+Chickentaler mit Teriyaki|400|23|38|17|1
+Pulled Turkey|280|36|11|10|1
+Hähnchenschwenker|280|37|3|13|1
+Kebab-Teller Hähnchen|430|36|10|27|1
+Putenstreifen in Kokossoße|340|35|10|18|1
+Putenbraten mit Soße|280|38|6|11|1
+Schweinegeschnetzeltes in Rahmsoße|360|35|9|20|1
+Schweinefiletpfanne mit Champignon-Rahmsoße|360|36|9|20|1
+Schweinefilet im Baconmantel mit Käse|480|42|8|31|1
+Schweinerückensteak überbacken|400|42|7|22|1
+Schweinerückensteak natur|270|40|1|12|1
+Rindswurst|370|18|3|32|1
+Merguez|400|20|3|34|1
+Käsewurst|400|17|3|35|1
+Lyoner gebraten mit Ketchup|420|17|9|35|1
+Kohlroulade mit Soße|340|21|17|21|1
+Hackbraten mit Rahmsoße|430|27|14|30|1
+Hackbällchen in Soße (Wikingertopf)|430|25|17|29|1
+Hacksteak mit Hirtenkäse|470|31|10|34|1
+Asia-Hackfleischtopf vom Rind|400|28|18|24|1
+Rinderbäckchen|420|42|10|23|1
+Lammcurry|400|33|12|25|1
+Chop Suey|310|32|16|13|1
+Cheeseburger|600|32|46|32|0
+Wrap mit Geflügel|560|32|58|22|0
+Pommes Loaded mit Rinderhack|830|32|72|46|0
+Nasi Goreng|630|30|82|20|0
+Moussaka|520|28|28|33|0
+Gefüllte Paprika|390|22|28|21|1
+Gefüllte Zucchini oder Aubergine|280|13|22|15|1
+Eier in Senfsoße|350|19|14|24|1
+Rahmspinat mit Rührei|360|22|10|26|1
+Reibekuchen mit Apfelmus|560|9|76|24|0
+Dibbelabbes mit Apfelmus|580|17|68|26|0
+Semmelknödel mit Pilzrahmsoße|540|17|72|20|0
+Ratatouillegemüse|150|4|16|8|1
+Buntes Gemüse|130|5|14|6|1
+Gemüse in Erdnusssoße|320|11|20|22|1
+Gemüse a la Creme|220|6|17|14|1
+Gemüse in Teriyakisoße|200|6|30|6|1
+Gemüsebolognese|240|11|25|10|1
+Linsenbolognese|290|16|38|8|1
+Pilzragout oder Pilzpfanne|190|7|12|12|1
+Paprikagulasch|190|6|24|7|1
+Gemüsereis|430|10|80|8|0
+Ebly- oder Cous-Cous-Gemüsepfanne|460|14|76|11|0
+Gemüse-Bohnen-Chili|330|16|46|8|0
+Sojageschnetzeltes in Soße|300|24|18|14|1
+Soja-Gyros|330|28|17|17|1
+Mozzarella paniert|400|20|25|24|1
 `.trim().split('\n').map(z => { const a = z.split('|'); return { id: 'm:' + a[0], name: a[0], kcal: +a[1], p: +a[2], c: +a[3], f: +a[4], extra: a[5] === '1' }; });
 
 const MENSA_BEILAGEN = `
