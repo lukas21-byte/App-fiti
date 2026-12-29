@@ -1,0 +1,349 @@
+/* Oberfläche */
+const ICONS = {
+  heute: '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>', training: '<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>', kueche: '<rect x="3" y="4" width="8" height="13" rx="2"/><rect x="13" y="4" width="8" height="13" rx="2"/><path d="M7 17v3M17 17v3"/>',
+  essen: '<path d="M7 3v7a3 3 0 0 0 3-3V3M4 3v4a3 3 0 0 0 3 3v11M18 3c-3 2-4 5-4 9h4zM18 12v9"/>', bro: '<circle cx="12" cy="6" r="3.5"/><path d="M4 21c0-7 3-10 8-10s8 3 8 10z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', haken: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', rad: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.3"/><circle cx="8" cy="17" r="2.3"/>',
+  scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9v6M12 9v6M16 9v6"/>', tausch: '<path d="M4 8h14l-3-3M20 16H6l3 3"/>', uhr: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', links: '<path d="m15 5-7 7 7 7"/>', rechts: '<path d="m9 5 7 7-7 7"/>', teilen: '<path d="M12 15V4M8 7.5 12 4l4 3.5M5 12v7h14v-7"/>', info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11.5V16M12 8v.1"/>', muell: '<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>'
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+const V = { tab: 'heute', tag: wochentag(), essenTag: tag(), kueche: 'rezepte', bro: null };
+const hellText = f => { const n = parseInt(f.slice(1), 16); return (n >> 16) * .299 + ((n >> 8) & 255) * .587 + (n & 255) * .114 < 118 ? ' hellt' : ''; };
+const dazu = (a, x) => `data-a="${a}"${x === undefined ? '' : ` data-x="${esc(x)}"`}`;
+const balken = (w, z, k = '') => `<div class="balken ${k}"><i style="width:${Math.min(100, z ? w / z * 100 : 0)}%"></i></div>`;
+const vier = n => `<div class="vier z"><div><div class="gross">${zahl(n.kcal)}</div><small>kcal</small></div><div><div class="gross">${zahl(n.p)} g</div><small>Protein</small></div><div><div class="gross">${zahl(n.c)} g</div><small>Carbs</small></div><div><div class="gross">${zahl(n.f)} g</div><small>Fett</small></div></div>`;
+const klick = () => { try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} };
+
+let mt; function meldung(t) { const e = $('#meldung'); e.textContent = t; e.classList.add('an'); clearTimeout(mt); mt = setTimeout(() => e.classList.remove('an'), 2600); }
+let vorher = null;
+function blatt(html, halten) { if ($('#blatt').hidden) vorher = document.activeElement; $('#inhalt').innerHTML = html; if (!halten) $('#inhalt').scrollTop = 0; $('#blatt').hidden = false; document.body.style.overflow = 'hidden'; }
+function blattZu() { kameraAus(); $('#blatt').hidden = true; $('#inhalt').innerHTML = ''; document.body.style.overflow = ''; if (vorher && vorher.isConnected) vorher.focus({ preventScroll: true }); }
+function konfetti() { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; ['#FFC83D', '#FF6B4A', '#6FE3A5', '#8ED8E8'].forEach(f => { for (let i = 0; i < 16; i++) { const e = document.createElement('i'); e.className = 'konfetti'; e.style.cssText = `background:${f};left:${Math.random() * 100}vw;animation-duration:${1.6 + Math.random() * 1.8}s;animation-delay:${Math.random() * .5}s`; document.body.append(e); setTimeout(() => e.remove(), 4200); } }); }
+
+/* ---------- Uhren: Satzpause, Cardio, Körbe ---------- */
+let uhren = [], ton1;
+function piep() { try { ton1 = ton1 || new (window.AudioContext || window.webkitAudioContext)(); [0, .22, .44].forEach(t => { const o = ton1.createOscillator(), g = ton1.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(.25, ton1.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, ton1.currentTime + t + .18); o.connect(g).connect(ton1.destination); o.start(ton1.currentTime + t); o.stop(ton1.currentTime + t + .2); }); navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} }
+function uhrStart(id, name, sek, fertig) { try { ton1 = ton1 || new (window.AudioContext || window.webkitAudioContext)(); ton1.resume(); } catch (e) {} uhren = uhren.filter(u => u.id !== id); uhren.push({ id, name, ende: Date.now() + sek * 1000, fertig }); uhrenZeigen(); }
+const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+function uhrenZeigen() {
+  const b = $('#uhren');
+  if (b.dataset.ids !== uhren.map(u => u.id).join()) { b.dataset.ids = uhren.map(u => u.id).join(); b.innerHTML = uhren.map(u => `<div class="uhr"><span class="gross" id="u-${u.id}"></span><b class="fuell klein">${esc(u.name)}</b><button ${dazu('uhrPlus', u.id)}>+30 s</button><button ${dazu('uhrWeg', u.id)} aria-label="Uhr beenden">${ic('x')}</button></div>`).join(''); }
+  uhren.forEach(u => { const e = $('#u-' + u.id); if (e) e.textContent = mmss(Math.max(0, Math.ceil((u.ende - Date.now()) / 1000))); });
+}
+setInterval(() => { const aus = uhren.filter(u => u.ende <= Date.now()); if (aus.length) { uhren = uhren.filter(u => u.ende > Date.now()); piep(); aus.forEach(u => { meldung(u.name + ': Zeit ist um'); u.fertig && u.fertig(); }); } if (uhren.length || aus.length) uhrenZeigen(); }, 250);
+
+/* ---------- Bausteine ---------- */
+function woche(an) {
+  const mo = tag(-wochentag());
+  return `<div class="woche">${WEEK_PLAN.map((p, i) => { const d = tag(i, mo), ok = Object.values(S.workouts).length && Object.entries(S.workouts).some(([k, w]) => w.di === i && k >= mo); return `<button class="${istGym(i) ? 'gym' : ''} ${ok ? 'ok' : ''} ${d === tag() ? 'heute' : ''} ${i === an ? 'an' : ''}" ${dazu('tag', i)} aria-label="${datum(d, { weekday: 'long' })}: ${esc(p.shortTitle)}${ok ? ', erledigt' : ''}">${p.short}<i></i></button>`; }).join('')}</div>`;
+}
+function poster(r, gross) { const n = naehrwert(r); return `<button class="poster${gross ? ' gross-p' : ''}${hellText(r.farbe)}" style="background:${r.farbe}" ${dazu('rezept', r.id)}><img src="${korbBild(r)}" alt="" loading="lazy"><span class="text"><h3>${esc(r.name)}</h3><span class="werte z"><span>${n.kcal} kcal</span><span>${n.p} g Protein</span></span></span></button>`; }
+function boxenReihe() {
+  if (!S.boxen.length) return '';
+  return `<div class="reihe">${S.boxen.map(b => { const r = REZEPTE.find(x => x.id === b.r), rest = boxTage(r) - Math.round((new Date(tag()) - new Date(b.d)) / 864e5); return `<button class="poster${hellText(r.farbe)}" style="background:${r.farbe}" ${dazu('box', b.id)}><img src="${korbBild(r)}" alt=""><span class="marke">${b.n} ${b.n === 1 ? 'Box' : 'Boxen'}</span><span class="text"><h3>${esc(r.name)}</h3><span class="werte">${rest < 0 ? 'Zu alt, besser weg' : rest === 0 ? 'Heute essen' : `Noch ${rest} ${rest === 1 ? 'Tag' : 'Tage'} gut`}</span></span></button>`; }).join('')}</div>`;
+}
+const mensaZeile = (g, i, d) => { const n = mensaSchaetzung(g.n), b = (g.b || []).map(beilageZu).filter(Boolean), k = n ? n.kcal + (n.extra ? b.reduce((s, x) => s + x.kcal, 0) : 0) : 0; return `<button class="eintrag" ${dazu('mensaPlan', d + '|' + i)}><span class="fuell"><b>${esc(g.n)}</b><small>${esc([g.l, ...(g.b || [])].filter(Boolean).join(', '))}</small></span><span class="kcal z">${k ? 'ca. ' + zahl(k) : 'öffnen'}</span></button>`; };
+
+/* ---------- Seiten ---------- */
+const SEITEN = {
+  heute() {
+    const di = wochentag(), p = WEEK_PLAN[di], f = fortschritt(di), s = summe(tag()), n = trainings(), gym = istGym(di), fertig = gym && !!S.workouts[tag()], m = (MENSA.tage || {})[tag()], l = liste().filter(x => !x.zuhause), offen = l.filter(x => !x.ok).length;
+    const rest = S.ziel.kcal - s.kcal;
+    return `<div class="kopf"><div><b>FORM.</b><div class="leise klein">${datum(tag())}</div></div><button class="rund" ${dazu('einstellungen')} aria-label="Einstellungen">${ic('rad')}</button></div>
+    <section class="buehne ${fertig ? 'fertig' : p.type === 'rest' || !gym ? 'ruhe' : ''}"><div class="bro">${broBild(n)}</div><div><h1>${fertig ? 'Heute erledigt' : esc({ rest: 'Pause', steps: '10.000 Schritte', outdoor: 'Raus gehen' }[p.type] || p.shortTitle)}</h1><p>${fertig ? `Dein Bro wiegt jetzt ${broKilo(n)} kg.` : p.type === 'strength' ? `${f.n} Sätze, ${esc(p.duration)}` : esc(p.duration)}</p></div>
+    <button class="kn" ${dazu('los')}>${fertig ? 'Training ansehen' : gym ? (f.ok ? `Weiter bei ${f.ok} von ${f.n}` : 'Training starten') : 'Plan ansehen'}</button></section>
+    ${p.type === 'strength' ? `<div class="block"><h2>Deine Sätze heute</h2><div class="liste ab">${p.exercises.map(ex => { const c = ex.mode === 'cardio', st = c ? [{ ok: S.cardio[cardioKey(di, ex)] }] : saetze(di, ex); return `<button class="eintrag" ${dazu('zuUebung', ex.id)}><span class="fuell"><b>${esc(exName(ex))}</b><small class="z">${c ? ex.targetMin + ' Minuten' : ex.mode === 'time' ? `${st.length} × ${st[0].sek} Sekunden` : `${st.length} × ${esc(ex.reps)} mit ${zahl(st[0].kg, 1)} kg`}</small></span><span class="punkte">${st.map(x => `<i class="${x.ok ? 'ok' : ''}"></i>`).join('')}</span></button>`; }).join('')}</div></div>` : ''}
+    <div class="block"><div class="messer"><div><div class="gross" style="font-size:64px">${zahl(Math.abs(rest))}</div><div class="leise">kcal ${rest >= 0 ? 'übrig' : 'über dem Ziel'}</div></div><button class="kn haupt" ${dazu('suche', slotJetzt())}>${ic('plus')}Essen</button></div><div class="ab">${balken(s.kcal, S.ziel.kcal)}</div>${makros(s)}</div>
+    <div class="block duo">${zaehler()}</div>
+    ${S.boxen.length ? `<div class="block"><h2>Boxen im Kühlschrank</h2></div>${boxenReihe()}` : ''}
+    ${m && m.length ? `<div class="block"><h2>Heute in der Mensa</h2><p class="leise klein" style="margin-top:6px">Campus Rotenbühl, Kalorien geschätzt</p><div class="liste ab">${m.map((g, i) => mensaZeile(g, i, tag())).join('')}</div></div>` : ''}
+    ${offen ? `<div class="block"><button class="leer zwischen" style="width:100%" ${dazu('zuListe')}><span><h2>${offen} ${offen === 1 ? 'Sache' : 'Sachen'} einkaufen</h2><span class="leise">bei ${MAERKTE[S.markt].name}</span></span>${ic('rechts')}</button></div>` : ''}
+    <div class="block"><h2>Kochen für die nächsten Tage</h2></div><div class="reihe">${tipps().map(r => poster(r, true)).join('')}</div>
+    <div class="block"><p class="leise">Spruch von heute</p><h2 class="ab" style="font-size:33px;margin-top:6px">${esc(zitat())}</h2></div>`;
+  },
+  training() {
+    const di = V.tag, p = WEEK_PLAN[di], f = fortschritt(di), gym = istGym(di);
+    let k = '';
+    if (p.type === 'strength') k = p.exercises.map(ex => uebung(di, ex)).join('');
+    else if (p.type === 'steps') k = `<div class="duo ab">${zaehler()}</div>`;
+    else if (p.type === 'rest') k = `<div class="leer ab"><h2>Heute wächst der Muskel</h2><p class="leise ab">Guter Tag, um Boxen für die nächsten Tage vorzukochen.</p><button class="kn haupt" ${dazu('tab', 'kueche')}>Rezepte ansehen</button></div>`;
+    else k = cardioKarte(di, { targetMin: p.targetMin, name: p.shortTitle }, true);
+    return `<div class="kopf"><h1>Training</h1><button class="rund" ${dazu('trainingInfo')} aria-label="Trainingsverlauf">${ic('uhr')}</button></div>${woche(di)}
+    <div class="block" style="margin-top:22px"><div class="zwischen"><h2>${esc(p.label.replace(' · ', ': '))}</h2>${f.n && p.type === 'strength' ? `<span class="gross z" style="font-size:30px" id="stand">${f.ok}/${f.n}</span>` : ''}</div><p class="leise" style="margin-top:6px">${esc(p.note)}</p>${f.n > 1 ? `<div class="ab">${balken(f.ok, f.n)}</div>` : ''}${k}
+    ${gym && S.workouts[tag()]?.di === di ? `<div class="leer ab" style="background:var(--minze);color:var(--dunkel)"><h2>Alles abgehakt</h2><p>Dein Bro ist wieder etwas leichter: ${broKilo(trainings())} kg.</p></div>` : ''}</div>`;
+  },
+  kueche() {
+    const kopf = `<div class="kopf"><h1>Küche</h1><button class="rund" ${dazu('teilen')} aria-label="Einkaufszettel teilen">${ic('teilen')}</button></div><div class="chips">${[['rezepte', 'Rezepte'], ['liste', `Einkaufszettel${liste().filter(x => !x.ok && !x.zuhause).length ? ' (' + liste().filter(x => !x.ok && !x.zuhause).length + ')' : ''}`], ['vorrat', 'Mein Buch']].map(([k, n]) => `<button class="chip ${V.kueche === k ? 'an' : ''}" ${dazu('kueche', k)}>${n}</button>`).join('')}</div>`;
+    return kopf + KUECHE[V.kueche]();
+  },
+  essen() {
+    const d = V.essenTag, s = summe(d), rest = S.ziel.kcal - s.kcal, e = S.tagebuch[d] || [];
+    return `<div class="kopf"><h1>${d === tag() ? 'Heute' : d === tag(-1) ? 'Gestern' : datum(d, { weekday: 'short', day: 'numeric', month: 'numeric' })}</h1><div class="zeile"><button class="rund" ${dazu('essenTag', -1)} aria-label="Tag zurück">${ic('links')}</button><button class="rund" ${dazu('essenTag', 1)} aria-label="Tag vor">${ic('rechts')}</button></div></div>
+    <div class="block" style="margin-top:0"><div class="messer"><div><div class="gross" style="font-size:72px">${zahl(Math.abs(rest))}</div><div class="leise">kcal ${rest >= 0 ? 'übrig' : 'über dem Ziel'}</div></div><div class="z leise klein">${zahl(s.kcal)} gegessen<br>${zahl(S.ziel.kcal)} Ziel</div></div><div class="ab">${balken(s.kcal, S.ziel.kcal)}</div>${makros(s)}
+    <div class="koerbe ab"><button class="kn" ${dazu('scan', 'essen')}>${ic('scan')}Scannen</button><button class="kn" ${dazu('mensa')}>${ic('essen')}Mensa</button></div></div>
+    ${SLOTS.map(sl => { const l = e.filter(x => x.slot === sl); return `<div class="block"><div class="zwischen"><h2>${sl}</h2><div class="zeile"><span class="leise z">${l.length ? zahl(l.reduce((a, x) => a + x.kcal, 0)) + ' kcal' : ''}</span><button class="rund" ${dazu('suche', sl)} aria-label="${sl} eintragen">${ic('plus')}</button></div></div>${l.length ? `<div class="liste">${l.map(x => `<button class="eintrag" ${dazu('eintrag', x.id)}><span class="fuell"><b>${esc(x.name)}</b><small class="z">${x.g ? zahl(x.g) + ' g, ' : ''}${zahl(x.p)} g Protein</small></span><span class="kcal z">${zahl(x.kcal)}</span></button>`).join('')}</div>` : ''}</div>`; }).join('')}
+    ${!e.length && (S.tagebuch[tag(-1, d)] || []).length ? `<div class="block"><button class="kn breit" ${dazu('kopieren')}>Alles vom Vortag übernehmen</button></div>` : ''}<div class="block duo">${zaehler(d)}</div>`;
+  },
+  bro() {
+    const n = trainings(), z = V.bro ?? n, st = broStufe(z), nx = BRO_STUFEN.find(s => s[0] > n), t = trend(), jetzt = t[t.length - 1], v = verbrauch();
+    return `<div class="kopf"><h1>${esc(st[1])}</h1><button class="rund" ${dazu('einstellungen')} aria-label="Einstellungen">${ic('rad')}</button></div>
+    <button class="bro" style="display:block;width:min(86%,390px);margin:0 auto" ${dazu('wackeln')} aria-label="Bro anstupsen">${broBild(z)}</button>
+    <div class="block" style="margin-top:10px"><div class="zwischen"><div><div class="gross" style="font-size:56px">${broKilo(z)} kg</div><div class="leise">${V.bro !== null ? `Vorschau nach ${z} Trainings` : `${n} ${n === 1 ? 'Training' : 'Trainings'} geschafft`}</div></div>${V.bro !== null ? `<button class="kn flach" ${dazu('broEcht')}>Zurück zu jetzt</button>` : ''}</div><p class="ab">${esc(st[2])}</p>${nx && V.bro === null ? `<p class="leise ab">Noch ${nx[0] - n} ${nx[0] - n === 1 ? 'Training' : 'Trainings'} bis „${esc(nx[1])}“.</p>` : ''}
+    <label class="ab" style="display:block"><span class="leise klein">In die Zukunft schauen</span><input type="range" min="0" max="100" value="${z}" id="broRegler"></label></div>
+    <div class="block"><div class="zwischen"><div><h2>Dein Gewicht</h2><div class="gross z" style="margin-top:8px">${jetzt ? zahl(jetzt.kg, 1) + ' kg' : 'Noch leer'}</div></div><button class="kn haupt" ${dazu('wiegen')}>Eintragen</button></div>${gewichtKurve(t)}
+    ${jetzt ? `<p class="leise klein ab">Trend ${zahl(jetzt.t, 1)} kg, Ziel ${zahl(S.ziel.kg, 1)} kg. Der Trend glättet Tagesschwankungen.</p>` : ''}<p class="ab">${v ? `Du verbrauchst geschätzt <b>${zahl(v)} kcal</b> am Tag, berechnet aus deinem Essen und deinem Gewichtstrend.` : '<span class="leise klein">Nach zwei Wochen mit Essen und Gewicht rechnet die App hier deinen echten Tagesverbrauch aus.</span>'}</p></div>
+    <div class="block"><h2>Dein Jahr</h2><p class="leise klein" style="margin:6px 0 12px">Trainings dieses Jahr: ${Object.keys(S.workouts).filter(d => d.startsWith(tag().slice(0, 4))).length}. Wochen in Folge mit mindestens drei: ${wochenSerie()}</p>${jahrBild()}</div>
+    <div class="block"><h2>Bestleistungen</h2>${rekorde()}</div>`;
+  }
+};
+const KUECHE = {
+  rezepte() {
+    const b = S.plan.filter(x => x.st === 'bereit');
+    return `${b.length ? `<div class="block"><h2>Eingekauft, bereit zum Kochen</h2></div><div class="reihe">${b.map(x => poster(REZEPTE.find(r => r.id === x.r))).join('')}</div>` : ''}${S.boxen.length ? `<div class="block"><h2>Im Kühlschrank</h2></div>${boxenReihe()}` : ''}
+    <div class="block"><h2>Heute vorgeschlagen</h2></div><div class="reihe">${tipps().map(r => poster(r, true)).join('')}</div>${REIHEN.map(([n, f]) => `<div class="block"><h2>${n}</h2></div><div class="reihe">${REZEPTE.filter(f).map(r => poster(r)).join('')}</div>`).join('')}`;
+  },
+  liste() {
+    const l = liste(), offen = l.filter(x => !x.ok && !x.zuhause), ok = l.filter(x => x.ok), da = l.filter(x => x.zuhause && !x.ok), sum = l.filter(x => !x.eigen && !x.zuhause).map(x => (S.preise[S.markt + ':' + x.k] || 0) * x.packs).reduce((a, b) => a + b, 0), pl = S.plan.filter(x => x.st === 'liste');
+    const zeile = x => `<div class="artikel ${x.ok ? 'an' : ''}"><button class="tick ${x.ok ? 'an' : ''}" ${dazu('abhaken', x.k)} aria-label="${esc(x.name)} ${x.ok ? 'zurücklegen' : 'gekauft'}" aria-pressed="${x.ok}"><span class="haken ${x.ok ? 'an' : ''}">${ic('haken')}</span></button><button class="eintrag" ${x.eigen ? dazu('eigenWeg', x.k) : dazu('ware', x.k)}><span class="fuell"><b>${esc(x.name)}</b><small class="z">${x.eigen ? 'Selbst notiert' : `${x.packs}× ${esc(x.w.packText)}, ${zahl(x.w.kcal)} kcal je 100 g`}</small></span>${x.eigen ? ic('muell') : x.w.echt ? `<span style="color:var(--minze)">${ic('scan')}</span>` : ''}</button></div>`;
+    return `<div class="chips ab">${Object.entries(MAERKTE).map(([k, m]) => `<button class="chip ${S.markt === k ? 'an' : ''}" ${S.markt === k ? `style="background:${m.farbe}"` : ''} ${dazu('markt', k)}>${m.name}</button>`).join('')}</div>
+    <div class="block" style="margin-top:16px"><div class="zwischen"><div class="zeile"><button class="chip ${S.bio ? '' : 'an'}" ${dazu('bio', '')}>Günstig</button><button class="chip ${S.bio ? 'an' : ''}" ${dazu('bio', '1')}>Bio</button></div>${sum ? `<span class="z"><b>ca. ${sum.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })}</b></span>` : ''}</div>
+    ${pl.length ? `<div class="liste ab">${pl.map(x => { const r = REZEPTE.find(y => y.id === x.r); return `<div class="zwischen" style="padding:8px 0"><button class="fuell" ${dazu('rezept', r.id)}><b>${esc(r.name)}</b></button><div class="stepper"><button ${dazu('planPort', x.id + '|-1')} aria-label="Weniger Portionen">${ic('minus')}</button><b>${x.n}</b><button ${dazu('planPort', x.id + '|1')} aria-label="Mehr Portionen">${ic('plus')}</button></div></div>`; }).join('')}</div>` : ''}
+    <form class="zeile ab" data-form="eigen"><input name="t" placeholder="Noch was? Zum Beispiel Klopapier" autocomplete="off" aria-label="Eigener Artikel"><button class="rund" style="background:var(--butter);color:var(--dunkel)" aria-label="Hinzufügen">${ic('plus')}</button></form></div>
+    ${!l.length ? `<div class="block"><div class="leer"><h2>Der Zettel ist leer</h2><p class="leise ab">Such dir ein Rezept aus. Die Zutaten landen mit passenden Packungen hier.</p><button class="kn haupt" ${dazu('kueche', 'rezepte')}>Rezept aussuchen</button></div></div>` : ''}
+    ${GAENGE.map(g => { const t = offen.filter(x => x.gang === g); return t.length ? `<div class="block" style="margin-top:22px"><h3>${g}</h3><div class="liste">${t.map(zeile).join('')}</div></div>` : ''; }).join('')}
+    ${ok.length ? `<div class="block"><h3>Im Wagen</h3><div class="liste">${ok.map(zeile).join('')}</div><button class="kn haupt breit ab" ${dazu('einkaufFertig')}>Einkauf abschließen</button></div>` : ''}
+    ${da.length ? `<div class="block"><h3>Hast du noch zu Hause</h3><div class="liste">${da.map(x => `<button class="eintrag" ${dazu('fehlt', x.k)}><span class="fuell"><b>${esc(x.w.name)}</b><small class="z">${zahl(S.vorrat[x.k])} g da. Antippen, wenn es doch fehlt</small></span></button>`).join('')}</div></div>` : ''}`;
+  },
+  vorrat() {
+    const v = Object.entries(S.vorrat).filter(([k, g]) => g > 0 && ZUTATEN[k]), b = {}; S.buch.slice(0, 80).forEach(x => (b[x.d] = b[x.d] || []).push(x));
+    const a = Object.values(S.artikel).sort((x, y) => x.name.localeCompare(y.name, 'de'));
+    if (!v.length && !S.buch.length && !a.length) return `<div class="block"><div class="leer"><h2>Hier wächst dein Buch</h2><p class="leise ab">Alles, was du auf dem Einkaufszettel abhakst oder scannst, wird hier mit Kalorien gespeichert.</p><button class="kn haupt" ${dazu('scan', 'essen')}>${ic('scan')}Ersten Artikel scannen</button></div></div>`;
+    return `${v.length ? `<div class="block"><h2>Vorrat zu Hause</h2><div class="liste">${v.map(([k, g]) => `<div class="eintrag"><span class="fuell"><b>${esc(ZUTATEN[k].name)}</b><small class="z">${zahl(g)} g übrig</small></span><button class="rund" ${dazu('vorratWeg', k)} aria-label="${esc(ZUTATEN[k].name)} ist leer">${ic('muell')}</button></div>`).join('')}</div></div>` : ''}
+    ${a.length ? `<div class="block"><h2>Meine Artikel</h2><div class="liste">${a.map(x => `<button class="eintrag" ${dazu('artikel', x.id)}><span class="fuell"><b>${esc(x.name)}</b><small class="z">je 100 g: ${zahl(x.kcal)} kcal, ${zahl(x.p, 1)} g Protein</small></span></button>`).join('')}</div></div>` : ''}
+    ${S.buch.length ? `<div class="block"><h2>Einkäufe</h2>${Object.entries(b).map(([d, l]) => `<h3 class="ab">${datum(d, { weekday: 'long', day: 'numeric', month: 'numeric' })}</h3><div class="liste">${l.map(x => `<div class="eintrag"><span class="fuell"><b>${esc(x.name)}</b><small>${MAERKTE[x.markt].name}${x.packs ? `, ${x.packs}×` : ''}</small></span></div>`).join('')}</div>`).join('')}</div>` : ''}`;
+  }
+};
+function makros(s) { return `<div class="makros z klein leise"><div><b style="color:var(--text)">${zahl(s.p)} / ${S.ziel.p} g</b>${balken(s.p, S.ziel.p, 'p')}Protein</div><div><b style="color:var(--text)">${zahl(s.c)} / ${S.ziel.c} g</b>${balken(s.c, S.ziel.c, 'c')}Carbs</div><div><b style="color:var(--text)">${zahl(s.f)} / ${S.ziel.f} g</b>${balken(s.f, S.ziel.f, 'f')}Fett</div></div>`; }
+function zaehler(d = tag()) { return `<div class="zaehler"><b>Wasser</b><div class="gross z">${zahl((S.wasser[d] || 0) / 1000, 2)} l</div>${balken(S.wasser[d] || 0, S.ziel.wasser, 'c')}<div class="zwischen ab"><button class="rund" style="background:var(--hell)" ${dazu('wasser', d + '|-250')} aria-label="250 ml weniger">${ic('minus')}</button><button class="rund" style="background:var(--himmel);color:var(--dunkel)" ${dazu('wasser', d + '|250')} aria-label="250 ml mehr">${ic('plus')}</button></div></div><div class="zaehler"><b>Schritte</b><div class="gross z">${zahl(S.schritte[d] || 0)}</div>${balken(S.schritte[d] || 0, S.ziel.schritte, 'f')}<button class="kn flach breit ab" ${dazu('schritte', d)}>Eintragen</button></div>`; }
+function tipps() { const rnd = zufall(tag()); return REZEPTE.map(r => [rnd(), r]).sort((a, b) => a[0] - b[0]).slice(0, 5).map(x => x[1]); }
+function cardioKarte(di, ex, ganz) {
+  const k = cardioKey(di, ganz ? null : ex), ok = !!S.cardio[k];
+  return `<div class="uebung ${ok ? 'fertig' : ''}" id="ex-${ex.id || 'tag'}"><div class="zwischen"><div><h3>${esc(ex.name)}</h3><p class="leise klein" style="margin-top:4px">${ex.targetMin} Minuten, du kannst dich dabei noch unterhalten</p></div></div><div class="zeile ab"><button class="kn fuell" ${dazu('cardioStart', k + '|' + ex.targetMin + '|' + ex.name + '|' + di)}>${ic('uhr')}Uhr starten</button><button class="tickt ${ok ? 'an' : ''}" style="width:58px" ${dazu('cardio', k + '|' + di)} aria-pressed="${ok}" aria-label="${esc(ex.name)} erledigt">${ic('haken')}</button></div></div>`;
+}
+function uebung(di, ex) {
+  if (ex.mode === 'cardio') return cardioKarte(di, ex);
+  const s = saetze(di, ex), l = letztes(ex), zeit = ex.mode === 'time', ok = s.every(x => x.ok);
+  return `<div class="uebung ${ok ? 'fertig' : ''}" id="ex-${ex.id}"><div class="zwischen"><button class="fuell" ${dazu('exInfo', ex.id)}><h3>${esc(exName(ex))}</h3><p class="leise klein z" style="margin-top:5px">${l ? 'Letztes Mal ' + l.s.map(x => zeit ? x.sek + ' s' : `${zahl(x.kg, 1)}×${x.reps}`).join(', ') : zeit ? `${ex.secTarget} Sekunden halten` : `Ziel ${esc(ex.reps)} Wiederholungen`}</p></button><button class="rund" style="background:var(--hell)" ${dazu('exInfo', ex.id)} aria-label="Tipp, Alternative und Notiz">${ic('info')}</button></div>
+  ${steigern(ex) && !ok ? `<p class="hinweis">Letztes Mal alles geschafft, deshalb heute 2,5 kg mehr.</p>` : ''}${S.notizen[ex.id] ? `<p class="hinweis">${esc(S.notizen[ex.id])}</p>` : ''}
+  ${s.map((x, i) => `<div class="satz"><span>${i + 1}</span>${zeit ? `<label class="feld" style="grid-column:2/4"><input inputmode="numeric" value="${x.sek}" data-satz="${ex.id}|${i}|sek" aria-label="Satz ${i + 1} Sekunden"><em>Sek.</em></label>` : `<label class="feld"><input inputmode="decimal" value="${zahl(x.kg, 2)}" data-satz="${ex.id}|${i}|kg" aria-label="Satz ${i + 1} Gewicht"><em>kg</em></label><label class="feld"><input inputmode="numeric" value="${x.reps}" data-satz="${ex.id}|${i}|reps" aria-label="Satz ${i + 1} Wiederholungen"><em>Wdh</em></label>`}<button class="tickt ${x.ok ? 'an' : ''}" ${dazu('satz', ex.id + '|' + i)} aria-pressed="${x.ok}" aria-label="Satz ${i + 1} geschafft">${ic('haken')}</button></div>`).join('')}
+  <div class="zeile ab klein"><button class="kn flach" ${dazu('satzPlus', ex.id)}>Satz dazu</button>${s.length > 1 ? `<button class="kn flach" ${dazu('satzMinus', ex.id)}>Satz weg</button>` : ''}${zeit ? `<button class="kn flach" ${dazu('halten', ex.id)}>Uhr</button>` : ''}</div></div>`;
+}
+function gewichtKurve(t) {
+  if (t.length < 2) return ''; const l = t.slice(-60), W = 340, H = 150, a = Math.min(...l.map(x => Math.min(x.kg, x.t))) - .6, b = Math.max(...l.map(x => Math.max(x.kg, x.t))) + .6, t0 = +new Date(l[0].d), t1 = +new Date(l[l.length - 1].d) || t0 + 1;
+  const x = d => 8 + (new Date(d) - t0) / Math.max(1, t1 - t0) * (W - 50), y = k => 10 + (b - k) / (b - a) * (H - 34);
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;margin-top:14px" role="img" aria-label="Gewichtsverlauf">${[b - .6, a + .6].map(k => `<line x1="0" x2="${W - 38}" y1="${y(k)}" y2="${y(k)}" stroke="#2A666E"/><text x="${W}" y="${y(k) + 4}" text-anchor="end" fill="#A9CBCB" font-size="12">${zahl(k, 1)}</text>`).join('')}${l.map(p => `<circle cx="${x(p.d)}" cy="${y(p.kg)}" r="3" fill="#A9CBCB"/>`).join('')}<path d="${l.map((p, i) => (i ? 'L' : 'M') + x(p.d).toFixed(1) + ' ' + y(p.t).toFixed(1)).join('')}" fill="none" stroke="#FFC83D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="8" y="${H - 4}" fill="#A9CBCB" font-size="12">${datum(l[0].d, { day: 'numeric', month: 'short' })}</text><text x="${W - 42}" y="${H - 4}" text-anchor="end" fill="#A9CBCB" font-size="12">${datum(l[l.length - 1].d, { day: 'numeric', month: 'short' })}</text></svg>`;
+}
+function jahrBild() { const j = tag().slice(0, 4), n = wochentag(j + '-01-01'); let h = '<i style="visibility:hidden"></i>'.repeat(n), d = j + '-01-01'; while (d.startsWith(j)) { h += `<i class="${S.workouts[d] ? 't' : ''} ${d === tag() ? 'h' : ''}"></i>`; d = tag(1, d); } return `<div class="jahr">${h}</div>`; }
+function rekorde() {
+  const l = WEEK_PLAN.flatMap(p => p.exercises || []).filter(ex => !ex.mode).map(ex => { const a = Object.entries(S.verlauf[ex.id] || {}).flatMap(([d, s]) => s.map(x => ({ ...x, d }))); return a.length ? { ex, b: a.reduce((m, x) => einRM(x) > einRM(m) ? x : m) } : null; }).filter(Boolean);
+  return l.length ? `<div class="liste">${l.map(({ ex, b }) => `<div class="eintrag"><span class="fuell"><b>${esc(ex.name)}</b><small>${datum(b.d, { day: 'numeric', month: 'long' })}</small></span><span class="kcal z">${zahl(b.kg, 1)} kg × ${b.reps}</span></div>`).join('')}</div>` : '<p class="leise ab">Hake deinen ersten Satz ab, dann steht hier dein erster Rekord.</p>';
+}
+
+function zeichnen(oben) {
+  $('#seite').innerHTML = SEITEN[V.tab]();
+  $('#nav').innerHTML = [['heute', 'Heute'], ['training', 'Training'], ['kueche', 'Küche'], ['essen', 'Essen'], ['bro', 'Bro']].map(([k, n]) => `<button class="${V.tab === k ? 'an' : ''}" ${dazu('tab', k)} ${V.tab === k ? 'aria-current="page"' : ''}>${ic(k)}${n}</button>`).join('');
+  if (oben) scrollTo(0, 0);
+}
+/* Reihen behalten beim Neuzeichnen ihre Wischposition */
+function neu() { const y = scrollY, r = [...document.querySelectorAll('#seite .reihe,#seite .chips')].map(e => e.scrollLeft); zeichnen(); document.querySelectorAll('#seite .reihe,#seite .chips').forEach((e, i) => { e.scrollLeft = r[i] || 0; }); scrollTo(0, y); }
+function wechsel(f) { if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(f); else f(); }
+
+/* ---------- Blätter ---------- */
+let rz = null; /* offenes Rezept */
+function rezeptBlatt(halten) {
+  const { r, n } = rz, w = naehrwert(r), l = Math.max(r.k1.m, r.k2.m), mk = (k, nr) => `<div class="korb"><b>Korb ${nr}</b><div class="gross z">${k.t} °C</div><div class="z">${k.m} Minuten</div><ul class="klein ab">${Object.entries(k.i).map(([z, g]) => `<li><b class="z">${zahl(g * n)} g</b> ${esc(ZUTATEN[z].name)}</li>`).join('')}</ul>${k.s ? `<p class="hinweis">${esc(k.s[0].toUpperCase() + k.s.slice(1))}</p>` : ''}</div>`;
+  const gef = /gefluegel/.test(r.tags), dz = Object.entries(r.dazu);
+  blatt(`<div class="held${hellText(r.farbe)}" style="background:${r.farbe}"><img src="${korbBild(r)}" alt="Korb 1 und Korb 2 von oben"><h1>${esc(r.name)}</h1></div>
+  <div class="zwischen"><b>Portionen</b><div class="stepper"><button ${dazu('port', -1)} aria-label="Weniger">${ic('minus')}</button><output>${n}</output><button ${dazu('port', 1)} aria-label="Mehr">${ic('plus')}</button></div></div>
+  <div class="ab">${vier(w)}</div><p class="leise klein" style="margin-top:8px">Pro Portion, berechnet aus den Zutaten</p>
+  <div class="koerbe ab">${mk(r.k1, 1)}${mk(r.k2, 2)}</div><p class="ab">Sync Finish einschalten, dann sind beide Körbe nach ${l} Minuten gleichzeitig fertig.${n > 3 ? ' Bei vier Portionen drei bis fünf Minuten länger garen.' : ''}</p>
+  ${dz.length ? `<h3 class="ab2">Kommt danach dazu</h3><ul class="ab">${dz.map(([z, g]) => `<li><b class="z">${zahl(g * n)} g</b> ${esc(ZUTATEN[z].name)}</li>`).join('')}</ul>` : ''}
+  <h3 class="ab2">So geht’s</h3><ol class="schritte">${r.schritte.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+  <p class="leise klein ab">${gef ? 'Geflügel ist bei 75 °C im Kern durch. ' : /hack/.test(Object.keys(r.k1.i)) ? 'Hack ganz durchgaren, 70 °C im Kern. ' : ''}Boxen schnell abkühlen lassen, in den Kühlschrank und innerhalb von ${boxTage(r)} Tagen essen.</p>
+  <div class="ab2" style="display:grid;gap:10px"><button class="kn haupt breit" ${dazu('aufZettel')}>${n} Portionen auf den Einkaufszettel</button><button class="kn breit" ${dazu('koerbeStart')}>${ic('uhr')}Körbe starten, ${l} Minuten</button><button class="kn gut breit" ${dazu('gekocht')}>Fertig gekocht, ${n} Boxen einräumen</button></div>`, halten);
+}
+
+let sz = null; /* offene Suche */
+function sucheBlatt(slot, q = '') {
+  sz = { slot, q, online: null };
+  blatt(`<h2>${esc(slot)}</h2><div class="such"><div class="zeile"><input id="q" type="search" placeholder="Was gab es?" value="${esc(q)}" autocomplete="off" aria-label="Lebensmittel suchen"><button class="rund" style="background:var(--butter);color:var(--dunkel);width:52px;height:52px" ${dazu('scan', 'essen')} aria-label="Barcode scannen">${ic('scan')}</button></div></div><div id="treffer"></div>`);
+  treffer(); if (!q) setTimeout(() => $('#q')?.focus(), 50);
+}
+const trefferZeile = (a, x, name, sub, kcal) => `<button class="eintrag" ${dazu(a, x)}><span class="fuell"><b>${esc(name)}</b><small class="z">${esc(sub)}</small></span><span class="kcal z">${kcal}</span></button>`;
+const jePortion = x => trefferZeile('artikel', x.id, x.name, `${x.portion || '100 g'}${x.g !== 100 ? `, ${zahl(x.g)} g` : ''}, ${zahl(x.p * x.g / 100)} g Protein`, zahl(x.kcal * x.g / 100));
+let sammlung = {};
+function finde(id) { return S.artikel[id] || sammlung[id] || GRUNDSTOCK.find(x => x.id === id); }
+function treffer() {
+  const q = sz.q.trim(), e = $('#treffer'); if (!e) return; const gr = (t, h) => h ? `<h3 class="ab2">${t}</h3><div class="liste">${h}</div>` : '';
+  const eig = Object.values(S.artikel);
+  if (!q) {
+    e.innerHTML = gr('Boxen im Kühlschrank', S.boxen.map(b => { const r = REZEPTE.find(x => x.id === b.r), n = naehrwert(r); return trefferZeile('box', b.id, r.name, `${b.n} übrig, ${n.p} g Protein`, n.kcal); }).join(''))
+      + gr('Isst du oft', eig.filter(x => x.n).sort((a, b) => b.n - a.n || (a.zuletzt < b.zuletzt ? 1 : -1)).slice(0, 12).map(jePortion).join(''))
+      + gr('Schnell dabei', GRUNDSTOCK.filter(x => /^(Skyr natur|Whey|Banane|Ei Größe|Magerquark|Haferflocken|Brötchen|Kaffee)/.test(x.name)).map(jePortion).join(''))
+      + `<div class="koerbe ab2"><button class="kn" ${dazu('mensa')}>Mensa</button><button class="kn" ${dazu('eigen')}>Selbst eintippen</button></div>`; return;
+  }
+  const mens = suche(MENSA_GERICHTE, q, 5);
+  const archiv = suche(Object.entries(MENSA.tage || {}).flatMap(([d, l]) => l.map((g, i) => ({ name: g.n, d, i }))).sort((a, b) => a.d < b.d ? 1 : -1), q, 4, .85);
+  const erg = gr('Meine Artikel', suche(eig, q, 6).map(jePortion).join('')) + gr('Lebensmittel', suche(GRUNDSTOCK, q, 8).map(jePortion).join(''))
+    + gr('Gab es am Campus Rotenbühl', archiv.map(a => mensaZeile(MENSA.tage[a.d][a.i], a.i, a.d)).join('')) + gr('Mensa', mens.map(g => trefferZeile('mensaGericht', g.id, g.name, g.extra ? 'ohne Beilagen, geschätzt' : 'komplettes Gericht, geschätzt', 'ca. ' + g.kcal)).join(''))
+    + gr('Rezepte', suche(REZEPTE, q, 3).map(r => { const n = naehrwert(r); return trefferZeile('rezeptEssen', r.id, r.name, `1 Portion, ${n.p} g Protein`, n.kcal); }).join(''));
+  const on = sz.online;
+  e.innerHTML = (erg || (on ? '' : `<p class="ab">Nichts Passendes gespeichert.</p>`)) + (on === 'laedt' ? '<p class="ab2">Suche läuft …</p>' : on === 'fehler' ? '<p class="ab2">Die Online-Datenbank antwortet gerade nicht. Prüf deine Verbindung und versuch es noch mal.</p>' : Array.isArray(on) ? gr('Online gefunden', on.map(jePortion).join('')) || '<p class="ab2">Online gibt es dazu auch nichts. Scann den Barcode oder tipp die Werte ab.</p>' : '')
+    + `<div style="display:grid;gap:10px" class="ab2">${Array.isArray(on) || on === 'laedt' ? '' : `<button class="kn haupt breit" ${dazu('online')}>„${esc(q)}“ online suchen</button>`}<button class="kn breit" ${dazu('eigen')}>Werte selbst eintippen</button></div>`;
+}
+let po = null; /* offene Portion */
+function portionBlatt(x, eintrag) {
+  po = { x, g: eintrag ? eintrag.g : x.g || 100, slot: eintrag ? eintrag.slot : sz?.slot || slotJetzt(), eintrag };
+  blatt(`<h2>${esc(x.name)}</h2><p class="leise klein z">Je 100 g: ${zahl(x.kcal)} kcal, ${zahl(x.p, 1)} g Protein, ${zahl(x.c, 1)} g Carbs, ${zahl(x.f, 1)} g Fett</p><div class="ab2" id="pw"></div>
+  <div class="zeile ab2"><div class="feld fuell"><input id="pg" inputmode="decimal" value="${po.g}" aria-label="Menge in Gramm"><em>g</em></div><button class="rund" ${dazu('pmal', .5)} aria-label="Halbe Menge">½</button><button class="rund" ${dazu('pmal', 2)} aria-label="Doppelte Menge">2×</button></div>
+  <div class="chips ab">${x.g === 100 ? '' : `<button class="chip" ${dazu('pg', x.g)}>${esc(x.portion || 'Portion')}</button>`}<button class="chip" ${dazu('pg', 100)}>100 g</button>${x.packung ? `<button class="chip" ${dazu('pg', x.packung)}>Ganze Packung</button>` : ''}</div>
+  <div class="chips ab" id="ps"></div><button class="kn haupt breit ab2" ${dazu('portionOk')}>${eintrag ? 'Änderung speichern' : 'Eintragen'}</button>${S.artikel[x.id] && !eintrag ? `<button class="kn weg breit" ${dazu('artikelWeg', x.id)}>Aus meinen Artikeln löschen</button>` : ''}${eintrag ? `<button class="kn weg breit" ${dazu('eintragWeg', eintrag.id)}>Eintrag löschen</button>` : ''}`); portionNeu();
+}
+function portionNeu() { const f = po.g / 100, x = po.x; $('#pw').innerHTML = vier({ kcal: x.kcal * f, p: x.p * f, c: x.c * f, f: x.f * f }); $('#ps').innerHTML = slotChips(po.slot); }
+const slotChips = s => SLOTS.map(n => `<button class="chip ${n === s ? 'an' : ''}" ${dazu('slot', n)}>${n}</button>`).join('');
+
+let me = null; /* Mensa-Teller */
+function mensaListe(q = '') {
+  const m = (MENSA.tage || {})[V.essenTag]; sz = sz || { slot: 'Mittag' };
+  blatt(`<h2>Mensa</h2><p class="leise">Tipp das Gericht ein, Beilagen kommen danach. Alle Kalorien sind Schätzungen, weil die Mensa keine veröffentlicht.</p><div class="such"><input id="mq" type="search" placeholder="Zum Beispiel Seelachsfilet" autocomplete="off" value="${esc(q)}" aria-label="Mensa-Gericht suchen"></div><div id="mt"></div>`); mensaTreffer(m);
+}
+function mensaTreffer() {
+  const q = $('#mq').value.trim(), m = (MENSA.tage || {})[V.essenTag] || [], d = V.essenTag;
+  const arch = q ? suche(Object.entries(MENSA.tage || {}).flatMap(([d, l]) => l.map((g, i) => ({ name: g.n, d, i }))).sort((a, b) => a.d < b.d ? 1 : -1), q, 6, .8) : [];
+  $('#mt').innerHTML = (!q && m.length ? `<h3 class="ab">Speiseplan ${datum(d, { weekday: 'long', day: 'numeric', month: 'numeric' })}</h3><div class="liste">${m.map((g, i) => mensaZeile(g, i, d)).join('')}</div>` : '') + (arch.length ? `<h3 class="ab">Gab es am Campus Rotenbühl</h3><div class="liste">${arch.map(a => mensaZeile(MENSA.tage[a.d][a.i], a.i, a.d)).join('')}</div>` : '')
+    + `<h3 class="ab2">Typische Gerichte</h3><div class="liste">${(q ? suche(MENSA_GERICHTE, q, 14, .6) : MENSA_GERICHTE.slice(0, 14)).map(g => trefferZeile('mensaGericht', g.id, g.name, g.extra ? 'ohne Beilagen' : 'komplettes Gericht', 'ca. ' + g.kcal)).join('') || `<p class="ab">Kenne ich nicht. <button style="text-decoration:underline" ${dazu('eigen')}>Selbst eintippen</button></p>`}</div>`;
+}
+function tellerBlatt(name, g, beilagen) { me = { name, g, b: new Set(beilagen), groesse: 1, slot: 'Mittag' }; tellerNeu(); }
+const tellerWert = () => { const s = { kcal: me.g.kcal, p: me.g.p, c: me.g.c, f: me.g.f }; me.b.forEach(n => { const b = MENSA_BEILAGEN.find(x => x.name === n); ['kcal', 'p', 'c', 'f'].forEach(k => { s[k] += b[k]; }); }); Object.keys(s).forEach(k => { s[k] *= me.groesse; }); return s; };
+function tellerNeu(h) {
+  blatt(`<h2>${esc(me.name)}</h2>${me.g.unsicher ? '<p class="hinweis">Dieses Gericht kenne ich nicht, das ist nur ein mittlerer Mensa-Teller.</p>' : norm(me.g.name) !== norm(me.name) ? `<p class="leise klein">Geschätzt wie „${esc(me.g.name)}“</p>` : ''}<div class="ab2">${vier(tellerWert())}</div><h3 class="ab2">Was war noch auf dem Teller?</h3><div style="display:flex;flex-wrap:wrap;gap:8px" class="ab">${MENSA_BEILAGEN.map(b => `<button class="chip ${me.b.has(b.name) ? 'an' : ''}" ${dazu('beilage', b.name)} aria-pressed="${me.b.has(b.name)}">${b.name}</button>`).join('')}</div>
+  <h3 class="ab2">Wie viel?</h3><div class="zeile ab">${[[.75, 'Klein'], [1, 'Normal'], [1.35, 'Groß']].map(([w, n]) => `<button class="chip ${me.groesse === w ? 'an' : ''}" ${dazu('groesse', w)}>${n}</button>`).join('')}</div><button class="kn haupt breit ab2" ${dazu('tellerOk')}>Teller eintragen</button>`, h);
+}
+function eigenBlatt(name = '', code = '') {
+  blatt(`<h2>Artikel anlegen</h2><p class="leise">Die Werte stehen auf der Packung. Danach findest du den Artikel immer wieder.</p><form data-form="artikel" class="ab" style="display:grid;gap:10px"><input name="name" required placeholder="Name" value="${esc(name)}" aria-label="Name"><input type="hidden" name="code" value="${esc(code)}"><b class="ab">Pro 100 g</b><div class="koerbe">${[['kcal', 'kcal'], ['p', 'Protein'], ['c', 'Carbs'], ['f', 'Fett']].map(([k, n]) => `<label class="klein">${n}<input name="${k}" inputmode="decimal" ${k === 'kcal' ? 'required' : ''} placeholder="0"></label>`).join('')}</div><label class="klein">Eine Portion wiegt (g)<input name="g" inputmode="decimal" value="100"></label><button class="kn haupt breit">Artikel speichern</button></form>`);
+}
+
+/* ---------- Barcode ---------- */
+let leser = null, scanZiel = '';
+function kameraAus() { if (leser) { try { leser.reset(); } catch (e) {} leser = null; } }
+function skript(src) { return new Promise((ok, no) => { if (window.ZXing) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); }); }
+async function scanBlatt(ziel) {
+  scanZiel = ziel; kameraAus();
+  blatt(`<h2>Barcode scannen</h2><video id="kam" class="ab" playsinline muted></video><p class="leise ab" id="kamtext">Halte den Strichcode ins Bild.</p><form data-form="code" class="zeile ab"><input name="code" inputmode="numeric" placeholder="Oder Nummer eintippen" aria-label="Barcode-Nummer"><button class="rund" style="background:var(--butter);color:var(--dunkel)" aria-label="Suchen">${ic('rechts')}</button></form>`);
+  try {
+    await skript('vendor/zxing.min.js'); if (!$('#kam')) return;
+    const h = new Map([[ZXing.DecodeHintType.POSSIBLE_FORMATS, [ZXing.BarcodeFormat.EAN_13, ZXing.BarcodeFormat.EAN_8, ZXing.BarcodeFormat.UPC_A]], [ZXing.DecodeHintType.TRY_HARDER, true]]);
+    const l = leser = new ZXing.BrowserMultiFormatReader(h, 250);
+    await l.decodeFromConstraints({ video: { facingMode: 'environment', width: { ideal: 1280 } } }, 'kam', r => { if (r && leser === l) { klick(); codeDa(r.getText()); } });
+    if (leser !== l) l.reset();
+  } catch (e) { const t = $('#kamtext'); if (t) t.textContent = 'Kein Kamerazugriff. Erlaube die Kamera in den Browser-Einstellungen oder tipp die Nummer ein.'; }
+}
+async function codeDa(code) {
+  kameraAus(); const id = 'b:' + code; blatt('<h2>Artikel wird gesucht</h2><p class="ab">Einen Moment …</p>');
+  let x = S.artikel[id]; if (!x) { try { x = await offCode(code); } catch (e) { x = undefined; } }
+  if ($('#blatt').hidden) return;
+  if (!x) { eigenBlatt('', code); meldung(x === null ? 'Diesen Artikel kennt die Datenbank noch nicht' : 'Datenbank nicht erreichbar, tipp die Werte ab'); return; }
+  artikelDa(x, code);
+}
+function artikelDa(x, code) {
+  if (scanZiel.startsWith('ware:')) { const z = scanZiel.slice(5), pack = x.packung || ZUTATEN[z].pack; S.produkte[S.markt + ':' + z] = { code, name: x.name, kcal: x.kcal, p: x.p, c: x.c, f: x.f, pack, packText: `${zahl(pack)} g Packung` }; sichern(); neu(); wareBlatt(z); meldung(`Gemerkt für ${MAERKTE[S.markt].name}`); return; }
+  sammlung[x.id] = x; S.artikel[x.id] = { n: 0, zuletzt: tag(), ...x }; sichern(); portionBlatt(x);
+}
+function wareBlatt(k) {
+  const w = ware(k), pk = S.markt + ':' + k;
+  blatt(`<h2>${esc(w.voll || w.name)}</h2><p class="leise">${esc(w.packText)} bei ${MAERKTE[S.markt].name}</p><div class="ab2">${vier(w)}</div><p class="klein leise" style="margin-top:8px">Pro 100 g${w.echt ? ', vom gescannten Etikett' : ', typischer Wert'}</p>
+  ${w.echt ? '' : '<p class="ab">Das ist die übliche Eigenmarke. Greifst du zu etwas anderem, scann es einmal. Ab dann steht genau dein Produkt auf dem Zettel.</p>'}<button class="kn haupt breit ab" ${dazu('scan', 'ware:' + k)}>${ic('scan')}${w.echt ? 'Anderes Produkt scannen' : 'Mein Produkt scannen'}</button>
+  <form data-form="preis" data-k="${k}" class="zeile ab2"><input name="preis" inputmode="decimal" placeholder="Preis pro Packung in Euro" value="${S.preise[pk] ? zahl(S.preise[pk], 2) : ''}" aria-label="Preis pro Packung in Euro"><button class="kn">Merken</button></form>${w.echt ? `<button class="kn weg breit" ${dazu('wareZurueck', k)}>Wieder die Eigenmarke nehmen</button>` : ''}`);
+}
+
+/* ---------- Aktionen ---------- */
+const exFinden = id => WEEK_PLAN.flatMap(p => p.exercises || []).find(e => e.id === id);
+function gefeiert(di) { if (trainingPruefen(di)) { konfetti(); const n = trainings(), st = BRO_STUFEN.find(s => s[0] === n), w = S.workouts[tag()]; setTimeout(() => blatt(`<h1>${st ? esc(st[1]) : 'Alles abgehakt'}</h1><div class="bro wackel" style="width:260px;margin:0 auto">${broBild(n)}</div><p class="ab" style="font-size:19px">Dein Bro wiegt jetzt <b>${broKilo(n)} kg</b>, vorher ${broKilo(n - 1)}.</p>${w.vol ? `<p class="ab leise">Du hast heute ${zahl(w.vol)} kg bewegt.</p>` : ''}<button class="kn haupt breit ab2" ${dazu('zu')}>Weiter</button>`), 350); return true; } return false; }
+function verlaufSchreiben(di, ex) { const o = saetze(di, ex).filter(s => s.ok).map(({ ok, ...s }) => s), k = exKey(ex); S.verlauf[k] = S.verlauf[k] || {}; if (o.length) S.verlauf[k][tag()] = o; else delete S.verlauf[k][tag()]; }
+const A = {
+  zu: blattZu, tab(x) { wechsel(() => { V.tab = x; if (x === 'essen') V.essenTag = tag(); if (x === 'training') V.tag = wochentag(); V.bro = null; blattZu(); zeichnen(true); }); },
+  tag(x) { V.tag = +x; zeichnen(); }, los() { A.tab('training'); }, zuUebung(x) { V.tab = 'training'; V.tag = wochentag(); zeichnen(true); $('#ex-' + x)?.scrollIntoView({ block: 'center' }); }, zuListe() { V.kueche = 'liste'; A.tab('kueche'); },
+  satz(x) { const [id, i] = x.split('|'), ex = exFinden(id), s = saetze(V.tag, ex)[+i]; s.ok = !s.ok; klick(); verlaufSchreiben(V.tag, ex); const pr = s.ok && !ex.mode && rekord(ex, s); sichern(); if (gefeiert(V.tag)) uhren = uhren.filter(u => u.id !== 'pause'); else if (s.ok && S.pause) uhrStart('pause', pr ? 'Neuer Rekord! Pause' : 'Pause', ex.restSec || 60); if (pr) meldung(`Neuer Rekord: ${zahl(s.kg, 1)} kg × ${s.reps}`); uhrenZeigen(); neu(); },
+  satzPlus(id) { const s = saetze(V.tag, exFinden(id)); s.push({ ...s[s.length - 1], ok: false }); trainingPruefen(V.tag); sichern(); neu(); }, satzMinus(id) { const ex = exFinden(id), s = saetze(V.tag, ex); s.pop(); verlaufSchreiben(V.tag, ex); sichern(); gefeiert(V.tag); neu(); },
+  halten(id) { const ex = exFinden(id), s = saetze(V.tag, ex), i = s.findIndex(x => !x.ok), di = V.tag; if (i < 0) return; uhrStart('halten', exName(ex), s[i].sek, () => { const s2 = saetze(di, ex); if (s2[i] && !s2[i].ok && V.tag === di) A.satz(id + '|' + i); }); },
+  cardio(x) { const [k, di] = x.split('|'); if (S.cardio[k]) delete S.cardio[k]; else S.cardio[k] = true; klick(); sichern(); gefeiert(+di); neu(); },
+  cardioStart(x) { const [k, m, n, di] = x.split('|'); uhrStart('cardio', n, +m * 60, () => { S.cardio[k] = true; sichern(); gefeiert(+di); neu(); }); },
+  uhrPlus(id) { const u = uhren.find(u => u.id === id); if (u) u.ende += 30000; uhrenZeigen(); }, uhrWeg(id) { uhren = uhren.filter(u => u.id !== id); uhrenZeigen(); },
+  exInfo(id) { const ex = exFinden(id), v = Object.entries(S.verlauf[exKey(ex)] || {}).sort((a, b) => a[0] < b[0] ? 1 : -1).slice(0, 6); blatt(`<h2>${esc(exName(ex))}</h2><p class="ab">${esc(ex.tip)}</p><button class="kn breit ab" ${dazu('tauschen', id)}>${ic('tausch')}${esc(S.tausch[id] ? ex.name : ex.alt)} stattdessen</button><form data-form="notiz" data-k="${id}" class="ab2"><label><b>Notiz zum Gerät</b><textarea name="t" rows="2" placeholder="Sitzhöhe 4, enger Griff" style="margin-top:8px">${esc(S.notizen[id] || '')}</textarea></label><button class="kn haupt breit ab">Notiz speichern</button></form>${v.length ? `<h3 class="ab2">Verlauf</h3><div class="liste">${v.map(([d, s]) => `<div class="eintrag"><span class="fuell"><b>${datum(d, { day: 'numeric', month: 'long' })}</b><small class="z">${s.map(x => x.sek ? x.sek + ' s' : `${zahl(x.kg, 1)}×${x.reps}`).join(', ')}</small></span></div>`).join('')}</div>` : ''}`); },
+  tauschen(id) { if (S.tausch[id]) delete S.tausch[id]; else S.tausch[id] = true; trainingPruefen(V.tag); sichern(); blattZu(); neu(); },
+  trainingInfo() { const w = Object.entries(S.workouts).sort((a, b) => a[0] < b[0] ? 1 : -1).slice(0, 30); blatt(`<h2>Deine Trainings</h2>${w.length ? `<div class="liste ab">${w.map(([d, x]) => `<div class="eintrag"><span class="fuell"><b>${esc(WEEK_PLAN[x.di].shortTitle)}</b><small>${datum(d)}</small></span>${x.vol ? `<span class="kcal z">${zahl(x.vol)} kg</span>` : ''}</div>`).join('')}</div>` : '<p class="ab leise">Sobald du alle Sätze eines Tages abhakst, steht das Training hier.</p>'}`); },
+  wasser(x) { const [d, n] = x.split('|'); S.wasser[d] = Math.max(0, (S.wasser[d] || 0) + +n); klick(); sichern(); neu(); }, schritte(d) { blatt(`<h2>Schritte</h2><form data-form="schritte" data-k="${d}" class="ab"><input name="t" inputmode="numeric" value="${S.schritte[d] || ''}" placeholder="8500" aria-label="Schritte"><button class="kn haupt breit ab">Schritte speichern</button></form>`); $('#inhalt input').focus(); },
+  kueche(x) { V.kueche = x; zeichnen(true); }, rezept(x) { const p = S.plan.find(p => p.r === x); rz = { r: REZEPTE.find(r => r.id === x), n: p ? p.n : 3 }; rezeptBlatt(); }, port(x) { rz.n = Math.max(1, Math.min(4, rz.n + +x)); rezeptBlatt(true); },
+  aufZettel() { const p = S.plan.find(p => p.r === rz.r.id && p.st === 'liste'); if (p) p.n = rz.n; else S.plan.push({ id: uid(), r: rz.r.id, n: rz.n, st: 'liste' }); sichern(); blattZu(); V.tab = 'kueche'; V.kueche = 'liste'; zeichnen(true); meldung('Zutaten stehen auf dem Zettel'); },
+  koerbeStart() { const { k1, k2 } = rz.r, l = Math.max(k1.m, k2.m) + (rz.n > 3 ? 4 : 0); uhrStart('korb', 'Beide Körbe', l * 60); uhrStart('schuetteln', 'Schütteln', Math.round(l * 30)); meldung('Läuft. Zur Halbzeit sage ich dir Bescheid.'); },
+  gekocht() { gekocht(rz.r, rz.n); blattZu(); konfetti(); neu(); meldung(`${rz.n} Boxen stehen im Kühlschrank`); },
+  box(x) { const b = S.boxen.find(b => b.id === x), r = REZEPTE.find(r => r.id === b.r); blatt(`<div class="held${hellText(r.farbe)}" style="background:${r.farbe}"><img src="${korbBild(r)}" alt=""><h1>${esc(r.name)}</h1></div>${vier(naehrwert(r))}<p class="ab">Gekocht am ${datum(b.d)}. Noch ${b.n} ${b.n === 1 ? 'Box' : 'Boxen'}.</p><button class="kn haupt breit ab" ${dazu('boxEssen', x)}>Eine Box gegessen</button><button class="kn weg breit" ${dazu('boxWeg', x)}>Box weggeworfen</button>`); },
+  boxEssen(x) { const b = S.boxen.find(b => b.id === x), r = REZEPTE.find(r => r.id === b.r); eintragen(tag(), slotJetzt(), { name: r.name, ...naehrwert(r) }); A.boxWeg(x); meldung('Box eingetragen'); }, boxWeg(x) { const b = S.boxen.find(b => b.id === x); if (--b.n < 1) S.boxen = S.boxen.filter(q => q !== b); sichern(); blattZu(); neu(); },
+  rezeptEssen(x) { const r = REZEPTE.find(r => r.id === x); eintragen(V.tab === 'essen' ? V.essenTag : tag(), sz.slot, { name: r.name, ...naehrwert(r) }); fertigEssen(r.name); },
+  abhaken(x) { abhaken(x); klick(); neu(); }, markt(x) { if (x !== S.markt && Object.keys(S.wagen).length) return meldung('Schließ erst den laufenden Einkauf ab'); S.markt = x; sichern(); neu(); }, bio(x) { S.bio = !!x; sichern(); neu(); }, ware(x) { wareBlatt(x); }, wareZurueck(x) { delete S.produkte[S.markt + ':' + x]; sichern(); blattZu(); neu(); },
+  planPort(x) { const [id, n] = x.split('|'), p = S.plan.find(p => p.id === id); p.n = Math.min(4, p.n + +n); if (p.n < 1) { S.plan = S.plan.filter(q => q !== p); } sichern(); neu(); }, eigenWeg(x) { S.eigene = S.eigene.filter(e => e.id !== x); sichern(); neu(); }, fehlt(x) { delete S.vorrat[x]; sichern(); neu(); }, vorratWeg(x) { delete S.vorrat[x]; sichern(); neu(); },
+  einkaufFertig() { const n = S.plan.filter(x => x.st === 'liste').length; einkaufFertig(); klick(); if (n) V.kueche = 'rezepte'; zeichnen(true); meldung('Einkauf steht in deinem Buch'); },
+  async teilen() { const l = liste().filter(x => !x.ok && !x.zuhause); if (!l.length) return meldung('Der Einkaufszettel ist leer'); const t = `Einkaufszettel ${MAERKTE[S.markt].name}\n` + l.map(x => `- ${x.eigen ? '' : x.packs + '× '}${x.name}`).join('\n'); try { if (navigator.share) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); meldung('Zettel kopiert'); } } catch (e) {} },
+  suche(x) { sucheBlatt(x); }, essenTag(x) { const d = tag(+x, V.essenTag); if (d > tag(1)) return; V.essenTag = d; zeichnen(true); }, scan(x) { scanBlatt(x); },
+  async online() { const q = sz.q, s = sz; s.online = 'laedt'; treffer(); let l; try { l = await offSuche(q); l.forEach(x => { sammlung[x.id] = x; }); } catch (e) { l = 'fehler'; } if (sz === s && s.q === q) { s.online = l; treffer(); } },
+  artikel(x) { const a = finde(x); if (a) portionBlatt(a); }, pg(x) { po.g = +x; $('#pg').value = x; portionNeu(); }, pmal(x) { A.pg(Math.round(po.g * x)); }, slot(x) { po.slot = x; portionNeu(); },
+  portionOk() { const { x, g, slot, eintrag: e } = po, f = g / 100; if (!(g > 0)) return meldung('Wie viel Gramm waren es?'); const d = V.tab === 'essen' ? V.essenTag : tag(); if (e) S.tagebuch[d] = S.tagebuch[d].filter(q => q.id !== e.id); eintragen(d, slot, { name: x.name, kcal: x.kcal * f, p: x.p * f, c: x.c * f, f: x.f * f, g, ref: x.id }); const a = S.artikel[x.id]; S.artikel[x.id] = { ...x, n: (a?.n || 0) + (e ? 0 : 1), zuletzt: tag(), g: x.g }; fertigEssen(x.name); },
+  artikelWeg(x) { delete S.artikel[x]; sichern(); blattZu(); neu(); }, eintrag(x) { const e = S.tagebuch[V.essenTag].find(q => q.id === x), a = e.ref && finde(e.ref); if (a && e.g) portionBlatt(a, e); else blatt(`<h2>${esc(e.name)}</h2><div class="ab">${vier(e)}</div><button class="kn weg breit ab" ${dazu('eintragWeg', x)}>Eintrag löschen</button>`); }, eintragWeg(x) { S.tagebuch[V.essenTag] = S.tagebuch[V.essenTag].filter(q => q.id !== x); sichern(); blattZu(); neu(); },
+  kopieren() { const d = V.essenTag; S.tagebuch[d] = (S.tagebuch[tag(-1, d)] || []).map(x => ({ ...x, id: uid() })); sichern(); neu(); }, eigen() { eigenBlatt($('#q')?.value || $('#mq')?.value || ''); },
+  mensa() { mensaListe(); }, mensaGericht(x) { const g = MENSA_GERICHTE.find(g => g.id === x); tellerBlatt(g.name, g, []); }, mensaPlan(x) { const [d, i] = x.split('|'), g = MENSA.tage[d][+i], n = mensaSchaetzung(g.n); tellerBlatt(g.n, n || { name: g.n, kcal: 550, p: 22, c: 62, f: 23, unsicher: true }, n && n.extra ? (g.b || []).map(beilageZu).filter(Boolean).map(b => b.name) : []); },
+  beilage(x) { me.b.has(x) ? me.b.delete(x) : me.b.add(x); klick(); tellerNeu(true); }, groesse(x) { me.groesse = +x; tellerNeu(true); }, tellerOk() { eintragen(V.tab === 'essen' ? V.essenTag : tag(), sz?.slot && sz.slot !== 'Snacks' ? sz.slot : 'Mittag', { name: 'Mensa: ' + me.name + (me.b.size ? ' mit ' + [...me.b].join(', ') : ''), ...tellerWert() }); fertigEssen('Teller'); },
+  wackeln(x, e) { e.classList.remove('wackel'); void e.offsetWidth; e.classList.add('wackel'); klick(); }, broEcht() { V.bro = null; neu(); },
+  wiegen() { const l = S.gewichte[S.gewichte.length - 1]; blatt(`<h2>Gewicht heute</h2><form data-form="gewicht" class="ab"><div class="feld"><input name="t" inputmode="decimal" value="${l ? zahl(l.kg, 1) : ''}" placeholder="90,5" aria-label="Gewicht in Kilo"><em>kg</em></div><button class="kn haupt breit ab">Gewicht speichern</button></form>`); $('#inhalt input').select(); },
+  einstellungen() {
+    const z = S.ziel, url = location.origin + location.pathname + '?steps=8500&weight=90.5';
+    blatt(`<h2>Einstellungen</h2><form data-form="ziele" class="ab"><h3>Tagesziele</h3><div class="koerbe ab">${[['kcal', 'Kalorien'], ['p', 'Protein (g)'], ['c', 'Carbs (g)'], ['f', 'Fett (g)'], ['wasser', 'Wasser (ml)'], ['schritte', 'Schritte'], ['kg', 'Zielgewicht (kg)']].map(([k, n]) => `<label class="klein">${n}<input name="${k}" inputmode="decimal" value="${z[k]}"></label>`).join('')}</div><button class="kn haupt breit ab">Ziele speichern</button></form>
+    <div class="zwischen ab2"><b>Pausenuhr nach jedem Satz</b><button class="chip ${S.pause ? 'an' : ''}" ${dazu('pauseAn')}>${S.pause ? 'An' : 'Aus'}</button></div>
+    <h3 class="ab2">Deine Daten</h3><p class="leise ab">Alles liegt nur auf diesem Gerät. Mach ab und zu ein Backup.</p><div class="koerbe ab"><button class="kn" ${dazu('backup')}>Backup sichern</button><label class="kn">Backup laden<input type="file" accept=".json,application/json" id="datei" hidden></label></div>
+    <h3 class="ab2">Apple Health</h3><p class="leise ab">Bau in der App Kurzbefehle eine Automation, die diese Adresse mit deinen Schritten und deinem Gewicht öffnet. Das klappt nur im selben Browser, in dem du FORM. nutzt.</p><p class="klein ab" style="overflow-wrap:anywhere">${esc(url)}</p>
+    <p class="leise klein ab2">Produktdaten: Open Food Facts (ODbL). Speiseplan: Studierendenwerk Saarland${MENSA.stand ? ', Stand ' + esc(MENSA.stand) : ', noch nicht geladen'}. Kalorien der Mensa sind geschätzt.</p>`);
+  },
+  pauseAn() { S.pause = !S.pause; sichern(); A.einstellungen(); }, backup() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = `form-backup-${tag()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+};
+function fertigEssen(n) { sichern(); blattZu(); neu(); klick(); meldung(`${n} eingetragen`); }
+const num = s => { const n = parseFloat(String(s).replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')); return isFinite(n) && n >= 0 ? n : 0; };
+const FORMULARE = {
+  eigen(d) { const t = d.t.trim(); if (!t) return; S.eigene.push({ id: uid(), name: t, ok: false }); sichern(); neu(); $('[data-form=eigen] input')?.focus(); },
+  notiz(d, k) { S.notizen[k] = d.t.trim(); sichern(); blattZu(); neu(); }, schritte(d, k) { S.schritte[k] = Math.round(num(d.t.replace(/\./g, ''))); sichern(); blattZu(); neu(); },
+  gewicht(d) { const k = num(d.t); if (k < 35 || k > 300) return meldung('Das Gewicht sieht nicht richtig aus'); gewichtSetzen(k); blattZu(); neu(); meldung('Gewicht gespeichert'); },
+  ziele(d) { Object.keys(S.ziel).forEach(k => { const n = num(d[k]); if (n) S.ziel[k] = k === 'kcal' ? Math.max(1500, n) : n; }); sichern(); blattZu(); neu(); meldung(num(d.kcal) < 1500 ? 'Gespeichert. Unter 1.500 kcal geht das Ziel nicht.' : 'Ziele gespeichert'); },
+  preis(d, k) { const n = num(d.preis); if (n) S.preise[S.markt + ':' + k] = n; else delete S.preise[S.markt + ':' + k]; sichern(); blattZu(); neu(); }, code(d) { const c = d.code.replace(/\D/g, ''); if (c.length < 8) return meldung('Der Barcode hat mindestens 8 Ziffern'); codeDa(c); },
+  artikel(d) { const code = d.code, x = { id: code ? 'b:' + code : 'e:' + uid(), name: d.name.trim(), kcal: num(d.kcal), p: num(d.p), c: num(d.c), f: num(d.f), g: num(d.g) || 100, portion: '1 Portion' }; if (!x.name) return; if (code) artikelDa(x, code); else { S.artikel[x.id] = { ...x, n: 0, zuletzt: tag() }; sichern(); portionBlatt(x); } }
+};
+document.addEventListener('click', e => { if (e.target.id === 'blatt') return blattZu(); const b = e.target.closest('[data-a]'); if (b) A[b.dataset.a](b.dataset.x, b); });
+document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); FORMULARE[f.dataset.form](Object.fromEntries(new FormData(f)), f.dataset.k); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#start').hidden) startWeg(); else blattZu(); } });
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'q') { sz.q = t.value; sz.online = null; treffer(); } else if (t.id === 'mq') mensaTreffer(); else if (t.id === 'pg') { po.g = num(t.value); portionNeu(); }
+  else if (t.id === 'broRegler') { V.bro = +t.value; $('.bro').innerHTML = broBild(V.bro); }
+  else if (t.dataset.satz) { const [id, i, k] = t.dataset.satz.split('|'), ex = exFinden(id), s = saetze(V.tag, ex), alt = s[+i][k], n = num(t.value); s[+i][k] = n; if (!s[+i].ok) for (let j = +i + 1; j < s.length; j++) if (!s[j].ok && s[j][k] === alt) { s[j][k] = n; const f = $(`[data-satz="${id}|${j}|${k}"]`); if (f) f.value = zahl(n, 2); } verlaufSchreiben(V.tag, ex); trainingPruefen(V.tag); sichern(); }
+});
+document.addEventListener('focusin', e => { if (e.target.dataset?.satz || e.target.id === 'pg') setTimeout(() => e.target.select(), 0); });
+document.addEventListener('change', e => {
+  if (e.target.id === 'broRegler') neu();
+  if (e.target.id === 'datei' && e.target.files[0]) { const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (!p.ziel || !p.tagebuch) throw 0; S = { ...leer(), ...p }; sichern(); blattZu(); zeichnen(true); meldung('Backup geladen'); } catch (x) { meldung('Das ist kein FORM.-Backup'); } }; r.readAsText(e.target.files[0]); }
+});
+
+/* ---------- Start ---------- */
+function startWeg() { const e = $('#start'); e.classList.add('weg'); S.zitatTag = tag(); sichern(); setTimeout(() => { e.hidden = true; }, 520); }
+function startZeigen() { if (S.zitatTag === tag()) return; const e = $('#start'), z = zitat(); e.classList.remove('weg'); e.classList.toggle('lang', z.length > 58); e.innerHTML = `<b>${datum(tag())}</b><blockquote>${esc(z)}</blockquote><div class="zwischen"><button class="kn" style="background:var(--dunkel);color:var(--text)">Los geht’s</button><div class="bro">${broBild(trainings())}</div></div>`; e.hidden = false; e.onclick = startWeg; }
+function ausAdresse() { const p = new URLSearchParams(location.search), w = num(p.get('weight') || 0), s = Math.round(num(p.get('steps') || 0)); if (w > 35 && w < 300) gewichtSetzen(Math.round(w * 10) / 10); if (s && s < 150000) S.schritte[tag()] = s; if (p.has('weight') || p.has('steps')) { sichern(); history.replaceState({}, '', location.pathname); meldung('Werte aus Apple Health übernommen'); } }
+let heuteWar = tag();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && tag() !== heuteWar) { heuteWar = tag(); V.tag = wochentag(); V.essenTag = tag(); zeichnen(true); startZeigen(); } });
+$('.zu').innerHTML = ic('x'); ausAdresse(); zeichnen(); startZeigen(); mensaLaden().then(() => { if (V.tab === 'heute') neu(); });
+try { navigator.storage?.persist?.(); } catch (e) {}
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
