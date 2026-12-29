@@ -8,6 +8,8 @@
   <meta name="apple-mobile-web-app-title" content="FORM." />
   <meta name="theme-color" content="#F4F5F7" id="metaTheme" />
   <title>FORM.</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -1767,7 +1769,7 @@
     const STORE_KEY = 'form_v4_state';
     function isoDate(offset = 0) {
       const d = new Date(); d.setDate(d.getDate() + offset);
-      return d.toISOString().slice(0, 10);
+      return d.toLocaleDateString('sv-SE'); // lokales Datum, YYYY-MM-DD
     }
     function dayOfYear() {
       const n = new Date(), s = new Date(n.getFullYear(), 0, 0);
@@ -1827,7 +1829,7 @@
     let broPreview = null;
 
     // Focus-Mode state
-    let focus = { open: false, dayKey: 'di', exIdx: 0, setIdx: 0, step: 2.5, justLogged: null };
+    let fm = { open: false, dayKey: 'di', exIdx: 0, setIdx: 0, step: 2.5, justLogged: null };
     // Plank countdown
     let plankT = { running: false, target: 30, rem: 30, iv: null };
     // Cardio timer (Thu/Sun/Mo cardio)
@@ -1902,11 +1904,12 @@
 
     function renderFocus() {
       const ov = document.getElementById('focusOverlay');
-      if (!focus.open) { ov.classList.add('hidden'); return; }
-      const p = PLAN[focus.dayKey];
-      const ex = p.exercises[focus.exIdx];
+      if (!fm.open) { ov.classList.add('hidden'); return; }
+      ov.classList.remove('hidden');
+      const p = PLAN[fm.dayKey];
+      const ex = p.exercises[fm.exIdx];
       const sets = getSets(ex);
-      const curSet = sets[focus.setIdx] || sets[0];
+      const curSet = sets[fm.setIdx] || sets[0];
       const useAlt = !!state.altUsed[ex.id];
       const exName = useAlt ? ex.alt : ex.name;
 
@@ -1942,14 +1945,14 @@
         const repNums = Array.from({ length: 9 }, (_, i) => repStart + i);
         bodyHTML = `
           <div class="weight-stage">
-            <div class="xs" style="font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">Gewicht · Satz ${focus.setIdx + 1} von ${sets.length}</div>
+            <div class="xs" style="font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">Gewicht · Satz ${fm.setIdx + 1} von ${sets.length}</div>
             <div class="weight-controls">
-              <button class="round-step" onclick="bumpFocusW(-${focus.step})">−</button>
+              <button class="round-step" onclick="bumpFocusW(-${fm.step})">−</button>
               <button class="weight-display tnum" onclick="editFocusW()">${fmtKg(curSet.w)} <span style="font-size:20px;font-weight:700;color:var(--text-2);">kg</span></button>
-              <button class="round-step" onclick="bumpFocusW(${focus.step})">+</button>
+              <button class="round-step" onclick="bumpFocusW(${fm.step})">+</button>
             </div>
             <div class="step-seg">
-              ${[1, 2.5, 5].map(s => `<button class="tnum ${focus.step === s ? 'active' : ''}" onclick="focus.step=${s};renderFocus();">${s === 2.5 ? '2,5' : s} kg</button>`).join('')}
+              ${[1, 2.5, 5].map(s => `<button class="tnum ${fm.step === s ? 'active' : ''}" onclick="fm.step=${s};renderFocus();">${s === 2.5 ? '2,5' : s} kg</button>`).join('')}
             </div>
           </div>
 
@@ -1958,7 +1961,7 @@
             <div class="rep-grid">
               ${repNums.map(n => {
                 const inTarget = n >= ex.minR && n <= ex.maxR;
-                const isLogged = focus.justLogged === n;
+                const isLogged = fm.justLogged === n;
                 return `<button class="rep-tile tnum ${inTarget ? 'in-target' : ''} ${isLogged ? 'logged' : ''}" onclick="logSetAndAdvance(${n})">${n}</button>`;
               }).join('')}
             </div>
@@ -1969,7 +1972,7 @@
       ov.innerHTML = `
         <div class="focus-top">
           <button class="icon-circle" onclick="closeFocus()" aria-label="Zurück">${ic('chevLeft', 20)}</button>
-          <div class="xs tnum" style="font-weight:700;">Übung ${focus.exIdx + 1} von ${p.exercises.length}</div>
+          <div class="xs tnum" style="font-weight:700;">Übung ${fm.exIdx + 1} von ${p.exercises.length}</div>
           <div class="row" style="gap:6px;">
             <button class="icon-circle" style="${useAlt ? 'color:var(--accent);border-color:var(--accent-border);' : ''}" onclick="state.altUsed['${ex.id}']=!state.altUsed['${ex.id}'];saveState();renderFocus();" aria-label="Alternative">${ic('swap', 17)}</button>
             <button class="icon-circle" onclick="openExInfoModal('${ex.id}')" aria-label="Info">${ic('info', 17)}</button>
@@ -1984,7 +1987,7 @@
 
           <div class="set-chips">
             ${sets.map((s, i) => `
-              <button class="set-chip tnum ${s.done ? 'done' : ''} ${i === focus.setIdx ? 'active' : ''}" onclick="focus.setIdx=${i};renderFocus();">
+              <button class="set-chip tnum ${s.done ? 'done' : ''} ${i === fm.setIdx ? 'active' : ''}" onclick="fm.setIdx=${i};renderFocus();">
                 S${i + 1}${s.done ? `: ${ex.isPlank ? s.r + 's' : ex.isCardio ? '✓' : fmtKg(s.w) + '×' + s.r}` : ''}
               </button>
             `).join('')}
@@ -2003,31 +2006,31 @@
     }
 
     function bumpFocusW(delta) {
-      const ex = PLAN[focus.dayKey].exercises[focus.exIdx];
-      const s = getSets(ex)[focus.setIdx];
+      const ex = PLAN[fm.dayKey].exercises[fm.exIdx];
+      const s = getSets(ex)[fm.setIdx];
       s.w = Math.max(0, Math.round(((Number(s.w) || 0) + delta) * 10) / 10);
       saveState();
       renderFocus();
     }
     function editFocusW() {
-      const ex = PLAN[focus.dayKey].exercises[focus.exIdx];
-      const s = getSets(ex)[focus.setIdx];
+      const ex = PLAN[fm.dayKey].exercises[fm.exIdx];
+      const s = getSets(ex)[fm.setIdx];
       openModal(`
         <div class="sheet-handle"></div>
         <div class="h2">Gewicht eingeben (kg)</div>
         <input type="number" step="0.5" id="wDirectInp" class="tnum mt-3" value="${s.w}" />
-        <button class="btn btn-primary btn-block mt-3" onclick="const v=Number(document.getElementById('wDirectInp').value); if(!isNaN(v)&&v>=0){getSets(PLAN[focus.dayKey].exercises[focus.exIdx])[focus.setIdx].w=v;saveState();} closeModal();renderFocus();">Übernehmen</button>
+        <button class="btn btn-primary btn-block mt-3" onclick="const v=Number(document.getElementById('wDirectInp').value); if(!isNaN(v)&&v>=0){getSets(PLAN[fm.dayKey].exercises[fm.exIdx])[fm.setIdx].w=v;saveState();} closeModal();renderFocus();">Übernehmen</button>
       `);
       setTimeout(() => { const el = document.getElementById('wDirectInp'); if (el) el.focus(); }, 100);
     }
 
     function logSetAndAdvance(reps) {
-      const p = PLAN[focus.dayKey];
-      const ex = p.exercises[focus.exIdx];
+      const p = PLAN[fm.dayKey];
+      const ex = p.exercises[fm.exIdx];
       const sets = getSets(ex);
-      sets[focus.setIdx].r = reps;
-      sets[focus.setIdx].done = true;
-      focus.justLogged = reps;
+      sets[fm.setIdx].r = reps;
+      sets[fm.setIdx].done = true;
+      fm.justLogged = reps;
       saveState();
       if (navigator.vibrate) try { navigator.vibrate(25); } catch (e) {}
 
@@ -2035,46 +2038,46 @@
       renderFocus();
 
       setTimeout(() => {
-        focus.justLogged = null;
-        if (focus.setIdx < sets.length - 1) {
-          focus.setIdx++;
+        fm.justLogged = null;
+        if (fm.setIdx < sets.length - 1) {
+          fm.setIdx++;
           renderFocus();
-        } else if (focus.exIdx < p.exercises.length - 1) {
+        } else if (fm.exIdx < p.exercises.length - 1) {
           toast('Übung fertig → Nächste');
-          focus.exIdx++;
-          const nSets = getSets(p.exercises[focus.exIdx]);
+          fm.exIdx++;
+          const nSets = getSets(p.exercises[fm.exIdx]);
           const op = nSets.findIndex(x => !x.done);
-          focus.setIdx = op === -1 ? 0 : op;
+          fm.setIdx = op === -1 ? 0 : op;
           renderFocus();
         } else {
           closeFocus();
-          finishWorkoutDay(focus.dayKey);
+          finishWorkoutDay(fm.dayKey);
         }
       }, 360);
     }
 
     function addFocusSet() {
-      const ex = PLAN[focus.dayKey].exercises[focus.exIdx];
+      const ex = PLAN[fm.dayKey].exercises[fm.exIdx];
       const s = getSets(ex), l = s[s.length - 1];
       s.push({ w: l ? l.w : ex.defW, r: l ? l.r : ex.minR, done: false });
       saveState(); renderFocus();
     }
     function remFocusSet() {
-      const ex = PLAN[focus.dayKey].exercises[focus.exIdx];
+      const ex = PLAN[fm.dayKey].exercises[fm.exIdx];
       const s = getSets(ex);
-      if (s.length > 1) { s.pop(); focus.setIdx = Math.min(focus.setIdx, s.length - 1); saveState(); renderFocus(); }
+      if (s.length > 1) { s.pop(); fm.setIdx = Math.min(fm.setIdx, s.length - 1); saveState(); renderFocus(); }
     }
     function nextFocusEx() {
-      const p = PLAN[focus.dayKey];
-      if (focus.exIdx < p.exercises.length - 1) {
-        focus.exIdx++;
-        const nSets = getSets(p.exercises[focus.exIdx]);
+      const p = PLAN[fm.dayKey];
+      if (fm.exIdx < p.exercises.length - 1) {
+        fm.exIdx++;
+        const nSets = getSets(p.exercises[fm.exIdx]);
         const op = nSets.findIndex(x => !x.done);
-        focus.setIdx = op === -1 ? 0 : op;
+        fm.setIdx = op === -1 ? 0 : op;
         renderFocus();
       } else {
         closeFocus();
-        finishWorkoutDay(focus.dayKey);
+        finishWorkoutDay(fm.dayKey);
       }
     }
 
@@ -2115,14 +2118,14 @@
 
     function toggleCardio(defSec) {
       if (cardioT.total !== defSec && !cardioT.running) { cardioT.total = defSec; cardioT.rem = defSec; }
-      if (cardioT.running) { clearInterval(cardioT.iv); cardioT.running = false; focus.open ? renderFocus() : render(); return; }
+      if (cardioT.running) { clearInterval(cardioT.iv); cardioT.running = false; fm.open ? renderFocus() : render(); return; }
       cardioT.running = true;
       cardioT.iv = setInterval(() => {
         cardioT.rem--;
         const el = document.getElementById('cardioClock'); if (el) el.textContent = fmtClock(cardioT.rem);
-        if (cardioT.rem <= 0) { clearInterval(cardioT.iv); cardioT.running = false; toast('Cardio fertig!'); focus.open ? renderFocus() : render(); }
+        if (cardioT.rem <= 0) { clearInterval(cardioT.iv); cardioT.running = false; toast('Cardio fertig!'); fm.open ? renderFocus() : render(); }
       }, 1000);
-      focus.open ? renderFocus() : render();
+      fm.open ? renderFocus() : render();
     }
     function resetCardio(defSec) { clearInterval(cardioT.iv); cardioT = { running: false, rem: defSec, total: defSec, iv: null }; render(); }
 
@@ -2142,7 +2145,7 @@
       const b = document.getElementById('restBar');
       if (!restT.active) { b.classList.add('hidden'); return; }
       b.classList.remove('hidden');
-      b.classList.toggle('in-focus', !!focus.open);
+      b.classList.toggle('in-focus', !!fm.open);
       document.getElementById('restLabel').textContent = restT.label;
       document.getElementById('restTime').textContent = fmtClock(restT.rem);
     }
@@ -2808,11 +2811,166 @@
     function openModal(html) { document.getElementById('modalSheet').innerHTML = html; document.getElementById('modalBackdrop').classList.remove('hidden'); }
     function closeModal() { document.getElementById('modalBackdrop').classList.add('hidden'); }
 
+    /* =====================================================================
+       7–11. NACHGEBAUT: fehlte in der hochgeladenen Datei
+       (Helfer, Heute, Training, Figur, Navigation)
+       ===================================================================== */
+    function weekStamp() {
+      const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+      return d.toLocaleDateString('sv-SE'); // lokales Datum, YYYY-MM-DD
+    }
+    function rollover() {
+      const day = isoDate(0), week = weekStamp();
+      if (state.dayStamp && state.dayStamp !== day) {
+        state.stepsToday = 0; state.waterToday = 0; state.currentSets = {};
+        selectedDay = todayKey(); diaryOffset = 0;
+      }
+      if (state.weekStamp && state.weekStamp !== week) state.weekDone = defaultState().weekDone;
+      state.dayStamp = day; state.weekStamp = week;
+      saveState();
+    }
+
+    function getSets(ex) {
+      if (!state.currentSets[ex.id]) {
+        const last = state.lastSets[ex.id];
+        const n = (last && last.length) || ex.sets || 1;
+        state.currentSets[ex.id] = Array.from({ length: n }, (_, i) => ({
+          w: (last && last[i]) ? last[i].w : (ex.defW || 0),
+          r: (last && last[i]) ? last[i].r : (ex.minR || 1),
+          done: false
+        }));
+      }
+      return state.currentSets[ex.id];
+    }
+    function getDayMeals(dt) { return state.mealsByDate[dt] || (state.mealsByDate[dt] = []); }
+    function dayMacros(dt) {
+      return (state.mealsByDate[dt] || []).reduce((a, m) => ({
+        kcal: a.kcal + (Number(m.kcal) || 0), p: a.p + (Number(m.p) || 0),
+        c: a.c + (Number(m.c) || 0), f: a.f + (Number(m.f) || 0)
+      }), { kcal: 0, p: 0, c: 0, f: 0 });
+    }
+    function currentWeight() {
+      const l = [...state.weights].sort((a, b) => a.date.localeCompare(b.date));
+      return l.length ? Number(l[l.length - 1].w) : state.goals.startWeight;
+    }
+
+    function openFocus(dayKey, exIdx) {
+      const p = PLAN[dayKey];
+      let i = exIdx;
+      if (i === undefined) i = Math.max(0, p.exercises.findIndex(ex => getSets(ex).some(s => !s.done)));
+      const op = getSets(p.exercises[i]).findIndex(s => !s.done);
+      fm = { open: true, dayKey, exIdx: i, setIdx: Math.max(0, op), step: fm.step, justLogged: null };
+      renderFocus(); updateRestUI();
+    }
+    function closeFocus() {
+      clearInterval(plankT.iv); plankT.running = false;
+      fm.open = false;
+      renderFocus(); updateRestUI(); render();
+    }
+
+    function weekGrid() {
+      return `<div class="week-grid">${DAY_ORDER.map(k => `
+        <button class="day-cell kind-${PLAN[k].kind} ${state.weekDone[k] ? 'done' : ''} ${k === todayKey() ? 'is-today' : ''} ${k === selectedDay ? 'selected' : ''}" onclick="selectedDay='${k}';render();">
+          <span class="dn">${DAY_SHORT[k]}</span><span class="dd"></span>
+        </button>`).join('')}</div>`;
+    }
+
+    function dayCard(k) {
+      const p = PLAN[k], done = state.weekDone[k], isToday = k === todayKey();
+      const head = `
+        <div class="between">
+          <span class="badge ${done ? 'badge-green' : 'badge-accent'}">${done ? 'Erledigt' : isToday ? 'Heute' : DAY_FULL[k]}</span>
+        </div>
+        <div class="h2 mt-2">${p.title}</div>
+        <div class="sub mt-1">${p.sub}</div>`;
+      let body = '';
+      if (p.kind === 'strength') {
+        body = `<button class="btn btn-primary btn-block mt-3" onclick="openFocus('${k}')">${done ? 'Training ansehen' : 'Training starten'}</button>`;
+      } else if (!done && isToday) {
+        if (p.kind === 'cardio') {
+          body += `
+            <div class="tnum" id="cardioClock" style="font-size:44px;font-weight:800;text-align:center;margin:12px 0;">${fmtClock(cardioT.total === p.mins * 60 ? cardioT.rem : p.mins * 60)}</div>
+            <div class="grid-2">
+              <button class="btn btn-primary" onclick="toggleCardio(${p.mins * 60})">${cardioT.running ? 'Pause' : 'Start'}</button>
+              <button class="btn btn-soft" onclick="resetCardio(${p.mins * 60})">Zurücksetzen</button>
+            </div>`;
+        }
+        body += `<button class="btn btn-green btn-block mt-3" onclick="completeSimpleDay('${k}')">Tag abhaken</button>`;
+      }
+      return `<div class="card">${head}${body}</div>`;
+    }
+
+    function viewHeute() {
+      const k = todayKey(), mac = dayMacros(isoDate(0));
+      return `
+        <div class="card"><div class="xs" style="font-weight:700;">Spruch des Tages</div>
+          <div class="h2 mt-1">${QUOTES_365[(dayOfYear() - 1) % QUOTES_365.length]}</div></div>
+        ${dayCard(k)}
+        <div class="grid-3">
+          <button class="card card-tight" onclick="goTab('tagebuch')"><div class="xs">Kalorien</div><div class="h2 tnum">${mac.kcal}</div><div class="xs tnum">/ ${state.goals.kcal}</div></button>
+          <button class="card card-tight" onclick="goTab('tagebuch')"><div class="xs">Schritte</div><div class="h2 tnum">${state.stepsToday.toLocaleString('de-DE')}</div><div class="xs tnum">/ ${state.goals.steps.toLocaleString('de-DE')}</div></button>
+          <button class="card card-tight" onclick="goTab('fortschritt')"><div class="xs">Gewicht</div><div class="h2 tnum">${fmtKg(currentWeight())}</div><div class="xs">kg</div></button>
+        </div>`;
+    }
+
+    function viewTraining() {
+      const p = PLAN[selectedDay];
+      const list = p.kind !== 'strength' ? '' : `
+        <div class="card card-tight"><div class="ex-list">${p.exercises.map((ex, i) => {
+          const s = getSets(ex), n = s.filter(x => x.done).length;
+          return `
+            <button class="ex-row" onclick="openFocus('${selectedDay}', ${i})">
+              <span class="ex-num ${n === s.length ? 'done' : n ? 'partial' : ''}">${i + 1}</span>
+              <span class="ex-info">
+                <span class="ex-name" style="display:block;">${state.altUsed[ex.id] ? ex.alt : ex.name}</span>
+                <span class="ex-meta tnum" style="display:block;">${ex.isCardio ? `${ex.mins} Min` : ex.isPlank ? `${s.length} Sätze · 30–45 Sek` : `${s.length} × ${ex.minR}–${ex.maxR} · ${fmtKg(s[0].w)} kg`}</span>
+              </span>
+              ${ic('chevRight', 16)}
+            </button>`;
+        }).join('')}</div></div>`;
+      return `<h1 class="h1">Training</h1>${weekGrid()}${dayCard(selectedDay)}${list}`;
+    }
+
+    function broLine(n) {
+      if (n >= 75) return 'Dein Bro ist eine Maschine.';
+      if (n >= 40) return 'Dein Bro wird richtig breit.';
+      if (n >= 15) return 'Man sieht schon was.';
+      if (n >= 1) return 'Der Anfang ist gemacht.';
+      return 'Dein Bro wartet aufs erste Training.';
+    }
+    function renderBroSVG(n, size) {
+      const g = Math.min(1, n / 100), sh = 26 + g * 22, arm = 8 + g * 11;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" style="color:var(--text)" aria-hidden="true">
+        <circle cx="60" cy="22" r="13" fill="currentColor"/>
+        <path d="M${60 - sh} 46 Q60 36 ${60 + sh} 46 L74 84 H46 Z" fill="var(--accent)"/>
+        <path d="M${60 - sh} 48 L${54 - sh} 80 M${60 + sh} 48 L${66 + sh} 80" stroke="currentColor" stroke-width="${arm}" stroke-linecap="round" fill="none"/>
+        <path d="M52 86 L47 112 M68 86 L73 112" stroke="currentColor" stroke-width="${10 + g * 5}" stroke-linecap="round" fill="none"/>
+      </svg>`;
+    }
+
+    function render() {
+      document.body.classList.toggle('dark', !!state.dark);
+      document.getElementById('metaTheme').setAttribute('content', state.dark ? '#0D0D10' : '#F4F5F7');
+      const views = { heute: viewHeute, training: viewTraining, prep: viewPrep, tagebuch: viewTagebuch, fortschritt: viewFortschritt };
+      document.getElementById('mainView').innerHTML = views[activeTab]();
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
+    }
+    function goTab(tab) { activeTab = tab; broPreview = null; render(); window.scrollTo(0, 0); }
+    function initChrome() {
+      rollover();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) { rollover(); render(); } });
+      const icons = { heute: 'home', training: 'dumbbell', prep: 'box', tagebuch: 'book', fortschritt: 'chart' };
+      Object.entries(icons).forEach(([t, n]) => { document.getElementById('ic-' + t).innerHTML = ic(n, 21); });
+      document.getElementById('gearBtn').innerHTML = ic('gear', 19);
+      document.getElementById('topDate').textContent = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+    }
+
     /* BOOT */
     initChrome();
     ingestHealthParams();
     loadPhotos();
     render();
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   </script>
 </body>
 </html>
