@@ -108,14 +108,16 @@ const SUESS = /\bcola\b|schoko|gummib|eistee|energydrink|limo|fanta|sprite|nuss 
 function suessHeute(d = tag()) { return [...new Set((S.tagebuch[d] || []).filter(e => { const n = norm(e.name); return SUESS.test(n) && !/zuckerfrei|ohne zucker|zuckerarm|\bzero\b|light|protein|ungesusst/.test(n); }).map(e => e.name))]; }
 
 /* ---------- Mensa ---------- */
-let MENSA = { tage: {}, archiv: {} };
-/* Schlüssel: '2026-10-14' = Rotenbühl, 'a:2026-10-14' = Archiv Alt-Saarbrücken */
-const mensaTag = k => (k.startsWith('a:') ? (MENSA.archiv || {})[k.slice(2)] : (MENSA.tage || {})[k]) || [];
-function mensaArchiv(q, n, min) { const l = (o, v) => Object.entries(o || {}).flatMap(([d, g]) => g.map((x, i) => ({ name: x.n, k: v + d, d, i }))).sort((a, b) => a.d < b.d ? 1 : -1), eins = a => { const s = new Set(); return a.filter(x => !s.has(x.name) && s.add(x.name)).slice(0, n); }; return { crb: eins(suche(l(MENSA.tage, ''), q, 60, min)), alt: eins(suche(l(MENSA.archiv, 'a:'), q, 60, min)) }; }
+let MENSA = { tage: {} };
+function mensaArchiv(q, n, min) { /* neueste zuerst, jedes Gericht einmal */
+  const s = new Set(), l = Object.entries(MENSA.tage || {}).flatMap(([d, g]) => g.map((x, i) => ({ name: x.n, d, i }))).sort((a, b) => a.d < b.d ? 1 : -1);
+  return suche(l, q, 80, min).filter(x => !s.has(x.name) && s.add(x.name)).slice(0, n);
+}
 async function mensaLaden() { try { const r = await fetch('data/mensa.json', { cache: 'no-cache' }); if (r.ok) MENSA = await r.json(); } catch (e) {} }
 const FUELL = /\b(mit|und|in|an|auf|dazu|aus|der|die|das|vom|von|zu|oder|vegan|klimateller|mensavital|biologischem|biologischer|anbau|hausgemachte?r?|art)\b/g;
-const NEBEN = /^(gebacken|gebraten|paniert|uberbacken|marinier|gemuse$|kraut|kase$|sosse|sahne|natur|scharf|bunt|frisch|vegan|veget|gerieben|grun|knoblauch|backteig|tempura|wiener|ungarisch|rumanisch|indisch)/;
-const mensaWorte = t => norm(t).replace(FUELL, ' ').replace(/\b(spaghetti|penne|rigatoni|rigate|fusilli|bandnudeln?|fagottoni|boccolotti|pastaboccolotti|makkaroni)\b/g, 'pasta').replace(/bolognaise/g, 'bolognese').replace(/pasta pasta/g, 'pasta').split(' ').filter(w => w.length > 2);
+const NEBEN = /^(gebacken|krauter|jager|senfsosse|rahmsosse|tomatensosse|chili$|mozzarella|gebraten|paniert|uberbacken|marinier|gemuse$|kraut|kase$|sosse|sahne|natur|scharf|bunt|frisch|vegan|veget|gerieben|grun|knoblauch|backteig|tempura|wiener|ungarisch|rumanisch|indisch)/;
+const AKTION = /tagesessen|wahlessen|schnitzelwoche|low carb|mensavital|rein pflanzlich|orange day|weihnachtsessen|veggietag|klimateller|\d+ saarlandische hulsenfruchtewoche|aktion zu gut fur die tonne|jager art|pikante?r?|mini|hausgemachte?r?s?|biologisch\w*|anbau/g;
+const mensaWorte = t => norm(t).replace(AKTION, ' ').replace(/(knusper)?panade|eihulle|kartoffelmantel/g, 'paniert').replace(/chilli/g, 'chili').replace(/linsenbolo\b/g, 'linsenbolognese').replace(/gemuse \w+ la creme/g, 'gemuse a la creme').replace(FUELL, ' ').replace(/\b(spaghetti|penne|rigatoni|rigate|fusilli|bandnudeln?|fagottoni|boccolotti|pastaboccolotti|makkaroni)\b/g, 'pasta').replace(/bolognaise/g, 'bolognese').replace(/pasta pasta/g, 'pasta').split(' ').filter(w => w.length > 2);
 const wortPaar = (w, x) => w === x ? 1 : x.length > 4 && w.length > 4 && (w.includes(x) || x.includes(w)) ? .7 : w.length > 4 && aehnlich(w, x) > .74 ? .6 : 0;
 function mensaSchaetzung(text) { /* Das Hauptwort muss passen, Soßen und Zubereitung entscheiden nur bei Gleichstand */
   const worte = mensaWorte(text), kopf = worte.find(w => !NEBEN.test(w)); let best = null, bw = 0;
@@ -127,7 +129,8 @@ function mensaSchaetzung(text) { /* Das Hauptwort muss passen, Soßen und Zubere
   });
   return bw >= .85 ? best : null;
 }
-const beilageZu = t => MENSA_BEILAGEN.find(b => b.worte.some(w => norm(t).includes(norm(w))));
+const beilageZu = t => MENSA_BEILAGEN.map(b => [Math.max(0, ...b.worte.filter(w => norm(t).includes(norm(w))).map(w => w.length)), b]).filter(x => x[0]).sort((x, y) => y[0] - x[0])[0]?.[1];
+const beilagenVon = g => [...new Set((g.b || []).map(beilageZu).filter(Boolean))];
 
 /* ---------- Einkauf ---------- */
 function ware(zid) { /* Produkt im gewählten Markt: gescannt oder typische Eigenmarke */

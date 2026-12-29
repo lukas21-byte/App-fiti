@@ -1,8 +1,7 @@
 """Lädt die Wochenpläne der Mensa Campus Rotenbühl (htwcrb) als PDF und schreibt data/mensa.json.
-Alte Wochen liefert das Studierendenwerk leer aus. Als Archiv dient deshalb OpenMensa (Mensa HTW Alt-Saarbrücken, Nr. 828),
-mit Rotenbühl, falls OpenMensa die Mensa führt.
+Alte Wochen liefert das Studierendenwerk leer aus, deshalb kommt das Archiv von OpenMensa (Mensa HTW Saar Rotenbühl, Nr. 829).
 Quelle: Studierendenwerk Saarland. Aufruf: python scripts/mensa.py [--jahr]
---jahr holt alle Wochen des Jahres, sonst nur die aktuelle und die nächste."""
+--jahr füllt fehlende Tage des ganzen Jahres auf, sonst nur die letzten und kommenden Tage."""
 import datetime as dt, io, json, pathlib, re, sys, time, urllib.request
 import pdfplumber
 
@@ -105,6 +104,20 @@ def nach_position(seite):
     return None
 
 
+def name_putzen(n):
+    n = re.sub(r"(KlimaTeller|Leicht und Gesund|Veggie Day)\s*:\s*|[-–]?\s*„?Rettet die Knolle“?\s*:?", "", n)
+    return putzen(re.sub(r"\s*\((?:enthält|geschwefelt|mit |aus biolog)[^)]*\)", "", n, flags=re.I))
+
+
+def beilagen(notes):
+    aus = []
+    for x in notes or []:
+        if x.lower().startswith("dazu "):                      # "mit Farbstoff" usw. sind Kennzeichnungen
+            b = re.sub(r"^(?:(?:dazu|und|mit)\s+)+", "", name_putzen(x), flags=re.I)
+            if len(b) > 2 and b not in aus: aus.append(b)
+    return aus
+
+
 API = "https://openmensa.org/api/v2/canteens"
 
 
@@ -131,9 +144,9 @@ def openmensa(nr, bekannt, ganz):
             print(f"OpenMensa {d}: {type(e).__name__}: {e}"); continue
         g = []
         for m in ml:
-            n = putzen(m["name"])
-            if len(n) > 2:
-                b = [putzen(x) for x in m.get("notes") or [] if BEILAGE.search(putzen(x))]
+            n = name_putzen(m["name"])
+            if len(n) > 2 and not re.search(r"geschlossen|Hülsenfrüchtewoche$|siehe Aushang", n, re.I):
+                b = beilagen(m.get("notes"))
                 g.append({k: v for k, v in {"l": m.get("category", ""), "n": n, "b": b}.items() if v})
         if g: plan[d] = g
         time.sleep(.6)
@@ -144,9 +157,9 @@ def main():
     heute = dt.date.today()
     datei = DATEN / "mensa.json"
     alt = json.loads(datei.read_text("utf-8")) if datei.exists() else {"tage": {}}
-    alt.setdefault("archiv", {})
+    alt.pop("archiv", None)
     ganz = "--jahr" in sys.argv
-    kws = range(1, 54) if ganz else sorted({heute.isocalendar()[1], (heute + dt.timedelta(7)).isocalendar()[1]})
+    kws = sorted({heute.isocalendar()[1], (heute + dt.timedelta(7)).isocalendar()[1]})
     probe, neu, fehler = "", 0, 0
     for kw in kws:
         try:
@@ -162,14 +175,9 @@ def main():
             fehler += 1; print(f"KW {kw}: {type(e).__name__}: {e}")
         time.sleep(2)
     try:
-        nah = hole(f"{API}?near[lat]=49.24&near[lng]=7.02&near[dist]=15")
-        print("OpenMensa in der Nähe:", [(m["id"], m["name"]) for m in nah])
-        crb = next((m["id"] for m in nah if re.search("rotenb", m["name"] + (m.get("address") or ""), re.I)), None)
-        if crb:
-            for d, g in openmensa(crb, alt["tage"], ganz).items(): alt["tage"].setdefault(d, g); neu += 1
-        a = openmensa(828, alt["archiv"], ganz)
-        alt["archiv"].update(a); neu += len(a)
-        print(f"Archiv Alt-Saarbrücken: {len(a)} neue Tage")
+        plan = openmensa(829, alt["tage"], ganz)
+        alt["tage"].update(plan); neu += len(plan)
+        print(f"OpenMensa Rotenbühl: {len(plan)} Tage")
     except Exception as e:
         fehler += 1; print(f"OpenMensa: {type(e).__name__}: {e}")
     if not neu:
@@ -177,7 +185,7 @@ def main():
         sys.exit(1 if fehler > len(list(kws)) else 0)
     alt["stand"] = heute.strftime("%d.%m.%Y")
     alt["quelle"] = "https://www.stw-saarland.de/gastro/htw-campus-rotenbuehl/"
-    for k in ("tage", "archiv"): alt[k] = dict(sorted(alt[k].items()))
+    alt["tage"] = dict(sorted(alt["tage"].items()))
     datei.write_text(json.dumps(alt, ensure_ascii=False, indent=1), "utf-8")
     (DATEN / "mensa-probe.txt").write_text(probe, "utf-8")   # Rohtext, falls das Auslesen hakt
 
