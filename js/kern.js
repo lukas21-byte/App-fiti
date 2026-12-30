@@ -13,7 +13,7 @@ const zitat = () => QUOTES_365[(jahrestag() - 1) % QUOTES_365.length];
 function leer() {
   return { ziel: { kcal: 2100, p: 150, c: 200, f: 65, wasser: 3000, schritte: 10000, kg: 73 }, gewichte: [], wasser: {}, schritte: {},
     saetze: {}, cardio: {}, verlauf: {}, workouts: {}, alteTrainings: 0, notizen: {}, tausch: {}, tagebuch: {}, artikel: {}, boxen: [], plan: [], wagen: {}, eigene: [],
-    zucker: {}, buch: [], vorrat: {}, produkte: {}, preise: {}, markt: 'rewe', bio: false, zitatTag: '', pause: true, health: '' };
+    zucker: {}, creatin: {}, creatinAn: true, creatinTag: '', profil: null, startKg: {}, warm: {}, mahlzeiten: [], buch: [], vorrat: {}, produkte: {}, preise: {}, markt: 'rewe', bio: false, zitatTag: '', pause: true, health: '' };
 }
 function laden() {
   const d = leer(); let roh = null, alt = null;
@@ -42,11 +42,15 @@ const exKey = ex => ex.id + (S.tausch[ex.id] ? '~' : '');
 const exName = ex => S.tausch[ex.id] ? ex.alt : ex.name;
 function letztes(ex) { const v = S.verlauf[exKey(ex)] || {}, d = Object.keys(v).filter(x => x < tag()).sort().pop(); return d ? { d, s: v[d] } : null; }
 function steigern(ex) { const l = letztes(ex); return !!l && ex.repMax && l.s.length >= ex.sets && l.s.every(s => s.reps >= ex.repMax); }
+/* Vorsichtiger Startwert, bis das eigene Startgewicht gefunden ist */
+const runden = (kg, ex) => { const s = ex.defaultKg < 20 ? 1 : 2.5; return Math.max(s, Math.round(kg / s) * s); };
+const startKg = ex => S.startKg[exKey(ex)] ?? runden(ex.defaultKg * .5, ex);
+const kennt = ex => !!ex.mode || S.startKg[exKey(ex)] !== undefined || !!letztes(ex);
 function saetze(di, ex) {
   const k = tag() + '_' + di, log = S.saetze[k] || (S.saetze[k] = {}), id = exKey(ex);
   if (!log[id]) {
     const l = letztes(ex), plus = steigern(ex) ? 2.5 : 0;
-    log[id] = Array.from({ length: ex.sets }, (_, i) => { const v = l && (l.s[i] || l.s[l.s.length - 1]); return ex.mode === 'time' ? { sek: v ? v.sek : ex.secTarget, ok: false } : { kg: v ? v.kg + plus : ex.defaultKg, reps: plus ? ex.repMin : v ? v.reps : ex.repMin, ok: false }; });
+    log[id] = Array.from({ length: ex.sets }, (_, i) => { const v = l && (l.s[i] || l.s[l.s.length - 1]); return ex.mode === 'time' ? { sek: v ? v.sek : ex.secTarget, ok: false } : { kg: v ? v.kg + plus : startKg(ex), reps: plus ? ex.repMin : v ? v.reps : ex.repMin, ok: false }; });
   }
   return log[id];
 }
@@ -109,6 +113,19 @@ function zuckerSerie() { let n = 0, o = S.zucker[tag()] ? 0 : -1; while (S.zucke
 function zuckerRekord() { let m = 0, n = 0, v = ''; Object.keys(S.zucker).filter(d => S.zucker[d] === 'frei').sort().forEach(d => { n = v && tag(1, v) === d ? n + 1 : 1; v = d; m = Math.max(m, n); }); return m; }
 const SUESS = /\bcola\b|schoko|gummib|eistee|energydrink|limo|fanta|sprite|nuss nougat|nutella|marmelade|honig|keks|kuchen|\beis\b|croissant|milchreis|fruchtjoghurt|radler|saft|schorle|waffel|germknodel|crepes|pudding|ketchup|cornflakes|donut|bonbon/;
 function suessHeute(d = tag()) { return [...new Set((S.tagebuch[d] || []).filter(e => { const n = norm(e.name); return SUESS.test(n) && !/zuckerfrei|ohne zucker|zuckerarm|\bzero\b|light|protein|ungesusst/.test(n); }).map(e => e.name))]; }
+
+/* ---------- Gemerkte Mahlzeiten ---------- */
+const slotEintraege = (d, sl) => (S.tagebuch[d] || []).filter(x => x.slot === sl);
+function letzteMahlzeit(d, sl) { for (let i = 1; i <= 7; i++) { const t = tag(-i, d), l = slotEintraege(t, sl); if (l.length) return { t, l, kcal: l.reduce((a, x) => a + x.kcal, 0) }; } return null; }
+function mehrereEintragen(d, sl, l) { S.tagebuch[d] = (S.tagebuch[d] || []).concat(l.map(x => ({ ...x, id: uid(), slot: sl }))); }
+
+/* ---------- Persönliche Ziele: Grundumsatz nach Mifflin-St Jeor mal Alltag ---------- */
+function zieleRechnen(p) {
+  const grund = 10 * p.kg + 6.25 * p.cm - 5 * p.alter + (p.sex === 'm' ? 5 : p.sex === 'w' ? -161 : -78), umsatz = grund * p.alltag, bmi = p.kg / (p.cm / 100) ** 2;
+  const sperre = p.ziel === 'ab' && (p.alter < 18 || bmi < 20), z = sperre ? 'halten' : p.ziel, kcal = Math.max(1500, Math.round(umsatz * (z === 'ab' ? .85 : z === 'auf' ? 1.08 : 1) / 50) * 50);
+  const bezug = Math.min(p.kg, 27 * (p.cm / 100) ** 2), eiweiss = Math.round(bezug * 1.8 / 5) * 5, fett = Math.round(kcal * .28 / 9 / 5) * 5;
+  return { kcal, p: eiweiss, f: fett, c: Math.max(50, Math.round((kcal - eiweiss * 4 - fett * 9) / 4 / 5) * 5), umsatz: Math.round(umsatz / 50) * 50, sperre };
+}
 
 /* ---------- Mensa ---------- */
 let MENSA = { tage: {} };
