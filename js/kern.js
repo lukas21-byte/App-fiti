@@ -31,8 +31,11 @@ function laden() {
   } catch (e) {}
   return d;
 }
-let S = laden(), speicherFehler = false;
-function sichern() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { if (!speicherFehler) { speicherFehler = true; meldung('Speichern klappt nicht. Mach ein Backup in den Einstellungen.'); } } }
+let S = laden(), speicherFehler = false, stand = null;
+try { stand = localStorage.getItem(KEY); } catch (e) {}
+/* Hat ein anderes Fenster gespeichert? Dann dessen Stand übernehmen, statt ihn später zu überschreiben. */
+function abgleichen() { let r = null; try { r = localStorage.getItem(KEY); } catch (e) {} if (!r || r === stand) return false; stand = r; S = laden(); return true; }
+function sichern() { try { const r = JSON.stringify(S); localStorage.setItem(KEY, r); stand = r; } catch (e) { if (!speicherFehler) { speicherFehler = true; meldung('Speichern klappt nicht. Mach ein Backup in den Einstellungen.'); } } }
 
 /* ---------- Training ---------- */
 const exKey = ex => ex.id + (S.tausch[ex.id] ? '~' : '');
