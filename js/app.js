@@ -372,6 +372,7 @@ const FORMULARE = {
   preis(d, k) { const n = num(d.preis); if (n) S.preise[S.markt + ':' + k] = n; else delete S.preise[S.markt + ':' + k]; sichern(); blattZu(); neu(); }, code(d) { const c = d.code.replace(/\D/g, ''); if (c.length < 8) return meldung('Der Barcode hat mindestens 8 Ziffern'); codeDa(c); },
   artikel(d) { const code = d.code, x = { id: code ? 'b:' + code : 'e:' + uid(), name: d.name.trim(), kcal: num(d.kcal), p: num(d.p), c: num(d.c), f: num(d.f), g: num(d.g) || 100, portion: '1 Portion' }; if (!x.name) return; if (code) artikelDa(x, code); else { S.artikel[x.id] = { ...x, n: 0, zuletzt: tag() }; sichern(); portionBlatt(x); } }
 };
+document.addEventListener('click', () => aktualisieren(), true); /* vor jeder Aktion: richtiger Tag, neuester Stand */
 document.addEventListener('click', e => { if (e.target.id === 'blatt') return blattZu(); const b = e.target.closest('[data-a]'); if (b) A[b.dataset.a](b.dataset.x, b); });
 document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); FORMULARE[f.dataset.form](Object.fromEntries(new FormData(f)), f.dataset.k); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#start').hidden) startWeg(); else blattZu(); } });
@@ -392,7 +393,11 @@ function startWeg() { const e = $('#start'); e.classList.add('weg'); S.zitatTag 
 function startZeigen() { if (S.zitatTag === tag()) return; const e = $('#start'), z = zitat(); e.classList.remove('weg'); e.classList.toggle('lang', z.length > 58); e.innerHTML = `<b>${datum(tag())}</b><blockquote>${esc(z)}</blockquote><div class="zwischen"><button class="kn" style="background:var(--dunkel);color:var(--text)">Los geht’s</button><div class="bro">${broBild(trainings())}</div></div>`; e.hidden = false; e.onclick = startWeg; }
 function ausAdresse() { const p = new URLSearchParams(location.search), w = num(p.get('weight') || 0), s = Math.round(num(p.get('steps') || 0)); if (w > 35 && w < 300) gewichtSetzen(Math.round(w * 10) / 10); if (s && s < 150000) S.schritte[tag()] = s; if (p.has('weight') || p.has('steps')) { sichern(); history.replaceState({}, '', location.pathname); meldung('Werte aus Apple Health übernommen'); } }
 let heuteWar = tag();
-document.addEventListener('visibilitychange', () => { if (!document.hidden && tag() !== heuteWar) { heuteWar = tag(); V.tag = wochentag(); V.essenTag = tag(); zeichnen(true); startZeigen(); } });
+function aktualisieren() {
+  if (document.hidden) return; const anders = abgleichen(), t = tag();
+  if (t !== heuteWar) { if (V.essenTag === heuteWar) V.essenTag = t; heuteWar = t; V.tag = wochentag(); zeichnen(true); startZeigen(); } else if (anders) neu();
+}
+document.addEventListener('visibilitychange', aktualisieren); ['pageshow', 'focus', 'storage'].forEach(e => window.addEventListener(e, aktualisieren)); setInterval(aktualisieren, 20000);
 $('.zu').innerHTML = ic('x'); ausAdresse(); zeichnen(); startZeigen(); mensaLaden().then(() => { if (V.tab === 'heute') neu(); });
 try { navigator.storage?.persist?.(); } catch (e) {}
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
