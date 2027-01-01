@@ -47,7 +47,7 @@ function korbBild(r) {
 /* n = abgeschlossene Trainings. 0 = Feldsack, 100 = Maschine */
 let broNr = 0;
 function broKilo(n) { return Math.round(205 - 122 * Math.min(1, n / 100)); }
-function broBild(n) {
+function broBild(n, froh) {
   const t = Math.min(1, Math.max(0, n / 100)), l = (a, b) => +(a + (b - a) * t).toFixed(1), c = 170, id = 'bro' + (++broNr);
   const haut = '#F0BE94', dunkel = '#DB9F72', hemd = '#FFC83D', s = l(74, 66), b = l(134, 41), by = l(212, 190), un = l(284, 246), arm = l(47, 31);
   const koerper = `M${c - s} 118C${c - s - l(30, 12)} 126 ${c - b} ${l(150, 148)} ${c - b} ${by}C${c - b} ${un - 8} ${c - b * .5} ${un} ${c} ${un}C${c + b * .5} ${un} ${c + b} ${un - 8} ${c + b} ${by}C${c + b} ${l(150, 148)} ${c + s + l(30, 12)} 126 ${c + s} 118Q${c} ${l(96, 104)} ${c - s} 118Z`;
@@ -63,8 +63,8 @@ function broBild(n) {
   <g class="bro-kopf">${t < .7 ? `<ellipse cx="${c}" cy="${l(106, 92)}" rx="${l(56, 26)}" ry="${l(23, 12)}" fill="${dunkel}"/>` : `<rect x="${c - 17}" y="88" width="34" height="28" rx="10" fill="${dunkel}"/>`}
   <ellipse cx="${c}" cy="68" rx="${l(54, 35)}" ry="${l(44, 40)}" fill="${haut}"/><path d="M${c - +l(51, 33)} 54Q${c - 30} 16 ${c} 18T${c + +l(51, 33)} 54Q${c} 36 ${c - +l(51, 33)} 54Z" fill="#3B2418"/><path d="M${c - +l(52, 34)} 56Q${c} 40 ${c + +l(52, 34)} 56" stroke="#FF6B4A" stroke-width="10" fill="none"/>
   <circle cx="${c - 17}" cy="70" r="4.4" fill="#22150E"/><circle cx="${c + 17}" cy="70" r="4.4" fill="#22150E"/><ellipse cx="${c - 32 * +l(1, .7)}" cy="82" rx="8" ry="5" fill="#EE8465" opacity="${l(.75, .25)}"/><ellipse cx="${c + 32 * +l(1, .7)}" cy="82" rx="8" ry="5" fill="#EE8465" opacity="${l(.75, .25)}"/>
-  <path d="${t < .15 ? `M${c - 11} 92Q${c} 87 ${c + 11} 92` : `M${c - 13} 87Q${c} ${l(93, 102)} ${c + 13} 87`}" stroke="#22150E" stroke-width="4" fill="none" stroke-linecap="round"/>
-  ${t < .3 ? `<path d="M${c + 60} 40q-9 13 0 17 9-4 0-17Z" fill="#8ED8E8"/><path d="M${c - 66} 62q-7 10 0 13 7-3 0-13Z" fill="#8ED8E8"/>` : ''}</g></svg>`;
+  <path d="${froh ? `M${c - 17} 84Q${c} 110 ${c + 17} 84Z` : t < .15 ? `M${c - 11} 92Q${c} 87 ${c + 11} 92` : `M${c - 13} 87Q${c} ${l(93, 102)} ${c + 13} 87`}" stroke="#22150E" stroke-width="4" fill="${froh ? '#FFF' : 'none'}" stroke-linecap="round"/>
+  ${t < .3 && !froh ? `<path d="M${c + 60} 40q-9 13 0 17 9-4 0-17Z" fill="#8ED8E8"/><path d="M${c - 66} 62q-7 10 0 13 7-3 0-13Z" fill="#8ED8E8"/>` : ''}</g></svg>`;
 }
 const BRO_STUFEN = [
   [0, 'Der Feldsack', 'Er schwitzt schon beim Schuhebinden. Hol ihn da raus.'],
