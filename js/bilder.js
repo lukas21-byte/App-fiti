@@ -47,7 +47,7 @@ function korbBild(r) {
 /* n = abgeschlossene Trainings. 0 = Feldsack, 100 = Maschine */
 /* Figuren zur Auswahl. ruf = Zuruf auf Vietnamesisch mit Übersetzung. */
 const FIGUREN = {
-  bro: { name: 'Bro', dein: 'Dein Bro', kilo: [205, 83], haut: '#F0BE94', dunkel: '#DB9F72', hemd: '#FFC83D', falte: '#D99F16', hose: '#17474C', haar: '#3B2418', band: '#FF6B4A', schuh: '#FF6B4A' },
+  bro: { name: 'Bro', dein: 'Dein Bro', kilo: [205, 83], haut: '#F0BE94', dunkel: '#DB9F72', hemd: '#FFC83D', falte: '#D99F16', hose: '#17474C', haar: '#3B2418', band: '#FF6B4A', schuh: '#F4FAF6' },
   minh: { name: 'Minh', dein: 'Minh', kilo: [205, 74], haut: '#E9B88A', dunkel: '#CF9868', hemd: '#D8232A', falte: '#A3141B', hose: '#1B2F4B', haar: '#17110F', band: '#FFD52E', schuh: '#F4FAF6', stern: true, ruf: [['Cố lên!', 'Gib alles!'], ['Giỏi lắm!', 'Sehr gut!']] },
   linh: { name: 'Linh', dein: 'Linh', w: true, kilo: [165, 58], haut: '#EDC097', dunkel: '#D3A074', hemd: '#D8232A', falte: '#A3141B', hose: '#1B2F4B', haar: '#17110F', band: '#FFD52E', schuh: '#F4FAF6', stern: true, ruf: [['Cố lên!', 'Gib alles!'], ['Giỏi lắm!', 'Sehr gut!']] }
 };

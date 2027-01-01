@@ -122,5 +122,6 @@ export async function zeigen(ziel, id, takten) {
   return { muskeln: [e.w.an, e.w.mit || []], pause() { an = !an; return an; }, langsam() { tempo = tempo === 1 ? .45 : 1; return tempo < 1; }, blick(w) { soll = w === 'drehen' ? soll + 60 : w; pitch = 9; } };
 }
 /* Standbild für Vorschau und Prüfung */
-export async function standbild(id, u, b1, h1, yaw) { const b = await buehne(), e = einrichten(b, id); e.zeige(u); b.k.uni.puls.value = 1; b.r.setPixelRatio(1); b.r.setSize(b1, h1, false); kamera(b, e, yaw ?? e.w.blick ?? 42, 9, b1 / h1); b.r.render(b.sz, b.cam); return b.r.domElement.toDataURL('image/webp', .82); }
+export async function standbild(id, u, b1, h1, yaw, frei) { /* frei = ohne Bodenplatte, nur Schatten */
+  const b = await buehne(), e = einrichten(b, id); b.bo.visible = !frei; if (frei) e.rad *= /presse$/.test(id) && id !== 'brustpresse' ? 1.42 : 1.1; if (frei && !b.sb) { b.sb = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ opacity: .3 })); b.sb.rotation.x = -Math.PI / 2; b.sb.receiveShadow = true; b.sz.add(b.sb); } if (b.sb) b.sb.visible = !!frei; e.zeige(u); b.k.uni.puls.value = 1; b.r.setPixelRatio(1); b.r.setSize(b1, h1, false); kamera(b, e, yaw ?? e.w.blick ?? 42, 9, b1 / h1); b.r.render(b.sz, b.cam); return b.r.domElement.toDataURL('image/webp', .82); }
 export const ALLE = Object.keys(BEWEGUNGEN);
