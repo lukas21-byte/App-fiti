@@ -1,10 +1,10 @@
 'use client';
 import { Check, Minus, Plus } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { cn, num, pfad, zahl } from '@/lib/format';
+import { cn, num, zahl } from '@/lib/format';
 import type { Naehrwerte } from '@/lib/typen';
+import { Ding, type DingName } from './ding';
 
-export const Bild3D = ({ n, className }: { n: string; className?: string }) => <img src={pfad(`img/${n}.webp`)} alt="" decoding="async" className={cn('object-contain', className)} />;
 export const Balken = ({ w, z, className, farbe = 'bg-akzent', name }: { w: number; z: number; className?: string; farbe?: string; name?: string }) => <div role="progressbar" aria-label={name} aria-valuenow={Math.round(w)} aria-valuemax={Math.round(z)} className={cn('h-2.5 overflow-hidden rounded-full bg-flaeche', className)}><div className={cn('h-full w-full origin-left rounded-full transition-transform duration-500 ease-out', farbe)} style={{ transform: `scaleX(${z ? Math.min(1, w / z) : 0})` }} /></div>;
 export function Ring({ an, mass, dicke, children, className, farbe = 'var(--akzent)', grund = 'var(--linie)' }: { an: number; mass: number; dicke: number; children?: ReactNode; className?: string; farbe?: string; grund?: string }) {
   const r = (mass - dicke) / 2, u = 2 * Math.PI * r;
@@ -12,7 +12,7 @@ export function Ring({ an, mass, dicke, children, className, farbe = 'var(--akze
 }
 export const Haken = ({ an, className }: { an: boolean; className?: string }) => <span className={cn('grid size-8 shrink-0 place-items-center rounded-[11px] border-[2.5px] transition-colors', an ? 'plopp border-gruen bg-gruen text-grund' : 'border-linie text-transparent', className)}><Check className="size-5" strokeWidth={4} /></span>;
 export const Werte = ({ n, className }: { n: Naehrwerte; className?: string }) => <dl className={cn('grid grid-cols-4 gap-2', className)}>{([['kcal', n.kcal, ''], ['Protein', n.p, ' g'], ['Carbs', n.c, ' g'], ['Fett', n.f, ' g']] as const).map(([k, w, e]) => <div key={k} className="rounded-2xl bg-flaeche px-1 py-2.5 text-center"><dd className="zahl tab text-[19px]">{zahl(w)}{e}</dd><dt className="mt-0.5 text-[13px] text-leise">{k}</dt></div>)}</dl>;
-export const Leer = ({ bild, titel, children, aktion }: { bild?: string; titel: string; children?: ReactNode; aktion?: ReactNode }) => <div className="grid justify-items-center px-4 py-8 text-center">{bild && <Bild3D n={bild} className="mb-3 size-24" />}<h3>{titel}</h3>{children && <p className="mt-1.5 max-w-[19rem] text-[15px] text-leise">{children}</p>}{aktion && <div className="mt-4">{aktion}</div>}</div>;
+export const Leer = ({ bild, titel, children, aktion }: { bild?: DingName; titel: string; children?: ReactNode; aktion?: ReactNode }) => <div className="grid justify-items-center px-4 py-8 text-center">{bild && <Ding n={bild} className="mb-3 size-24" />}<h3>{titel}</h3>{children && <p className="mt-1.5 max-w-[19rem] text-[15px] text-leise">{children}</p>}{aktion && <div className="mt-4">{aktion}</div>}</div>;
 
 /* Gedrückt halten: erst nach einer halben Sekunde, dann ruhig weiter. Ein Tipp ist immer genau ein Schritt. */
 export function useHalten(tun: () => void) {

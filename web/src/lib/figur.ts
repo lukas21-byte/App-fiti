@@ -13,10 +13,10 @@ export const FIGUREN: Record<FigurName, Figur> = {
   linh: { name: 'Linh', dein: 'Linh', w: true, kilo: [165, 58], ruf: [['Cố lên!', 'Gib alles!'], ['Giỏi lắm!', 'Sehr gut!']] }
 };
 export const broKilo = (n: number, f: FigurName) => { const [a, b] = FIGUREN[f].kilo; return Math.round(a - (a - b) * Math.min(1, n / 100)); };
-export const stufe = (n: number) => Math.floor(Math.min(100, Math.max(0, n)) / 10) * 10;
 
 /* Zehn Level. Jedes bringt ein neues Teil für die Halle und eine neue Wandfarbe (Farbton in Grad). */
-export interface Level { ab: number; titel: string; text: string; textW?: string; titelW?: string; ding: string; dingName: string; ton: number }
+export type Sammelstueck = 'pizza' | 'ball' | 'uhr' | 'kasten' | 'kugel' | 'sack' | 'bank' | 'langhantel' | 'ringe' | 'pokal';
+export interface Level { ab: number; titel: string; text: string; textW?: string; titelW?: string; ding: Sammelstueck; dingName: string; ton: number }
 export const LEVEL: Level[] = [
   { ab: 0, titel: 'Der Feldsack', titelW: 'Ganz am Anfang', text: 'Er schwitzt schon beim Schuhebinden. Hol ihn da raus.', textW: 'Sie schwitzt schon beim Schuhebinden. Hol sie da raus.', ding: 'pizza', dingName: 'Letzte Pizza', ton: 255 },
   { ab: 3, titel: 'Treppen gehen wieder', text: 'Zweiter Stock ohne Pause. Fast.', ding: 'ball', dingName: 'Basketball', ton: 222 },

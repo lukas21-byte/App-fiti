@@ -18,7 +18,8 @@ import { oeffne, schliessen, tausche, zurueck } from '@/lib/ui';
 import { tagesziele } from '../heute';
 import { Button } from '../ui/button';
 import { Segmente } from '../ui/wahl';
-import { Bild3D, Haken, Werte } from '../ui/teile';
+import { Ding } from '../ui/ding';
+import { Haken, Werte } from '../ui/teile';
 
 /* Ein Würfel pro Tag: grün = ohne Zucker, rot = mit Zucker */
 export function ZuckerTag({ d, klein }: { d: string; klein?: boolean }) {
@@ -57,6 +58,6 @@ export function AbschlussBlatt() {
 }
 export function LevelBlatt({ i }: { i: number }) {
   const s = useForm(f => f.s), n = trainings(s), l = LEVEL[i], da = n >= l.ab, w = FIGUREN[s.figur].w;
-  return <div className="text-center"><Bild3D n={`dinge/${l.ding}`} className={cn('mx-auto size-44', !da && 'opacity-15 brightness-0 dunkel:opacity-25 dunkel:invert')} /><p className="mt-3 text-[17px] font-semibold">{da ? l.dingName : 'Noch verschlossen'}</p><p className="mx-auto mt-1.5 max-w-xs text-leise">{da ? (w && l.textW) || l.text : `Noch ${mehrzahl(l.ab - n, 'Training', 'Trainings')}, dann steht es in deiner Halle.`}</p><Button className="mt-6 w-full" onClick={zurueck}>Alles klar</Button></div>;
+  return <div className="text-center"><Ding n={l.ding} className={cn('mx-auto size-44', !da && 'opacity-15 brightness-0 dunkel:opacity-25 dunkel:invert')} /><p className="mt-3 text-[17px] font-semibold">{da ? l.dingName : 'Noch verschlossen'}</p><p className="mx-auto mt-1.5 max-w-xs text-leise">{da ? (w && l.textW) || l.text : `Noch ${mehrzahl(l.ab - n, 'Training', 'Trainings')}, dann steht es in deiner Halle.`}</p><Button className="mt-6 w-full" onClick={zurueck}>Alles klar</Button></div>;
 }
 export const zuZiele = () => tausche({ art: 'ziele' });
