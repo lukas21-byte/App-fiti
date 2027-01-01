@@ -1,0 +1,10 @@
+/* Schriften liegen im Projekt, es wird nichts von fremden Servern geladen. next/font verträgt sich hier nicht mit Tailwind und Turbopack. */
+@font-face { font-family: Figtree; src: url(../fonts/figtree.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: Halle; src: url(../fonts/halle.woff2) format('woff2'); font-display: swap; }
+/* Sechs Breiten nur für die Kilozahl der Figur, je 2 KB. Der Browser lädt nur die, die gerade zu sehen ist. */
+@font-face { font-family: Kilo150; src: url(../fonts/kilo-150.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Kilo130; src: url(../fonts/kilo-130.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Kilo112; src: url(../fonts/kilo-112.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Kilo96; src: url(../fonts/kilo-96.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Kilo84; src: url(../fonts/kilo-84.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Kilo74; src: url(../fonts/kilo-74.woff2) format('woff2'); font-display: swap; }

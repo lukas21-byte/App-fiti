@@ -1,0 +1,63 @@
+@import "tailwindcss" source(none);
+@source "../**/*.{ts,tsx}";
+@custom-variant dunkel (&:where(.dunkel, .dunkel *));
+
+/* Ein neutraler Grund, eine Akzentfarbe für Aktionen, eine Wandfarbe je Level. Mehr Farbe kommt nur aus den 3D-Bildern. */
+:root {
+  --grund: #ffffff; --flaeche: #f1f4f9; --linie: #e1e7f0; --text: #0b1a33; --leise: #55647e;
+  --akzent: #ffc72e; --akzent-kante: #dc9f00; --auf-akzent: #0b1a33; --blau: #2a6bd0; --gruen: #16885a; --gruen-hell: #dcf3e6; --gruen-kante: #bfe3cf; --rot: #c93a2b;
+  --ton: 255; --wand-hell: .885; --wand-satt: .062; --teller: #ffffff; --teller-rand: #e6ecf5;
+  --oben: env(safe-area-inset-top, 0px); --unten: env(safe-area-inset-bottom, 0px); --leiste: calc(62px + max(var(--unten), 8px));
+}
+.dunkel {
+  --grund: #0a1424; --flaeche: #15233b; --linie: #24364f; --text: #ffffff; --leise: #a6b6cf;
+  --blau: #78abf7; --gruen: #4bd192; --gruen-hell: #123a2f; --gruen-kante: #1d5443; --rot: #ff9384;
+  --wand-hell: .38; --wand-satt: .085; --teller: #1b2c48; --teller-rand: #2b4064;
+}
+/* Jeder Raum mischt seine Wandfarbe aus dem eigenen Farbton. Helligkeit und Sättigung bleiben gleich, so passt die Schrift immer. */
+:root, [style*='--ton'] { --wand: oklch(var(--wand-hell) var(--wand-satt) var(--ton)); }
+@theme inline {
+  --color-grund: var(--grund); --color-flaeche: var(--flaeche); --color-linie: var(--linie); --color-text: var(--text); --color-leise: var(--leise); --color-akzent: var(--akzent); --color-auf-akzent: var(--auf-akzent);
+  --color-blau: var(--blau); --color-gruen: var(--gruen); --color-gruen-hell: var(--gruen-hell); --color-rot: var(--rot); --color-wand: var(--wand);
+  --font-sans: Figtree, system-ui, sans-serif; --font-halle: Halle, Figtree, system-ui, sans-serif;
+  --ease-feder: cubic-bezier(.2, 1.3, .4, 1);
+}
+@layer base {
+  * { -webkit-tap-highlight-color: transparent; }
+  html { background: var(--grund); color: var(--text); color-scheme: light; -webkit-text-size-adjust: 100%; scrollbar-width: none; } html.dunkel { color-scheme: dark; } html::-webkit-scrollbar { display: none; }
+  body { font-family: var(--font-sans); font-size: 16px; line-height: 1.4; font-weight: 500; overflow-x: hidden; overscroll-behavior-y: none; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, .zahl { font-family: var(--font-halle); font-weight: 400; line-height: 1.05; text-wrap: balance; overflow-wrap: break-word; }
+  h1 { font-size: 30px; } h2 { font-size: 21px; } h3 { font-size: 17px; }
+  button, [role=button], label { touch-action: manipulation; } button { cursor: pointer; user-select: none; -webkit-user-select: none; }
+  input, textarea { font-size: 16px; } input[type=number]::-webkit-inner-spin-button { display: none; } input[type=search]::-webkit-search-cancel-button { display: none; }
+  :focus-visible { outline: 3px solid var(--blau); outline-offset: 2px; }
+  img { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+}
+@layer components {
+  /* Die Figur misst sich an ihrer Fläche. Feste Höhe, damit jedes Handy Körper, Bauch und Gesicht gleich übereinanderlegt. */
+  .buehne { container-type: size; display: flex; align-items: flex-end; justify-content: center; } .buehne > * { flex: none; height: min(100cqh, 118cqw, 500px); }
+  /* Tasten haben eine Unterkante und gehen beim Drücken spürbar nach unten */
+  .taste { box-shadow: inset 0 -4px 0 var(--kante); padding-bottom: 4px; transition: transform .07s, box-shadow .07s; } .taste:active { transform: translateY(3px); box-shadow: inset 0 -1px 0 var(--kante); }
+  .druck { transition: transform .18s var(--ease-feder); } .druck:active { transform: scale(.94); }
+  .tab { font-variant-numeric: tabular-nums; } .reihe { display: flex; overflow-x: auto; scrollbar-width: none; } .reihe::-webkit-scrollbar { display: none; }
+  .feld { width: 100%; min-width: 0; height: 52px; border-radius: 14px; background: var(--flaeche); border: 2px solid transparent; padding: 0 14px; font-weight: 600; color: var(--text); } .feld::placeholder { color: var(--leise); font-weight: 500; } .feld:focus { outline: 0; border-color: var(--blau); } .feld[aria-invalid=true] { border-color: var(--rot); }
+  .zeilen > * + * { border-top: 1px solid var(--linie); }
+}
+/* Liegt die App auf dem Startbildschirm, zeichnet iOS die Uhr immer weiß. Darum bekommt sie ein dunkles Band, darunter beginnt die App mit runden Ecken.
+   Ohne Aussparung ist das Band 0 px hoch. Im dunklen Design reichen farbige Wände bis ganz nach oben, nur scrollende Seiten brauchen es. */
+.statusband { --band: #0b1a33; --rund: min(22px, var(--oben)); position: fixed; inset: 0 0 auto; z-index: 70; height: var(--oben); background: var(--band); pointer-events: none; } .statusband::after { content: ''; position: absolute; inset: 100% 0 auto; height: var(--rund); border-radius: var(--rund) var(--rund) 0 0; box-shadow: 0 0 0 var(--rund) var(--band); clip-path: inset(0); }
+.dunkel .statusband { --band: var(--grund); z-index: 30; } .dunkel .statusband[data-tab=heute] { display: none; }
+/* Die Figur: bewegt werden nur transform und opacity, das läuft auch auf alten Handys flüssig */
+.fig-bauch { transform-origin: 50% 30%; animation: atmen 3.8s ease-in-out infinite; } @keyframes atmen { 50% { transform: scale(1.02, 1.028); } }
+.fig-gesicht { background-size: 300% 100%; opacity: 0; } .fig-gesicht[data-art=zu] { opacity: 1; background-position: 0 0; } .fig-gesicht[data-art=hoch] { opacity: 1; background-position: 50% 0; } .fig-gesicht[data-art=lach] { opacity: 1; background-position: 100% 0; }
+.huepf { animation: huepf .62s ease-out; transform-origin: 50% 94%; } @keyframes huepf { 20% { transform: scale(1.05, .94); } 45% { transform: scale(.97, 1.04) translateY(-3%); } 70% { transform: scale(1.02, .985); } }
+.huepf .fig-bauch { animation: wabbel .8s ease-out; } @keyframes wabbel { 20% { transform: scale(1.09, .95) translateY(3%); } 40% { transform: scale(.97, 1.07) translateY(-2%); } 60% { transform: scale(1.05, .98); } 80% { transform: scale(.99, 1.02); } }
+.sprung { animation: sprung .6s cubic-bezier(.3, 0, .5, 1) 3; } @keyframes sprung { 45% { transform: translateY(-9%); } }
+/* Alle Übergänge sind reines CSS mit transform und opacity. Sie laufen auf dem Grafikchip weiter, auch wenn die App gerade rechnet. */
+.auf-zu[data-state=open] { animation: hoch .38s cubic-bezier(.22, 1, .36, 1); } .auf-zu[data-state=closed] { animation: runter .24s cubic-bezier(.4, 0, 1, 1) forwards; } @keyframes hoch { from { transform: translateY(100%); } } @keyframes runter { from { transform: translateY(var(--zug, 0)); } to { transform: translateY(100%); } }
+.schleier[data-state=open] { animation: da .22s ease-out; } .schleier[data-state=closed] { animation: fort .24s ease-in forwards; } @keyframes da { from { opacity: 0; } } @keyframes fort { to { opacity: 0; } }
+.seite-rein { animation: seiterein .2s ease-out; } @keyframes seiterein { from { opacity: 0; transform: translateX(20px); } } .bild-rein { animation: bildrein .3s cubic-bezier(.2, 1, .3, 1); } @keyframes bildrein { from { opacity: 0; transform: translateX(70px) scale(.94); } }
+.blase { animation: blase .36s var(--ease-feder); transform-origin: 50% 110%; } @keyframes blase { from { opacity: 0; transform: scale(.55); } } .fund { animation: fund .7s .45s var(--ease-feder) backwards; } @keyframes fund { from { opacity: 0; transform: scale(0) rotate(-35deg); } }
+.plopp { animation: plopp .34s var(--ease-feder); } @keyframes plopp { from { transform: scale(.4); opacity: 0; } }
+.konfetti { position: fixed; top: -20px; width: 10px; height: 16px; border-radius: 3px; animation: fall linear forwards; pointer-events: none; } @keyframes fall { to { transform: translateY(112vh) rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }

@@ -37,5 +37,5 @@ def main():
                 pc = lambda q: [round(q[0] / B * 100, 2), round(q[1] / H * 100, 2), round((q[2] - q[0]) / B * 100, 2), round((q[3] - q[1]) / H * 100, 2)]
                 karte[f][n] = {"g": pc((x0, y0, x1, y1)), "b": pc(bx)}
         br.close()
-    (W / "js/figur-karte.js").write_text("/* Lage von Bauch und Gesicht je Stufe in Prozent, erzeugt von scripts/figur-rendern.py */\nconst FIGUR_KARTE = " + json.dumps(karte, separators=(",", ":")) + ";\n")
+    (W / "web/src/daten/figur-karte.json").write_text(json.dumps(karte, separators=(",", ":")))
 main()

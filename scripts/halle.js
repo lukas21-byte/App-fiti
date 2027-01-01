@@ -1,5 +1,5 @@
 /* Turnhalle und Hauptfigur in 3D. Läuft nur beim Bauen: scripts/figur-rendern.py macht daraus fertige Bilder. */
-import * as THREE from '../vendor/three.module.min.js';
+import * as THREE from './three.module.min.js';
 const KN = ['becken', 'brust', 'kopf', 'armR', 'unterR', 'armL', 'unterL', 'beinR', 'schienR', 'beinL', 'schienL'], ELTERN = [-1, 0, 1, 1, 3, 1, 5, 0, 7, 0, 9];
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z), mix = (a, b, t) => a + (b - a) * t, RAD = Math.PI / 180;
 const LOOK = {
@@ -11,7 +11,7 @@ let B = null;
 /* Hallenboden von oben, als Hintergrund der Trainingsseite (wird beim Bauen gerendert) */
 export function bodenBild() { const c = document.createElement('canvas'); c.width = 900; c.height = 1200; const x = c.getContext('2d'), q = boden().image; x.drawImage(q, 0, 0, 900, 900); x.drawImage(q, 0, 900, 900, 900); x.lineWidth = 20; const l = (f, ...p) => { x.strokeStyle = f; x.beginPath(); p[0].length === 3 ? x.arc(...p[0], 0, 7) : (x.moveTo(...p[0]), x.lineTo(...p[1])); x.stroke(); }; l('#1E63C8', [110, 0], [110, 1200]); l('#21A05A', [0, 1010], [900, 1010]); l('#E8342A', [900, 40, 380]); l('#FFFFFF', [450, 500, 300]); return c.toDataURL('image/webp', .8); }
 async function daten() {
-  const b = await (await fetch(new URL('../data/held.bin', import.meta.url))).arrayBuffer(), k = new Uint32Array(b, 0, 8); let o = 32; const nimm = (K, l) => { const a = new K(b, o, l); o += Math.ceil(a.byteLength / 4) * 4; return a; }, F = l => Float32Array.from(nimm(Int16Array, l), x => x / 1e4);
+  const b = await (await fetch(new URL('./held.bin', import.meta.url))).arrayBuffer(), k = new Uint32Array(b, 0, 8); let o = 32; const nimm = (K, l) => { const a = new K(b, o, l); o += Math.ceil(a.byteLength / 4) * 4; return a; }, F = l => Float32Array.from(nimm(Int16Array, l), x => x / 1e4);
   const d = { pos: F(k[0] * 3), dick: F(k[0] * 3), nor: nimm(Int8Array, k[0] * 3), dickN: nimm(Int8Array, k[0] * 3), si: nimm(Uint8Array, k[0] * 4), sw: nimm(Uint8Array, k[0] * 4), idx: nimm(Uint16Array, k[1]), haare: [] };
   for (let i = 0; i < 3; i++) { const n = k[2 + i * 2], m = k[3 + i * 2]; d.haare.push({ pos: F(n * 3), nor: nimm(Int8Array, n * 3), idx: nimm(Uint16Array, m) }); } d.si2 = nimm(Uint8Array, k[0] * 4); d.sw2 = nimm(Uint8Array, k[0] * 4); return d;
 }
