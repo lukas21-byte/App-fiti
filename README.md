@@ -10,6 +10,7 @@ iPhone: Teilen → Zum Home-Bildschirm. Android: Menü → App installieren.
 - `index.html`, `404.html`, `sw.js`, `manifest.webmanifest`, `_next/`: der fertige Build. GitHub Pages liefert ihn aus dem Hauptordner aus. Nicht von Hand ändern.
 - `img/`, `icons/`, `data/`: Bilder, App-Symbol, 3D-Körper und Speiseplan
 - `scripts/`: erzeugt Bilder und Daten, gehört nicht zur App
+- `_redirects`: nur für die Netlify-Vorschau von Pull Requests
 
 ## Etwas ändern
 ```
