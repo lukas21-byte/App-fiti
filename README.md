@@ -12,7 +12,7 @@ Training, Essen, Airfryer-Meal-Prep und Einkaufszettel in einer App. Läuft im B
 - `js/produkte.js`: Zutaten, Eigenmarken je Markt, Lebensmittel
 - `js/mensa-gerichte.js`: Mensa-Gerichte mit geschätzten Kalorien
 - `js/bewegungen.js`: 3D-Übungen (Haltung, Geräte, Muskeln), `js/anleitung.js`: Erklärungen dazu, `scripts/figur-bauen.mjs`: baut den Körper
-- `js/halle.js`: Turnhalle mit der lebendigen Figur, `scripts/held-bauen.mjs`: baut sie (`data/held.bin`)
+- `img/figur/`: die Figur als fertige Bilder, 11 Stufen je Figur. `scripts/held-bauen.mjs` baut den Körper (`data/held.bin`), `scripts/halle.js` und `scripts/figur-rendern.py` rendern ihn. In der App selbst läuft dafür kein 3D, deshalb ruckelt nichts.
 - `scripts/bilder-rendern.py` und `scripts/render3d.js`: rendern Rezeptbilder, Icons und App-Symbol in 3D. Nach neuen Rezepten einmal laufen lassen.
 - `js/plan.js`: Trainingsplan, `js/zitate.js`: 365 Zitate
 - `scripts/mensa.py`: holt den Speiseplan Campus Rotenbühl, läuft über GitHub Actions (montags und mittwochs)

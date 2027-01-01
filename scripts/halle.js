@@ -1,4 +1,4 @@
-/* Die Turnhalle mit der 3D-Hauptfigur. Ein einziger Renderer, der zwischen den Seiten mitwandert. */
+/* Turnhalle und Hauptfigur in 3D. Läuft nur beim Bauen: scripts/figur-rendern.py macht daraus fertige Bilder. */
 import * as THREE from '../vendor/three.module.min.js';
 const KN = ['becken', 'brust', 'kopf', 'armR', 'unterR', 'armL', 'unterL', 'beinR', 'schienR', 'beinL', 'schienL'], ELTERN = [-1, 0, 1, 1, 3, 1, 5, 0, 7, 0, 9];
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z), mix = (a, b, t) => a + (b - a) * t, RAD = Math.PI / 180;
@@ -13,7 +13,7 @@ export function bodenBild() { const c = document.createElement('canvas'); c.widt
 async function daten() {
   const b = await (await fetch(new URL('../data/held.bin', import.meta.url))).arrayBuffer(), k = new Uint32Array(b, 0, 8); let o = 32; const nimm = (K, l) => { const a = new K(b, o, l); o += Math.ceil(a.byteLength / 4) * 4; return a; }, F = l => Float32Array.from(nimm(Int16Array, l), x => x / 1e4);
   const d = { pos: F(k[0] * 3), dick: F(k[0] * 3), nor: nimm(Int8Array, k[0] * 3), dickN: nimm(Int8Array, k[0] * 3), si: nimm(Uint8Array, k[0] * 4), sw: nimm(Uint8Array, k[0] * 4), idx: nimm(Uint16Array, k[1]), haare: [] };
-  for (let i = 0; i < 3; i++) { const n = k[2 + i * 2], m = k[3 + i * 2]; d.haare.push({ pos: F(n * 3), nor: nimm(Int8Array, n * 3), idx: nimm(Uint16Array, m) }); } return d;
+  for (let i = 0; i < 3; i++) { const n = k[2 + i * 2], m = k[3 + i * 2]; d.haare.push({ pos: F(n * 3), nor: nimm(Int8Array, n * 3), idx: nimm(Uint16Array, m) }); } d.si2 = nimm(Uint8Array, k[0] * 4); d.sw2 = nimm(Uint8Array, k[0] * 4); return d;
 }
 const geo = (a, g = new THREE.BufferGeometry()) => { g.setAttribute('position', new THREE.BufferAttribute(a.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(a.nor, 3, true)); g.setIndex(new THREE.BufferAttribute(a.idx, 1)); return g; };
 const knet = (f, r = .62) => new THREE.MeshPhysicalMaterial({ color: f, roughness: r, sheen: .35, sheenRoughness: .6, sheenColor: 0xffffff });
@@ -47,7 +47,10 @@ function held(d) {
   { const s = new THREE.Shape(); s.moveTo(-.07, 0); s.quadraticCurveTo(0, .008, .07, 0); s.bezierCurveTo(.064, -.085, -.064, -.085, -.07, 0); const G = new THREE.ExtrudeGeometry(s, { depth: .006, bevelSize: .004, bevelThickness: .004, bevelSegments: 2, curveSegments: 14 }); da(G, mundM, 0, 0, -.004, mund.lachen); const z = new THREE.Shape(); z.moveTo(-.055, -.002); z.lineTo(.055, -.002); z.quadraticCurveTo(0, -.03, -.055, -.002); da(new THREE.ExtrudeGeometry(z, { depth: .003, bevelEnabled: false, curveSegments: 10 }), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .3 }), 0, 0, .007, mund.lachen); const t = da(new THREE.SphereGeometry(.026, 14, 10), new THREE.MeshStandardMaterial({ color: 0xF2735F, roughness: .5 }), 0, -.05, .004, mund.lachen); t.scale.set(1.2, .6, .3); ge.add(mund.lachen); }
   const tropfM = new THREE.MeshPhysicalMaterial({ color: 0x9BE1FF, roughness: .05, clearcoat: 1, transparent: true, opacity: .9 }), tropfen = [1, -1].map(s => { const e = da(new THREE.SphereGeometry(.018, 14, 12), tropfM, 0, 0, 0); e.scale.y = 1.45; e.userData.s = s; return e; });
   const hanteln = ['unterR', 'unterL'].map(n => { const h = new THREE.Group(), me = new THREE.MeshStandardMaterial({ color: 0xC9D2DA, metalness: .7, roughness: .3 }), gu = knet(0xF0412E, .5); k[n].add(h); const st = da(new THREE.CylinderGeometry(.014, .014, .2, 12), me, 0, 0, 0, h); st.rotation.x = Math.PI / 2; for (const q of [-1, 1]) { const w = da(new THREE.CylinderGeometry(.062, .062, .055, 24), gu, 0, 0, q * .1, h); w.rotation.x = Math.PI / 2; const w2 = da(new THREE.CylinderGeometry(.045, .045, .03, 24), gu, 0, 0, q * .14, h); w2.rotation.x = Math.PI / 2; } return h; });
-  function form(t) { /* t: 1 Feldsack, 0 schlank */
+  /* Knochengewichte zwischen schlank und dick mischen */
+  const siA = new Uint8Array(d.si), swA = new Float32Array(d.sw.length); g.setAttribute('skinIndex', new THREE.BufferAttribute(siA, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(swA, 4)); let tAlt = -1;
+  function gewichte(t) { if (t === tAlt) return; tAlt = t; const w = new Float32Array(11); for (let i = 0; i < d.si.length; i += 4) { w.fill(0); for (let j = 0; j < 4; j++) { w[d.si[i + j]] += d.sw[i + j] * (1 - t); w[d.si2[i + j]] += d.sw2[i + j] * t; } let s = 0; for (let j = 0; j < 4; j++) { let b = 0; for (let q = 1; q < 11; q++) if (w[q] > w[b]) b = q; siA[i + j] = b; swA[i + j] = w[b]; s += w[b]; w[b] = -1; } for (let j = 0; j < 4; j++) swA[i + j] /= s; } g.attributes.skinIndex.needsUpdate = g.attributes.skinWeight.needsUpdate = true; }
+  function form(t) { gewichte(t); /* t: 1 Feldsack, 0 schlank */
     u.fett.value = t; const A = s => v3(s * .17, .985, 0), E = s => v3(s * (.17 + .94 * .205), .985 - .34 * .205, 0), bx = mix(.085, .14, t), R = [v3(0, .53, 0), v3(0, .72, 0), v3(0, 1.1, 0), A(1), E(1), A(-1), E(-1), v3(bx, .5, 0), v3(bx, .28, 0), v3(-bx, .5, 0), v3(-bx, .28, 0)];
     kn.forEach((b, i) => { const e = ELTERN[i]; b.userData.p = R[i].clone().sub(e < 0 ? v3(0, 0, 0) : R[e]); b.position.copy(b.userData.p); mesh.skeleton.boneInverses[i].makeTranslation(-R[i].x, -R[i].y, -R[i].z); });
     const z = mix(.196, .224, t), y = .262; augen.forEach(a => a.position.set(a.userData.s * .078, y, z)); brauen.forEach(b => { b.position.set(b.userData.s * .082, y + .056, z + .006); b.userData.y = y + .056; }); wimpern.forEach(b => b.position.set(b.userData.s * .109, y + .022, z - .012)); Object.values(mund).forEach(m => m.position.set(0, mix(.135, .118, t), mix(.19, .246, t))); band.scale.set(mix(.89, .985, t), mix(.91, .955, t), 1.5); haare.forEach(h => { h.scale.set(mix(1, 1.07, t), 1, mix(1, 1.03, t)); });
@@ -100,13 +103,13 @@ function posieren(z, dt) {
   /* Bauch als gedämpfte Feder */
   const zug = -(H.gr.position.y - (B.altY ?? 0)) / Math.max(dt, .008) * .55; B.altY = H.gr.position.y; F.v += (-F.y * 210 - F.v * 7.5 + zug * 9) * dt; F.y += F.v * dt; F.vx += (-F.x * 190 - F.vx * 7) * dt; F.x += F.vx * dt; H.u.wab.value.set(Math.max(-.09, Math.min(.09, F.x)), Math.max(-.11, Math.min(.11, F.y)) + at * .003, Math.abs(F.y) * .35 + at * .004);
   /* Eine Braue hoch: beim Bro immer ein Stück, alle paar Sekunden und beim Antippen richtig */
-  const bp = z % 6.5, heb = A && A.n !== 'winken' ? 1 : bp < 2.4 ? Math.min(1, bp * 7) * Math.min(1, (2.4 - bp) * 4) : 0, hb = B.fig === 'bro' ? .62 + .38 * heb : heb * .75; B.braue = B.braue === undefined ? hb : B.braue + (hb - B.braue) * .3;
+  const bp = z % 6.5, heb = A && A.n !== 'winken' ? 1 : bp < 2.4 ? Math.min(1, bp * 7) * Math.min(1, (2.4 - bp) * 4) : 0, hb = B.fig === 'bro' ? .62 + .38 * heb : heb * .75; B.braue = B.braueFest !== undefined ? B.braueFest : B.braue === undefined ? hb : B.braue + (hb - B.braue) * .3;
   H.brauen.forEach(b => { const q = B.braue, hoch = b.userData.s > 0; b.position.y = b.userData.y + (hoch ? .026 : -.017) * q; b.rotation.z = b.userData.z * (1 - q) + (hoch ? .2 : .2) * q; b.scale.y = hoch ? 1 + q * .45 : 1 - q * .35; }); if (!A) k.kopf.rotation.z += B.braue * .05 * (B.fig === 'bro' ? 1 : .6);
   const bl = z % 3.7 < .13 || (z % 9.1 > 4 && z % 9.1 < 4.12) ? .08 : 1, la = B.akt && A && A.n !== 'winken' ? .35 : 1; H.augen.forEach(a => { const schmal = a.userData.s < 0 ? 1 - B.braue * .34 : 1; a.scale.y += (bl * la * schmal - a.scale.y) * .55; a.rotation.set(-B.blick[1] * .3, B.blick[0] * .4, 0); }); const tr = (z * .35) % 1; H.tropfen.forEach((e, i) => { const q = (tr + i * .45) % 1; e.position.y = .36 - q * q * .22; e.scale.setScalar(Math.sin(Math.min(1, q * 1.4) * Math.PI) + .001); e.scale.y *= 1.45; });
 }
 /* Große Schrift auf der Wand. Sie wird mit jedem Training schmaler. */
 const BREITEN = [150, 130, 112, 94, 76]; let schrift = null;
-const schriftLaden = () => schrift ||= Promise.all(BREITEN.map(b => new FontFace('Wand' + b, `url(${new URL(`../fonts/wand-${b}.woff2`, import.meta.url)})`).load().then(f => document.fonts.add(f)))).catch(() => {});
+const schriftLaden = () => Promise.resolve();
 function wandMalen() {
   const t = B.o.wand, wt = B.A.wt; wt.visible = !!t; if (!t) return; const b = BREITEN[Math.min(4, Math.round(B.o.n / 25))], key = t + b; if (B.wandKey === key) return; B.wandKey = key;
   const c = document.createElement('canvas'), x = c.getContext('2d'), W = 1400, zeilen = t.split(' '); let y = 0; const Z = zeilen.map(s => { x.font = `200px Wand${b}`; const g = Math.min(430, 200 * W / x.measureText(s).width); const h = g * .74; y += h + 34; return [s, g, y - 34]; }); c.width = W; c.height = Math.ceil(y); x.fillStyle = B.o.wandFarbe || '#FFFFFF'; Z.forEach(([s, g, u]) => { x.font = `${g}px Wand${b}`; x.fillText(s, 0, u); });
@@ -129,3 +132,15 @@ export function winken() { B.akt = { n: 'winken', t: performance.now() / 1000, d
 /* Feldsack wird live leichter */
 export function schrumpfen(von, bis, ms = 900) { const t0 = performance.now(), f = t => { const u = Math.min(1, (t - t0) / ms); B.o.n = von + (bis - von) * (1 - (1 - u) ** 3); B.H.form(form(B.o.n)); if (u < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
 export async function foto(o, w, h, zeit = 13) { await bereit(); lauf++; einstellen(o); licht(zeit); B.r.setPixelRatio(1); B.r.setSize(w, h, false); B.blick = [0, 0]; B.dreh = o.dreh || 0; kamera(w, h); wandSetzen(); B.braue = undefined; posieren(o.z ?? 1, .001); B.H.augen.forEach(a => { a.scale.y = a.userData.s < 0 ? 1 - B.braue * .34 : 1; }); B.feder.y = B.feder.x = 0; B.r.render(B.sz, B.cam); return B.r.domElement.toDataURL('image/webp', .86); }
+
+/* Ein freigestelltes Bild der Figur. gesicht: normal, zu, hoch, lach. pose: ruhe, jubel */
+export async function sprite({ figur, n, pose = 'ruhe', gesicht = 'normal' }, w, h) {
+  await bereit(); lauf++; const bro = figur === 'bro', lach = gesicht === 'lach' || pose === 'jubel'; einstellen({ n, figur, frei: 1, froh: lach ? 1 : 0, art: 'klein' });
+  B.so.color.setHex(0xFFF4E4); B.so.intensity = 3.1; B.so.position.set(2.2, 4.4, 4.2); B.hemi.color.setHex(0xEEF4FF); B.hemi.intensity = 2.5;
+  B.H.tropfen.forEach((t, i) => { t.visible = n < 20 && !lach && i === 0; }); B.r.setPixelRatio(1); B.r.setSize(w, h, false);
+  B.cam.fov = 18; B.cam.aspect = w / h; B.cam.position.set(0, 1.02, 6.45); B.cam.lookAt(0, .88, 0); B.cam.updateProjectionMatrix(); B.cam.updateMatrixWorld();
+  B.blick = [0, 0]; B.dreh = 0; B.akt = null; B.braue = undefined; B.braueFest = gesicht === 'hoch' ? (bro ? 1 : .8) : gesicht === 'zu' ? (bro ? .3 : 0) : bro ? .62 : 0; B.altY = 0; B.feder = { y: 0, v: 0, x: 0, vx: 0 }; posieren(0, .001); B.H.u.wab.value.set(0, 0, 0);
+  B.H.augen.forEach(a => { a.scale.y = gesicht === 'zu' ? .1 : lach ? .62 : a.userData.s < 0 ? 1 - B.braue * .34 : 1; });
+  const k = B.H.k, t = form(n), G = Math.PI / 180; if (pose === 'jubel') { for (const s of [1, -1]) { const S = s > 0 ? 'R' : 'L'; k['arm' + S].rotation.set(-.05, 0, s * mix(8, 14, t) * G); k['unter' + S].rotation.set(0, 0, s * 82 * G); } k.kopf.rotation.set(-.1, 0, 0); k.brust.rotation.set(-.05, 0, 0); }
+  B.r.render(B.sz, B.cam); B.braueFest = undefined; B.cam.fov = 26; return B.r.domElement.toDataURL('image/png');
+}
