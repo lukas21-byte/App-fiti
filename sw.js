@@ -1,4 +1,4 @@
-const CACHE = 'form-v12';
+const CACHE = 'form-v13';
 const CORE = [
   "./",
   "index.html",
@@ -62,7 +62,45 @@ const CORE = [
   "img/uebungen/trizeps_stange.webp",
   "img/uebungen/ueberzug.webp",
   "img/uebungen/waden_presse.webp",
-  "img/uebungen/waden_stehend.webp"
+  "img/uebungen/waden_stehend.webp",
+  "img/gross/ausfallschritt.webp",
+  "img/gross/bankdruecken.webp",
+  "img/gross/beinbeuger.webp",
+  "img/gross/beinbeuger_liegend.webp",
+  "img/gross/beinpresse.webp",
+  "img/gross/beinstrecker.webp",
+  "img/gross/brustpresse.webp",
+  "img/gross/butterfly_rev.webp",
+  "img/gross/crosstrainer.webp",
+  "img/gross/crunch_masch.webp",
+  "img/gross/crunch_matte.webp",
+  "img/gross/curls.webp",
+  "img/gross/deadbug.webp",
+  "img/gross/facepull.webp",
+  "img/gross/goblet.webp",
+  "img/gross/hyperextension.webp",
+  "img/gross/kabelcurls.webp",
+  "img/gross/klimmzug.webp",
+  "img/gross/kniebeuge.webp",
+  "img/gross/latzug.webp",
+  "img/gross/latzug_eng.webp",
+  "img/gross/liegestuetz.webp",
+  "img/gross/plank.webp",
+  "img/gross/rad.webp",
+  "img/gross/rdl.webp",
+  "img/gross/rudern_eng.webp",
+  "img/gross/rudern_kh.webp",
+  "img/gross/rudern_masch.webp",
+  "img/gross/schraegbank.webp",
+  "img/gross/schulterdruecken_kh.webp",
+  "img/gross/schulterdruecken_masch.webp",
+  "img/gross/seitheben.webp",
+  "img/gross/tbar.webp",
+  "img/gross/trizeps_seil.webp",
+  "img/gross/trizeps_stange.webp",
+  "img/gross/ueberzug.webp",
+  "img/gross/waden_presse.webp",
+  "img/gross/waden_stehend.webp"
 ];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('form-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
