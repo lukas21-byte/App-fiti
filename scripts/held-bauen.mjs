@@ -51,8 +51,13 @@ for (let r = 0; r < 14; r++) W = W.map((w, i) => { const l = [...nb[i]]; return 
 const V1 = V.map((p, i) => { let q = p.map((v, a) => v + W[i][a]); for (let r = 0; r < 4; r++) { if (p[1] > 1.02 && p[1] < 1.17) break; const Sx = S1v(p), f = Sx(q), g = grad(Sx, q); q = q.map((v, a) => v - g[a] * f * .7); } return q; }), N1 = V1.map(() => [0, 0, 0]); for (let i = 0; i < I.length; i += 3) { const [a, b, c] = [V1[I[i]], V1[I[i + 1]], V1[I[i + 2]]], u = b.map((v, k) => v - a[k]), w = c.map((v, k) => v - a[k]), q = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; for (let k = 0; k < 3; k++) N1[I[i + k]] = N1[I[i + k]].map((v, j) => v + q[j]); } N1.forEach((v, i) => { const l = lang(v) || 1; N1[i] = v.map(x => x / l); }); { const z = N1.reduce((s, v, i) => s + v[0] * N0[i][0] + v[1] * N0[i][1] + v[2] * N0[i][2], 0); if (z < 0) N1.forEach((v, i) => { N1[i] = v.map(x => -x); }); }
 const teile = [], rein = a => { const b = Buffer.from(a.buffer); teile.push(b, Buffer.alloc((4 - b.length % 4) % 4)); };
 const q16 = L => Int16Array.from(L.flat(), v => Math.round(v * 10000)), q8 = L => Int8Array.from(L.flat(), v => Math.round(v * 127));
-const si = new Uint8Array(n * 4), sw = new Uint8Array(n * 4);
-V.forEach((p, i) => { const w = {}, ds = dünn.map(t => { const s = /R$/.test(t.b) ? 1 : /L$/.test(t.b) ? -1 : 0; return s && s * p[0] < -.004 ? 9 : d(t, p); }), m = Math.min(...ds); ds.forEach((q, j) => { const g = Math.max(0, 1 - (q - m) / .07) ** 2, b = KN.indexOf(dünn[j].b); w[b] = Math.max(w[b] || 0, g); }); const l = Object.entries(w).sort((a, b) => b[1] - a[1]).slice(0, 4), su = l.reduce((s, x) => s + x[1], 0); let re = 255; l.forEach(([b, v], j) => { si[i * 4 + j] = +b; const g = j === l.length - 1 ? re : Math.min(re, Math.round(v / su * 255)); sw[i * 4 + j] = g; re -= g; }); });
+/* Gewichte getrennt für schlank und dick: sonst hängt beim Feldsack die Bauchhaut an den Armen */
+function gewichte(P, prim) {
+  const si = new Uint8Array(n * 4), sw = new Uint8Array(n * 4);
+  P.forEach((p, i) => { const w = {}, ds = prim.map(t => { const s = /R$/.test(t.b) ? 1 : /L$/.test(t.b) ? -1 : 0; return s && s * p[0] < -.004 ? 9 : d(t, p); }), m = Math.min(...ds); ds.forEach((q, j) => { const g = Math.max(0, 1 - (q - m) / .07) ** 2, b = KN.indexOf(prim[j].b); w[b] = Math.max(w[b] || 0, g); }); const l = Object.entries(w).sort((a, b) => b[1] - a[1]).slice(0, 4), su = l.reduce((s, x) => s + x[1], 0); let re = 255; l.forEach(([b, v], j) => { si[i * 4 + j] = +b; const g = j === l.length - 1 ? re : Math.min(re, Math.round(v / su * 255)); sw[i * 4 + j] = g; re -= g; }); });
+  return [si, sw];
+}
+const [si, sw] = gewichte(V, dünn), [si2, sw2] = gewichte(V1, dick);
 /* ---- Frisuren: Schale um den Kopf, aus der das Gesicht ausgeschnitten ist ---- */
 const schnitt = (a, b, k) => -smin(-a, -b, k), kopf = ell('k', [0, 1.35, -.012], [.236, .25, .236]);
 const frisur = {
@@ -61,5 +66,5 @@ const frisur = {
   linh: p => { const a = [Math.abs(p[0]), p[1], p[2]], dk = ell('', [0, 1.35, -.015], [.25, .258, .25]); let r = schnitt(d(dk, p), 1.43 - p[1] + Math.max(0, p[2]) * .1 - Math.max(0, .1 - p[2]) * 1.6, .03); r = smin(r, d(keg('', [.2, 1.4, -.02], [.235, 1.05, .02], .066, .05), a), .05); r = smin(r, d(keg('', [.235, 1.05, .02], [.2, .88, .1], .05, .022), a), .04); return smin(r, d(ell('', [0, 1.2, -.19], [.2, .25, .08]), p), .06); }
 };
 const H = Object.values(frisur).map(S => { const m = netz(S, [-.34, .84, -.34], [46, 56, 46], .0148); return { ...m, N: m.V.map(p => grad(S, p)) }; });
-rein(new Uint32Array([n, I.length, ...H.flatMap(m => [m.V.length, m.I.length])])); rein(q16(V)); rein(q16(V1)); rein(q8(N0)); rein(q8(N1)); rein(si); rein(sw); rein(new Uint16Array(I)); H.forEach(m => { rein(q16(m.V)); rein(q8(m.N)); rein(new Uint16Array(m.I)); });
+rein(new Uint32Array([n, I.length, ...H.flatMap(m => [m.V.length, m.I.length])])); rein(q16(V)); rein(q16(V1)); rein(q8(N0)); rein(q8(N1)); rein(si); rein(sw); rein(new Uint16Array(I)); H.forEach(m => { rein(q16(m.V)); rein(q8(m.N)); rein(new Uint16Array(m.I)); }); rein(si2); rein(sw2);
 fs.writeFileSync(new URL('../data/held.bin', import.meta.url), Buffer.concat(teile)); console.log(n, I.length / 3, H.map(m => m.V.length));

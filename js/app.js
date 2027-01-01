@@ -19,8 +19,8 @@ const klick = () => { try { navigator.vibrate && navigator.vibrate(12); } catch 
 
 let mt; function meldung(t) { const e = $('#meldung'); e.textContent = t; e.classList.add('an'); clearTimeout(mt); mt = setTimeout(() => e.classList.remove('an'), 2600); }
 let vorher = null;
-function blatt(html, halten) { if ($('#blatt').hidden) vorher = document.activeElement; $('#inhalt').innerHTML = html; if (!halten) $('#inhalt').scrollTop = 0; $('#blatt').hidden = false; document.body.style.overflow = 'hidden'; passen(); if ($('#inhalt .live')) halleAn(); }
-function blattZu() { $('.huelle').classList.remove('ruhig'); kameraAus(); sg = null; $('#blatt').hidden = true; const hl = $('#inhalt .live'); $('#inhalt').innerHTML = ''; document.body.style.overflow = ''; if (hl) halleAn(); if (vorher && vorher.isConnected) vorher.focus({ preventScroll: true }); }
+function blatt(html, halten) { if ($('#blatt').hidden) vorher = document.activeElement; if (halten) fuellen($('#inhalt'), html); else { $('#inhalt').innerHTML = html; $('#inhalt').scrollTop = 0; } $('#blatt').hidden = false; document.body.style.overflow = 'hidden'; passen(); }
+function blattZu() { $('.huelle').classList.remove('ruhig'); kameraAus(); sg = null; $('#blatt').hidden = true; $('#inhalt').innerHTML = ''; document.body.style.overflow = ''; if (vorher && vorher.isConnected) vorher.focus({ preventScroll: true }); }
 function konfetti() { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; ['#FFC72E', '#F0432F', '#35C77E', '#FFFFFF'].forEach(f => { for (let i = 0; i < 16; i++) { const e = document.createElement('i'); e.className = 'konfetti'; e.style.cssText = `background:${f};left:${Math.random() * 100}vw;animation-duration:${1.6 + Math.random() * 1.8}s;animation-delay:${Math.random() * .5}s`; document.body.append(e); setTimeout(() => e.remove(), 4200); } }); }
 
 /* ---------- Uhren: Satzpause, Cardio, Körbe ---------- */
@@ -41,16 +41,32 @@ function woche(an) {
   return `<div class="woche">${WEEK_PLAN.map((p, i) => { const d = tag(i, mo), ok = Object.values(S.workouts).length && Object.entries(S.workouts).some(([k, w]) => w.di === i && k >= mo); return `<button class="${istGym(i) ? 'gym' : ''} ${ok ? 'ok' : ''} ${d === tag() ? 'heute' : ''} ${i === an ? 'an' : ''}" ${dazu('tag', i)} aria-label="${datum(d, { weekday: 'long' })}: ${esc(p.shortTitle)}${ok ? ', erledigt' : ''}">${p.short}<i></i></button>`; }).join('')}</div>`;
 }
 function poster(r, gross) { const n = naehrwert(r); return `<button class="poster${gross ? ' gross-p' : ''}${hellText(r.farbe)}" style="background:${r.farbe}" ${dazu('rezept', r.id)}><img src="${korbBild(r)}" alt="" loading="lazy"><span class="text"><h3>${esc(r.name)}</h3><span class="werte z"><span>${n.kcal} kcal</span><span>${n.p} g Protein</span></span></span></button>`; }
-/* Die 3D-Halle sitzt immer im obersten Element mit data-halle. Ohne WebGL bleibt das Standbild stehen. */
-let halle = null, halleWeg = false;
-const live = (n, o = {}) => `<div class="live" role="img" aria-label="${figur().dein}, ${broKilo(n)} Kilo" data-halle='${JSON.stringify({ n, figur: figurName(), ...o })}'>${figurBild(n)}</div>`;
-async function halleAn() {
-  if (halleWeg) return; const orte = [['#start', '#start:not([hidden]):not(.weg) .live'], ['#blatt', '#blatt:not([hidden]) .live'], ['#seite', '#seite .live']], z = () => orte.map(o => $(o[1])).find(Boolean);
-  if (!z()) return halle?.aus(); if (!halle) { try { const m = await import('./halle.js'); await m.bereit(); halle = m; } catch (e) { halleWeg = true; document.documentElement.classList.add('ohne3d'); return; } }
-  const e = z(); if (!e) return halle.aus(); e.classList.add('da'); halle.an(e, { ...JSON.parse(e.dataset.halle), seite: !!e.closest('.buehne'), tipp: () => sprechen(e) });
-}
+/* Die Figur besteht aus fertigen Bildern: Körper, Bauch (atmet) und Gesicht (blinzelt, zieht die Braue hoch).
+   Bewegt werden nur transform und opacity, das schafft jedes Handy ohne Ruckeln. */
+const stufe10 = n => Math.floor(Math.min(100, Math.max(0, n)) / 10) * 10;
+const stelle = p => `left:${p[0]}%;top:${p[1]}%;width:${p[2]}%;height:${p[3]}%`;
+function figurBilder(n) { const f = figurName(), s = stufe10(n), k = FIGUR_KARTE[f][s], u = `img/figur/${f}-${s}`; return `<img src="${u}.webp" alt=""><img class="bauch" src="${u}-bauch.webp" alt="" style="${stelle(k.b)}"><i class="ges" style="${stelle(k.g)};background-image:url(${u}-gesicht.webp)"></i>`; }
+const live = (n, k = '') => `<button class="fig ${k}" data-n="${n}" ${dazu('tippen')} aria-label="${figur().dein}, ${broKilo(n)} Kilo. Antippen"><span class="fig-k" style="transform:scaleX(${(1 - (Math.min(100, n) - stufe10(n)) * .004).toFixed(3)})">${figurBilder(n)}</span></button>`;
+function gesicht(art, ms) { document.querySelectorAll('.ges').forEach(e => { e.className = 'ges ' + art; setTimeout(() => { if (e.classList.contains(art)) e.className = 'ges'; }, ms); }); }
+/* Blinzeln alle paar Sekunden, ab und zu die Augenbraue */
+(function leben(i) { setTimeout(() => { if (!document.hidden && !document.querySelector('.ges.lach')) gesicht(i % 3 === 2 ? 'hoch' : 'zu', i % 3 === 2 ? 1500 : 130); leben(i + 1); }, 2600 + Math.random() * 2200); })(0);
+/* Alle Stufen vorladen, damit beim Schieben nichts nachlädt */
+let vorgeladen = ''; function stufenLaden() { const f = figurName(); if (vorgeladen === f) return; vorgeladen = f; for (let s = 0; s <= 100; s += 10) ['', '-bauch', '-gesicht'].forEach(x => { new Image().src = `img/figur/${f}-${s}${x}.webp`; }); }
 let blasenUhr;
-function sprechen(e) { const n = trainings(), l = SPRUECHE[S.workouts[tag()] ? 'fertig' : n < 15 ? 'anfang' : n < 60 ? 'mitte' : 'ende']; klick(); ton('boing'); if (e.closest('#start')) return; let b = e.querySelector('.blase'); if (!b) { b = document.createElement('div'); b.className = 'blase'; e.append(b); } b.textContent = l[Math.floor(Math.random() * l.length)]; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; clearTimeout(blasenUhr); blasenUhr = setTimeout(() => b.remove(), 2600); }
+function sprechen(e) { const n = trainings(), l = SPRUECHE[S.workouts[tag()] ? 'fertig' : n < 15 ? 'anfang' : n < 60 ? 'mitte' : 'ende']; klick(); ton('boing'); gesicht('lach', 1100); e.classList.remove('wackel'); void e.offsetWidth; e.classList.add('wackel'); if (e.closest('#start')) return; $('.blase')?.remove(); const b = document.createElement('span'); b.className = 'blase'; b.textContent = l[Math.floor(Math.random() * l.length)]; e.append(b); clearTimeout(blasenUhr); blasenUhr = setTimeout(() => b.remove(), 2600); }
+/* Nur ändern, was wirklich anders ist. Bilder, Fokus und Scrollposition bleiben stehen. */
+function flicken(a, b) {
+  if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) return a.replaceWith(b); if (a.nodeType !== 1) { if (a.data !== b.data) a.data = b.data; return; }
+  for (const { name } of [...a.attributes]) if (!b.hasAttribute(name) && !(name === 'style' && a.dataset.max)) a.removeAttribute(name);
+  for (const { name, value } of b.attributes) if (a.getAttribute(name) !== value) { a.setAttribute(name, value); if (name === 'value' && a !== document.activeElement) a.value = value; }
+  if (a.nodeName === 'INPUT' && (a.type === 'range' || a !== document.activeElement) && a.value !== b.value) a.value = b.value;
+  abgleich(a, b.childNodes);
+}
+/* Kinder mit id finden ihr altes Gegenstück wieder, auch wenn davor etwas dazukommt oder wegfällt */
+function abgleich(ziel, neue) {
+  const B = [...neue]; B.forEach((k, i) => { let a = ziel.childNodes[i]; if (k.id) { const da = [...ziel.children].find(e => e.id === k.id); if (da && da !== a) { ziel.insertBefore(da, a || null); a = da; } } if (a) flicken(a, k); else ziel.append(k); }); while (ziel.childNodes.length > B.length) ziel.lastChild.remove();
+}
+function fuellen(ziel, html) { const t = document.createElement('template'); t.innerHTML = html; abgleich(ziel, t.content.childNodes); }
 /* Kleine Töne, im Gerät erzeugt. In den Einstellungen abschaltbar. */
 function ton(art) {
   if (S.tonAus) return; try { ton1 = ton1 || new (window.AudioContext || window.webkitAudioContext)(); ton1.resume(); const t = ton1.currentTime, n = (f, a, d, von = f, form = 'triangle', g = .12) => { const o = ton1.createOscillator(), v = ton1.createGain(); o.type = form; o.frequency.setValueAtTime(von, t + a); o.frequency.exponentialRampToValueAtTime(f, t + a + d * .6); v.gain.setValueAtTime(.0001, t + a); v.gain.exponentialRampToValueAtTime(g, t + a + .008); v.gain.exponentialRampToValueAtTime(.0001, t + a + d); o.connect(v).connect(ton1.destination); o.start(t + a); o.stop(t + a + d + .02); };
@@ -61,14 +77,18 @@ function passen() { document.querySelectorAll('[data-max]').forEach(e => { let g
 document.fonts?.ready.then(() => passen());
 const riesig = max => `data-max="${max}"`;
 function slide(r) { const n = naehrwert(r); return `<article class="slide${hellText(r.farbe)}" style="background:${r.farbe}"><button class="bildknopf" ${dazu('rezept', r.id)} aria-label="${esc(r.name)} ansehen"><img src="${korbBild(r)}" alt=""></button><div class="unten"><h1 ${riesig(36)}>${esc(r.name)}</h1><p class="z">${n.kcal} kcal, ${n.p} g Protein, ${Math.max(r.k1.m, r.k2.m)} Minuten</p><div class="zeile"><button class="kn hell" ${dazu('rezept', r.id)}>Ansehen</button><button class="kn" ${dazu('schnellZettel', r.id)}>${ic('plus')}Auf den Zettel</button></div></div></article>`; }
+/* Ein großer Wert zwischen Minus und Plus. Tippen auf die Zahl öffnet die Eingabe. */
+const stellrad = (id, i, k, w, n) => `<div class="stell"><button ${dazu('stell', `${id}|${i}|${k}|-1`)} aria-label="${n} weniger">${ic('minus')}</button><button class="wert z" ${dazu('wert', `${id}|${i}|${k}`)} aria-label="${n} eintippen"><b>${zahl(w, 2)}</b><small>${n}</small></button><button ${dazu('stell', `${id}|${i}|${k}|1`)} aria-label="${n} mehr">${ic('plus')}</button></div>`;
+const schritt = (ex, k) => k === 'kg' ? (ex.defaultKg < 20 ? 1 : 2.5) : k === 'sek' ? 5 : 1;
+function satzWert(id, i, k, n) { const ex = exFinden(id), s = saetze(V.tag, ex), alt = s[i][k]; s[i][k] = n; if (!s[i].ok) for (let j = i + 1; j < s.length; j++) if (!s[j].ok && s[j][k] === alt) s[j][k] = n; verlaufSchreiben(V.tag, ex); trainingPruefen(V.tag); sichern(); neu(); }
 function trainingsBuehne(di, p, f) {
   const kopf = `<div class="kopf"><h2>Training</h2><button class="rund" ${dazu('trainingInfo')} aria-label="Trainingsverlauf">${ic('uhr')}</button></div>${woche(di)}`, offen = ex => ex.mode === 'cardio' ? !S.cardio[cardioKey(di, ex)] : saetze(di, ex).some(x => !x.ok), titel = { rest: 'Pause', steps: '10.000 Schritte', outdoor: 'Raus gehen' }[p.type] || p.shortTitle;
   const ex = (p.exercises || []).find(offen) || (p.type === 'cardio' && f.ok < f.n ? { id: 'tag', name: 'Fahrradergometer', mode: 'cardio', targetMin: p.targetMin, ganz: true } : null);
-  if (!ex) { const gut = istGym(di) && f.n > 0; return `<section class="buehne geraet fertig">${live(trainings(), { art: 'heute', froh: gut ? 1 : 0, oben: .2 })}${kopf}<h1 ${riesig(63)}>${gut ? 'Alles abgehakt' : esc(titel)}</h1></section>`; }
-  const c = ex.mode === 'cardio', s = c ? null : saetze(di, ex), i = c ? 0 : s.findIndex(x => !x.ok), x = c ? null : s[i], nm = (ex.ganz ? ex.name : exName(ex)).replace(/\s*\(.*?\)/g, ''), frisch = V.geraet !== ex.id; V.geraet = ex.id;
-  const knopf = c ? `<button class="kn haupt breit" ${dazu('cardioStart', cardioKey(di, ex.ganz ? null : ex) + '|' + ex.targetMin + '|' + ex.name + '|' + di)}>${ic('uhr')}${ex.targetMin} Minuten starten</button>` : !kennt(ex) ? `<button class="kn haupt breit" ${dazu('startFinden', ex.id)}>Startgewicht finden</button>` : `<button class="kn haupt breit" ${dazu('satz', ex.id + '|' + i)}>${ic('haken')}${ex.mode === 'time' ? x.sek + ' Sekunden' : `${zahl(x.kg, 1)} kg × ${x.reps}`} geschafft</button>`;
+  if (!ex) { const gut = istGym(di) && f.n > 0; return `<section class="buehne geraet fertig">${kopf}${live(trainings())}<h1 ${riesig(63)}>${gut ? 'Alles abgehakt' : esc(titel)}</h1></section>`; }
+  const c = ex.mode === 'cardio', s = c ? null : saetze(di, ex), i = c ? 0 : s.findIndex(x => !x.ok), x = c ? null : s[i], nm = (ex.ganz ? ex.name : exName(ex)).replace(/\s*\(.*?\)/g, ''), frisch = V.geraet !== ex.id; V.geraet = ex.id; const lz = c ? null : letztes(ex), l0 = lz?.s?.[Math.min(i, lz.s.length - 1)] ? (ex.mode === 'time' ? lz.s[Math.min(i, lz.s.length - 1)].sek + ' s' : `${zahl(lz.s[Math.min(i, lz.s.length - 1)].kg, 1)} kg × ${lz.s[Math.min(i, lz.s.length - 1)].reps}`) : '';
+  const knopf = c ? `<button class="kn haupt breit" ${dazu('cardioStart', cardioKey(di, ex.ganz ? null : ex) + '|' + ex.targetMin + '|' + ex.name + '|' + di)}>${ic('uhr')}${ex.targetMin} Minuten starten</button>` : !kennt(ex) ? `<button class="kn haupt breit" ${dazu('startFinden', ex.id)}>Startgewicht finden</button>` : `<div class="regler ${ex.mode === 'time' ? 'eins' : ''}">${ex.mode === 'time' ? stellrad(ex.id, i, 'sek', x.sek, 'Sekunden') : stellrad(ex.id, i, 'kg', x.kg, 'kg') + stellrad(ex.id, i, 'reps', x.reps, 'Wdh')}</div><button class="kn haupt breit" ${dazu('satz', ex.id + '|' + i)}>${ic('haken')}Satz ${i + 1} geschafft</button>`;
   return `<section class="buehne geraet">${kopf}<button class="mitte${frisch ? ' rein' : ''}" ${dazu('exInfo', ex.id)} aria-label="${esc(nm)} in 3D ansehen"><img src="img/gross/${bewegungVon(ex)}.webp" alt=""><i>${ic('spiel')}3D</i></button>
-  <div><h1 ${riesig(45)}>${esc(nm)}</h1><p class="z">${c ? 'Locker, du kannst dich noch unterhalten' : `Satz ${i + 1} von ${s.length}`}</p></div>${knopf}</section>`;
+  <div><h1 ${riesig(45)}>${esc(nm)}</h1><p class="z">${c ? 'Locker, du kannst dich noch unterhalten' : `Satz ${i + 1} von ${s.length}${l0 ? ', letztes Mal ' + l0 : ''}`}</p></div>${knopf}</section>`;
 }
 function boxenReihe() {
   if (!S.boxen.length) return '';
@@ -82,8 +102,8 @@ const SEITEN = {
     const di = wochentag(), p = WEEK_PLAN[di], f = fortschritt(di), s = summe(tag()), n = trainings(), gym = istGym(di), fertig = gym && !!S.workouts[tag()], m = (MENSA.tage || {})[tag()], l = liste().filter(x => !x.zuhause), offen = l.filter(x => !x.ok).length;
     const rest = S.ziel.kcal - s.kcal, offeneUeb = (p.exercises || []).filter(ex => ex.mode === 'cardio' ? !S.cardio[cardioKey(di, ex)] : saetze(di, ex).some(x => !x.ok));
     const titel = fertig ? 'Heute erledigt' : { rest: 'Pause', steps: '10.000 Schritte', outdoor: 'Raus gehen' }[p.type] || p.shortTitle;
-    return `<section class="buehne heute">${live(n, { art: 'heute', froh: fertig ? 1 : 0, wand: titel })}<div class="kopf"><div><b class="logo">FORM.</b><div class="klein">${datum(tag())}</div></div><button class="rund" ${dazu('einstellungen')} aria-label="Einstellungen">${ic('rad')}</button></div>
-    <div class="fussleiste"><h1 class="nurohne">${esc(titel)}</h1><p>${fertig ? `${figur().dein} wiegt jetzt ${broKilo(n)} kg.` : p.type === 'strength' ? `${f.n} Sätze, ${esc(p.duration)}` : esc(p.duration)}</p><button class="kn haupt" ${dazu('los')}>${fertig ? 'Training ansehen' : gym ? (f.ok ? `Weiter bei ${f.ok} von ${f.n}` : 'Training starten') : 'Plan ansehen'}</button></div></section><div class="lage">
+    return `<section class="buehne heute"><div class="kopf"><div><b class="logo">FORM.</b><div class="klein">${datum(tag())}</div></div><button class="rund" ${dazu('einstellungen')} aria-label="Einstellungen">${ic('rad')}</button></div>
+    <h1 ${riesig(60)}>${esc(titel)}</h1>${live(n)}<div class="fussleiste"><p>${fertig ? `${figur().dein} wiegt jetzt ${broKilo(n)} kg.` : p.type === 'strength' ? `${f.n} Sätze, ${esc(p.duration)}` : esc(p.duration)}</p><button class="kn haupt" ${dazu('los')}>${fertig ? 'Training ansehen' : gym ? (f.ok ? `Weiter bei ${f.ok} von ${f.n}` : 'Training starten') : 'Plan ansehen'}</button></div></section><div class="lage">
     ${S.creatinAn && !S.creatin[tag()] ? `<div class="block creatin"><span class="fuell"><b>Creatin</b><small class="leise">1 Scoop, heute noch offen</small></span><button class="kn flach gut" ${dazu('creatin')}>${ic('haken')}Genommen</button></div>` : ''}
     ${deinTag()}
     ${S.profil ? '' : `<div class="block"><div class="leer"><h2>Ziele auf dich einstellen</h2><p class="leise ab">Gerade rechnet die App mit Standardwerten. Mit Größe, Gewicht und Alter bekommst du eigene.</p><button class="kn haupt" ${dazu('profil')}>Meine Ziele ausrechnen</button></div></div>`}
@@ -124,8 +144,8 @@ const SEITEN = {
   },
   bro() {
     const n = trainings(), z = V.bro ?? n, st = broStufe(z), nx = stufen().find(s => s[0] > n), t = trend(), jetzt = t[t.length - 1], v = verbrauch();
-    return `<section class="buehne figurbuehne">${live(z, { art: 'heute', froh: z > 0 ? 1 : 0, oben: .2 })}<div class="kopf"><h1 ${riesig(38)}>${esc(st[1])}</h1><button class="rund" ${dazu('einstellungen')} aria-label="Einstellungen">${ic('rad')}</button></div></section><div class="lage">
-    <div class="block"><div class="zwischen"><div><div class="gross kilos">${broKilo(z)} kg</div><div class="leise">${V.bro !== null ? `Vorschau nach ${z} Trainings` : `${n} ${n === 1 ? 'Training' : 'Trainings'} geschafft`}</div></div>${V.bro !== null ? `<button class="kn flach" ${dazu('broEcht')}>Zurück zu jetzt</button>` : ''}</div><p class="ab">${esc(st[2])}</p>${nx && V.bro === null ? `<p class="leise ab">Noch ${nx[0] - n} ${nx[0] - n === 1 ? 'Training' : 'Trainings'} bis „${esc(nx[1])}“.</p>` : ''}
+    return `<section class="buehne figurbuehne"><div class="kopf"><h1 ${riesig(38)}>${esc(st[1])}</h1><button class="rund" ${dazu('einstellungen')} aria-label="Einstellungen">${ic('rad')}</button></div>${live(z)}</section><div class="lage">
+    <div class="block"><div class="zwischen"><div><div class="gross kilos">${broKilo(z)} kg</div><div class="leise">${V.bro !== null ? `Vorschau nach ${z} Trainings` : `${n} ${n === 1 ? 'Training' : 'Trainings'} geschafft`}</div></div><button class="kn flach" ${V.bro === null ? 'hidden' : ''} ${dazu('broEcht')}>Zurück zu jetzt</button></div><p class="ab">${esc(st[2])}</p><p class="leise ab">${V.bro !== null ? 'Schieb den Regler und schau, was noch kommt.' : nx ? `Noch ${nx[0] - n} ${nx[0] - n === 1 ? 'Training' : 'Trainings'} bis „${esc(nx[1])}“.` : 'Mehr geht nicht. Jetzt halten.'}</p>
     <label class="ab" style="display:block"><span class="leise klein">In die Zukunft schauen</span><input type="range" min="0" max="100" value="${z}" id="broRegler"></label></div>
     <div class="block"><h2>Wer trainiert mit dir?</h2><div class="figuren" role="group">${Object.entries(FIGUREN).map(([k, F]) => `<button class="${figur() === F ? 'an' : ''}" aria-pressed="${figur() === F}" ${dazu('figur', k)}><span class="bro">${figurBild(n, F)}</span><b>${F.name}</b></button>`).join('')}</div>${figur().ruf ? `<p class="ab"><b lang="vi">${figur().ruf[0][0]}</b> <span class="leise">${figur().ruf[0][1]}</span></p>` : ''}</div>
     <div class="block"><div class="zwischen"><div><h2>Dein Gewicht</h2><div class="gross z" style="margin-top:8px">${jetzt ? zahl(jetzt.kg, 1) + ' kg' : 'Noch leer'}</div></div><button class="kn haupt" ${dazu('wiegen')}>Eintragen</button></div>${gewichtKurve(t)}
@@ -194,7 +214,7 @@ function deinTag() {
 }
 function abschlussBlatt() {
   const l = tagesPunkte(), ok = l.filter(x => x.an >= 1).length, mo = WEEK_PLAN[wochentag(tag(1))], alle = ok === l.length, z = zuckerSerie();
-  blatt(`<h1>${alle ? 'Perfekter Tag' : ok >= l.length / 2 ? 'Guter Tag' : 'Morgen geht’s weiter'}</h1>${live(trainings(), { art: 'figur', froh: ok >= l.length / 2 ? 1 : 0 })}
+  blatt(`<h1>${alle ? 'Perfekter Tag' : ok >= l.length / 2 ? 'Guter Tag' : 'Morgen geht’s weiter'}</h1>${live(trainings(), 'klein')}
   <div class="liste">${l.map(x => `<div class="eintrag"><span class="haken ${x.an >= 1 ? 'an' : ''}">${ic('haken')}</span><span class="fuell"><b>${x.n}</b><small class="z">${esc(x.text)}</small></span></div>`).join('')}</div>
   ${z > 1 ? `<p class="ab">${z} Tage ohne Zucker am Stück.</p>` : ''}<p class="ab"><b>Morgen:</b> ${esc({ rest: 'Pause', steps: '10.000 Schritte', outdoor: 'Raus gehen' }[mo.type] || mo.shortTitle)}${mo.type === 'strength' ? ', ' + esc(mo.duration) : ''}</p><div class="fuss"><button class="kn haupt breit" ${dazu('gutNacht')}>Gute Nacht</button></div>`);
   if (alle) konfetti();
@@ -230,15 +250,15 @@ function rekorde() {
   return l.length ? `<div class="liste">${l.map(({ ex, b }) => `<div class="eintrag"><span class="fuell"><b>${esc(ex.name)}</b><small>${datum(b.d, { day: 'numeric', month: 'long' })}</small></span><span class="kcal z">${zahl(b.kg, 1)} kg × ${b.reps}</span></div>`).join('')}</div>` : '<p class="leise ab">Hake deinen ersten Satz ab, dann steht hier dein erster Rekord.</p>';
 }
 
-function breite(n) { const s = document.documentElement.style, t = Math.min(1, n / 100); s.setProperty('--breit', Math.round(150 - 74 * t)); s.setProperty('--breit2', Math.round(122 - 36 * t)); }
-function zeichnen(oben) {
-  $('#seite').innerHTML = SEITEN[V.tab](); const bu = $('.buehne'); $('#seite').classList.toggle('kinoseite', !!bu); $('meta[name=theme-color]').content = bu && V.kueche && V.tab === 'kueche' ? tipps()[0].farbe : bu ? getComputedStyle(bu).backgroundColor : '#134A94';
-  $('#nav').innerHTML = [['heute', 'Heute'], ['training', 'Training'], ['kueche', 'Küche'], ['essen', 'Essen'], ['bro', figur().name]].map(([k, n]) => `<button class="${V.tab === k ? 'an' : ''}" ${dazu('tab', k)} ${V.tab === k ? 'aria-current="page"' : ''}>${V.tab === k ? '<i class="pille"></i>' : ''}${bild3({ heute: 'pfeife', training: 'hantel', kueche: 'fryer', essen: 'teller', bro: 'kopf-' + figurName() }[k])}<span>${n}</span></button>`).join(''); breite(V.bro ?? trainings()); passen(); halleAn();
+let breiteAlt; function breite(n) { const t = stufe10(n) / 100; if (t === breiteAlt) return; breiteAlt = t; const s = document.documentElement.style; s.setProperty('--breit', Math.round(150 - 74 * t)); s.setProperty('--breit2', Math.round(122 - 36 * t)); }
+function zeichnen(oben, flick) {
+  if (flick) fuellen($('#seite'), SEITEN[V.tab]()); else $('#seite').innerHTML = SEITEN[V.tab](); const bu = $('.buehne'); $('#seite').classList.toggle('kinoseite', !!bu); $('meta[name=theme-color]').content = bu && V.kueche && V.tab === 'kueche' ? tipps()[0].farbe : bu ? getComputedStyle(bu).backgroundColor : '#134A94';
+  fuellen($('#nav'), [['heute', 'Heute'], ['training', 'Training'], ['kueche', 'Küche'], ['essen', 'Essen'], ['bro', figur().name]].map(([k, n]) => `<button class="${V.tab === k ? 'an' : ''}" ${dazu('tab', k)} ${V.tab === k ? 'aria-current="page"' : ''}>${V.tab === k ? '<i class="pille"></i>' : ''}${bild3({ heute: 'pfeife', training: 'hantel', kueche: 'fryer', essen: 'teller', bro: 'kopf-' + figurName() }[k])}<span>${n}</span></button>`).join('')); breite(trainings()); passen(); if (V.tab === 'bro') stufenLaden();
   if (oben) scrollTo(0, 0);
 }
 /* Reihen behalten beim Neuzeichnen ihre Wischposition */
-function neu() { const y = scrollY, r = [...document.querySelectorAll('#seite .reihe,#seite .chips,#seite .kino')].map(e => e.scrollLeft); zeichnen(); document.querySelectorAll('#seite .reihe,#seite .chips,#seite .kino').forEach((e, i) => { e.scrollLeft = r[i] || 0; }); scrollTo(0, y); }
-function wechsel(f) { if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(f); else f(); }
+function neu() { const y = scrollY, r = [...document.querySelectorAll('#seite .reihe,#seite .chips,#seite .kino')].map(e => e.scrollLeft); zeichnen(false, true); document.querySelectorAll('#seite .reihe,#seite .chips,#seite .kino').forEach((e, i) => { if (e.scrollLeft !== (r[i] || 0)) e.scrollLeft = r[i] || 0; }); if (scrollY !== y) scrollTo(0, y); }
+function wechsel(f) { f(); }
 
 /* ---------- Blätter ---------- */
 let rz = null; /* offenes Rezept */
@@ -392,10 +412,10 @@ const exFinden = id => WEEK_PLAN.flatMap(p => p.exercises || []).find(e => e.id 
 function gefeiert(di) {
   if (!trainingPruefen(di)) return false; const n = trainings(), st = stufen().find(x => x[0] === n), nx = stufen().find(x => x[0] > n), w = S.workouts[tag()], mo = tag(-wochentag()), wo = Object.keys(S.workouts).filter(d => d >= mo).length, f = fortschritt(di);
   setTimeout(() => {
-    blatt(`<h1>${st ? esc(st[1]) : 'Alles abgehakt'}</h1>${figur().ruf ? `<p><b lang="vi">${figur().ruf[1][0]}</b> <span class="leise">${figur().ruf[1][1]}</span></p>` : ''}${live(n - 1, { art: 'figur' })}<div class="gross z waage"><span id="waage">${broKilo(n - 1)}</span> kg</div><p class="leise" style="text-align:center">So leicht war ${figur().ruf ? figur().name : 'dein Bro'} noch nie</p>
+    blatt(`<h1>${st ? esc(st[1]) : 'Alles abgehakt'}</h1>${figur().ruf ? `<p><b lang="vi">${figur().ruf[1][0]}</b> <span class="leise">${figur().ruf[1][1]}</span></p>` : ''}<div class="verwandlung">${live(n - 1, 'klein vor')}${live(n, 'klein nach')}<img class="jubel" src="img/figur/${figurName()}-${stufe10(n)}-jubel.webp" alt=""></div><div class="gross z waage"><span id="waage">${broKilo(n - 1)}</span> kg</div><p class="leise" style="text-align:center">So leicht war ${figur().ruf ? figur().name : 'dein Bro'} noch nie</p>
     <div class="vier z ab2" style="grid-template-columns:repeat(3,1fr)"><div><div class="gross">${f.n}</div><small>${f.n === 1 ? 'Einheit' : 'Sätze'}</small></div><div><div class="gross">${w.vol ? zahl(w.vol) + ' kg' : n}</div><small>${w.vol ? 'bewegt' : 'Trainings gesamt'}</small></div><div><div class="gross">${wo}</div><small>${wo === 1 ? 'Training' : 'Trainings'} diese Woche</small></div></div>
     ${nx ? `<p class="ab">Noch ${nx[0] - n} bis „${esc(nx[1])}“.</p>` : ''}<div class="fuss"><button class="kn haupt breit" ${dazu('zu')}>Weiter</button></div>`);
-    setTimeout(() => { if (!$('#waage')) return; if (halle) { halle.jubel(); halle.schrumpfen(n - 1, Math.min(100, n + 16), 420); setTimeout(() => halle.schrumpfen(Math.min(100, n + 16), n, 700), 620); } ton('fertig'); zaehlen($('#waage'), broKilo(n - 1), broKilo(n), 500); konfetti(); klick(); }, 750);
+    setTimeout(() => { if (!$('#waage')) return; $('.verwandlung')?.classList.add('da'); ton('fertig'); zaehlen($('#waage'), broKilo(n - 1), broKilo(n), 500); konfetti(); klick(); }, 750);
   }, 300); return true;
 }
 function verlaufSchreiben(di, ex) { const o = saetze(di, ex).filter(s => s.ok).map(({ ok, ...s }) => s), k = exKey(ex); S.verlauf[k] = S.verlauf[k] || {}; if (o.length) S.verlauf[k][tag()] = o; else delete S.verlauf[k][tag()]; }
@@ -403,6 +423,9 @@ const A = {
   zu: blattZu, tab(x) { wechsel(() => { V.tab = x; if (x === 'essen') V.essenTag = tag(); if (x === 'training') V.tag = wochentag(); V.bro = null; blattZu(); zeichnen(true); }); },
   tag(x) { V.tag = +x; zeichnen(); }, los() { A.tab('training'); }, zuUebung(x) { V.tab = 'training'; V.tag = wochentag(); zeichnen(true); $('#ex-' + x)?.scrollIntoView({ block: 'center' }); }, zuListe() { V.kueche = 'liste'; A.tab('kueche'); },
   satz(x) { const [id, i] = x.split('|'), ex = exFinden(id), s = saetze(V.tag, ex)[+i]; s.ok = !s.ok; klick(); if (s.ok) ton('satz'); verlaufSchreiben(V.tag, ex); const pr = s.ok && !ex.mode && rekord(ex, s); sichern(); if (gefeiert(V.tag)) uhren = uhren.filter(u => u.id !== 'pause'); else if (s.ok && S.pause) uhrStart('pause', pr ? 'Neuer Rekord! Pause' : 'Pause', ex.restSec || 60); if (pr) meldung(`Neuer Rekord: ${zahl(s.kg, 1)} kg × ${s.reps}`); uhrenZeigen(); neu(); },
+  stell(x) { const [id, i, k, r] = x.split('|'), ex = exFinden(id), w = saetze(V.tag, ex)[+i]?.[k]; if (w === undefined) return; const q = schritt(ex, k), n = Math.round(Math.max(k === 'kg' ? 0 : 1, (+r > 0 ? Math.floor(w / q + .001) + 1 : Math.ceil(w / q - .001) - 1) * q) * 100) / 100; if (n === w) return; klick(); satzWert(id, +i, k, n); },
+  wert(x) { const [id, i, k] = x.split('|'), ex = exFinden(id), w = saetze(V.tag, ex)[+i][k], n = { kg: 'Gewicht', reps: 'Wiederholungen', sek: 'Sekunden' }[k]; blatt(`<h2>${n}</h2><p class="leise">${esc(exName(ex))}, Satz ${+i + 1}</p><form data-form="wert" data-k="${x}" class="ab"><input name="t" inputmode="decimal" value="${zahl(w, 2)}" aria-label="${n}"><button class="kn haupt breit ab">Übernehmen</button></form>`); $('#inhalt input').select(); },
+  tippen(x, e) { if (e.closest('#start')) return startWeg(); sprechen(e); },
   satzPlus(id) { const s = saetze(V.tag, exFinden(id)); s.push({ ...s[s.length - 1], ok: false }); trainingPruefen(V.tag); sichern(); neu(); }, satzMinus(id) { const ex = exFinden(id), s = saetze(V.tag, ex); s.pop(); verlaufSchreiben(V.tag, ex); sichern(); gefeiert(V.tag); neu(); },
   halten(id) { const ex = exFinden(id), s = saetze(V.tag, ex), i = s.findIndex(x => !x.ok), di = V.tag; if (i < 0) return; uhrStart('halten', exName(ex), s[i].sek, () => { const s2 = saetze(di, ex); if (s2[i] && !s2[i].ok && V.tag === di) A.satz(id + '|' + i); }); },
   cardio(x) { const [k, di] = x.split('|'); if (S.cardio[k]) delete S.cardio[k]; else S.cardio[k] = true; klick(); if (S.cardio[k]) ton('satz'); sichern(); gefeiert(+di); neu(); },
@@ -448,7 +471,7 @@ const A = {
   mahlEssen(x) { const m = S.mahlzeiten.find(q => q.id === x); mehrereEintragen(essTag(), sz.slot, m.l); fertigEssen(m.name); }, mahlWeg(x) { S.mahlzeiten = S.mahlzeiten.filter(q => q.id !== x); sichern(); treffer(); },
   mahlMerken(sl) { const l = slotEintraege(V.essenTag, sl); blatt(`<h2>Mahlzeit merken</h2><p class="leise ab">${esc(l.map(x => x.name).join(', '))}</p><form data-form="mahl" data-k="${sl}" class="ab"><input name="t" required value="Mein ${sl === 'Snacks' ? 'Snack' : sl === 'Mittag' ? 'Mittagessen' : sl === 'Abend' ? 'Abendessen' : sl}" aria-label="Name der Mahlzeit"><button class="kn haupt breit ab">Mahlzeit speichern</button></form>`); $('#inhalt input').select(); },
   wasser(x) { const [d, n] = x.split('|'); S.wasser[d] = Math.max(0, (S.wasser[d] || 0) + +n); klick(); sichern(); neu(); }, schritte(d) { blatt(`<h2>Schritte</h2><form data-form="schritte" data-k="${d}" class="ab"><input name="t" inputmode="numeric" value="${S.schritte[d] || ''}" placeholder="8500" aria-label="Schritte"><button class="kn haupt breit ab">Schritte speichern</button></form>`); $('#inhalt input').focus(); },
-  kueche(x) { V.kueche = x; zeichnen(true); }, rezept(x, el) { const p = S.plan.find(p => p.r === x); rz = { r: REZEPTE.find(r => r.id === x), n: p ? p.n : 3 }; const bi = el && el.querySelector('img'), auf = () => { if (bi) bi.style.viewTransitionName = ''; rezeptBlatt(); const h = $('.held img'); if (bi && h) { h.style.viewTransitionName = 'bild'; $('.huelle').classList.add('ruhig'); setTimeout(() => { h.style.viewTransitionName = ''; }, 600); } }; if (bi && document.startViewTransition) { bi.style.viewTransitionName = 'bild'; wechsel(auf); } else auf(); }, port(x) { rz.n = Math.max(1, Math.min(4, rz.n + +x)); rezeptBlatt(true); },
+  kueche(x) { V.kueche = x; zeichnen(true); }, rezept(x) { const p = S.plan.find(p => p.r === x); rz = { r: REZEPTE.find(r => r.id === x), n: p ? p.n : 3 }; rezeptBlatt(); }, port(x) { rz.n = Math.max(1, Math.min(4, rz.n + +x)); rezeptBlatt(true); },
   schnellZettel(x) { const p = S.plan.find(p => p.r === x && p.st === 'liste'); if (p) return meldung('Steht schon auf dem Zettel'); S.plan.push({ id: uid(), r: x, n: 3, st: 'liste' }); klick(); sichern(); neu(); meldung('3 Portionen stehen auf dem Zettel'); },
   aufZettel() { const p = S.plan.find(p => p.r === rz.r.id && p.st === 'liste'); if (p) p.n = rz.n; else S.plan.push({ id: uid(), r: rz.r.id, n: rz.n, st: 'liste' }); sichern(); blattZu(); V.tab = 'kueche'; V.kueche = 'liste'; zeichnen(true); meldung('Zutaten stehen auf dem Zettel'); },
   koerbeStart() { const { k1, k2 } = rz.r, l = Math.max(k1.m, k2.m) + (rz.n > 3 ? 4 : 0); uhrStart('korb', 'Beide Körbe', l * 60); uhrStart('schuetteln', 'Schütteln', Math.round(l * 30)); meldung('Läuft. Zur Halbzeit sage ich dir Bescheid.'); },
@@ -468,7 +491,7 @@ const A = {
   kopieren() { const d = V.essenTag; S.tagebuch[d] = (S.tagebuch[tag(-1, d)] || []).map(x => ({ ...x, id: uid() })); sichern(); neu(); }, eigen() { eigenBlatt($('#q')?.value || $('#mq')?.value || ''); },
   mensa() { mensaListe(); }, mensaGericht(x) { const g = MENSA_GERICHTE.find(g => g.id === x); tellerBlatt(g.name, g, []); }, mensaPlan(x) { const [d, i] = x.split('|'), g = MENSA.tage[d][+i], n = mensaSchaetzung(g.n); tellerBlatt(g.n, n || { name: g.n, kcal: 550, p: 22, c: 62, f: 23, unsicher: true }, n && n.extra ? beilagenVon(g).map(b => b.name) : []); },
   beilage(x) { me.b.has(x) ? me.b.delete(x) : me.b.add(x); klick(); tellerNeu(true); }, groesse(x) { me.groesse = +x; tellerNeu(true); }, tellerOk() { eintragen(V.tab === 'essen' ? V.essenTag : tag(), sz?.slot && sz.slot !== 'Snacks' ? sz.slot : 'Mittag', { name: 'Mensa: ' + me.name + (me.b.size ? ' mit ' + [...me.b].join(', ') : ''), ...tellerWert() }); fertigEssen('Teller'); },
-  figur(k) { S.figur = k; V.bro = null; klick(); sichern(); neu(); halle?.winken(); }, broEcht() { V.bro = null; neu(); },
+  figur(k) { S.figur = k; V.bro = null; klick(); sichern(); neu(); gesicht('lach', 1200); }, broEcht() { V.bro = null; neu(); },
   wiegen() { const l = S.gewichte[S.gewichte.length - 1]; blatt(`<h2>Gewicht heute</h2><form data-form="gewicht" class="ab"><div class="feld"><input name="t" inputmode="decimal" value="${l ? zahl(l.kg, 1) : ''}" placeholder="90,5" aria-label="Gewicht in Kilo"><em>kg</em></div><button class="kn haupt breit ab">Gewicht speichern</button></form>`); $('#inhalt input').select(); },
   einstellungen() {
     const z = S.ziel, url = location.origin + location.pathname + '?steps=8500&weight=90.5';
@@ -494,6 +517,7 @@ const FORMULARE = {
     blatt(`<h2>Dein Vorschlag</h2><div class="ab">${vier(z)}</div><p class="ab">Du verbrauchst geschätzt <b>${zahl(z.umsatz)} kcal</b> am Tag. ${z.sperre ? 'Abnehmen schlage ich dir hier nicht vor, deshalb steht das Ziel auf Gewicht halten. Sprich dafür mit deinem Arzt.' : { ab: 'Zum Abnehmen liegt dein Ziel etwa 15 % darunter. Das ist ein ruhiges Tempo, bei dem du noch gut trainieren kannst.', halten: 'Damit hältst du dein Gewicht.', auf: 'Für den Muskelaufbau liegt dein Ziel etwas darüber.' }[pf.ziel]}</p>
     <p class="leise klein ab">Gerechnet mit der Formel von Mifflin und St Jeor. Das ist eine Schätzung und keine ärztliche Beratung. Nach zwei Wochen mit Essen und Gewicht zeigt dir die App unter ${figur().name} deinen echten Verbrauch.</p><div style="display:grid;gap:10px" class="ab2"><button class="kn haupt breit" ${dazu('zieleNehmen')}>Ziele übernehmen</button><button class="kn breit" ${dazu('pfWahl', 'ziel|' + pf.ziel)}>Angaben ändern</button></div>`);
   },
+  wert(d, x) { const [id, i, k] = x.split('|'), n = num(d.t), ex = exFinden(id), m = Math.max(ex.defaultKg || 0, ...Object.values(S.verlauf[exKey(ex)] || {}).flat().map(q => q.kg || 0)); if (k !== 'kg' && n < 1) return meldung('Mindestens 1'); if (k === 'kg' && n > 400) return meldung('Das sind mehr als 400 kg. Komma vergessen?'); if (k === 'kg' && n > m * 2 && n > 20 && d.ok !== String(n)) { meldung(`${zahl(n, 1)} kg? Dein Höchstes sind ${zahl(m, 1)} kg. Nochmal tippen zum Bestätigen.`); const f = $('[data-form=wert]'); let h = f.querySelector('[name=ok]'); if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = 'ok'; f.append(h); } h.value = String(n); return; } blattZu(); satzWert(id, +i, k, k === 'kg' ? n : Math.round(n)); },
   eigen(d) { const t = d.t.trim(); if (!t) return; S.eigene.push({ id: uid(), name: t, ok: false }); sichern(); neu(); $('[data-form=eigen] input')?.focus(); },
   notiz(d, k) { S.notizen[k] = d.t.trim(); sichern(); blattZu(); neu(); }, schritte(d, k) { S.schritte[k] = Math.round(num(d.t.replace(/\./g, ''))); sichern(); blattZu(); neu(); },
   gewicht(d) { const k = num(d.t); if (k < 35 || k > 300) return meldung('Das Gewicht sieht nicht richtig aus'); gewichtSetzen(k); blattZu(); neu(); meldung('Gewicht gespeichert'); },
@@ -502,25 +526,28 @@ const FORMULARE = {
   artikel(d) { const code = d.code, x = { id: code ? 'b:' + code : 'e:' + uid(), name: d.name.trim(), kcal: num(d.kcal), p: num(d.p), c: num(d.c), f: num(d.f), g: num(d.g) || 100, portion: '1 Portion' }; if (!x.name) return; if (code) artikelDa(x, code); else { S.artikel[x.id] = { ...x, n: 0, zuletzt: tag() }; sichern(); portionBlatt(x); } }
 };
 document.addEventListener('click', () => aktualisieren(), true); /* vor jeder Aktion: richtiger Tag, neuester Stand */
-document.addEventListener('click', e => { if (e.target.id === 'blatt') return blattZu(); const b = e.target.closest('[data-a]'); if (b) A[b.dataset.a](b.dataset.x, b); });
+document.addEventListener('click', e => { if (e.target.id === 'blatt') return blattZu(); const b = e.target.closest('[data-a]'); if (!b) return; if (b.dataset.a === 'stell' && gehalten) { gehalten = false; return; } A[b.dataset.a](b.dataset.x, b); });
 document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); FORMULARE[f.dataset.form](Object.fromEntries(new FormData(f)), f.dataset.k); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#start').hidden) startWeg(); else blattZu(); } });
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'q') { sz.q = t.value; sz.online = null; treffer(); } else if (t.id === 'mq') mensaTreffer(); else if (t.id === 'pg') { po.g = num(t.value); portionNeu(); }
-  else if (t.id === 'broRegler') { V.bro = +t.value; halle?.stelle(V.bro); $('.kilos').textContent = broKilo(V.bro) + ' kg'; breite(V.bro); }
-  else if (t.dataset.satz) { const [id, i, k] = t.dataset.satz.split('|'), ex = exFinden(id), s = saetze(V.tag, ex), alt = s[+i][k], n = num(t.value); s[+i][k] = n; if (!s[+i].ok) for (let j = +i + 1; j < s.length; j++) if (!s[j].ok && s[j][k] === alt) { s[j][k] = n; const f = $(`[data-satz="${id}|${j}|${k}"]`); if (f) f.value = zahl(n, 2); } verlaufSchreiben(V.tag, ex); trainingPruefen(V.tag); sichern(); }
+  else if (t.id === 'broRegler') { V.bro = +t.value; if (!reglerBild) reglerBild = requestAnimationFrame(() => { reglerBild = 0; neu(); }); }
+  else if (t.dataset.satz) { const [id, i, k] = t.dataset.satz.split('|'), ex = exFinden(id), s = saetze(V.tag, ex), alt = s[+i][k], n = num(t.value); s[+i][k] = n; if (!s[+i].ok) for (let j = +i + 1; j < s.length; j++) if (!s[j].ok && s[j][k] === alt) { s[j][k] = n; const f = $(`[data-satz="${id}|${j}|${k}"]`); if (f) f.value = zahl(n, 2); } verlaufSchreiben(V.tag, ex); trainingPruefen(V.tag); sichern(); neu(); }
 });
 document.addEventListener('focusin', e => { if (e.target.dataset?.satz || e.target.id === 'pg') setTimeout(() => e.target.select(), 0); });
 document.addEventListener('change', e => {
-  if (e.target.id === 'broRegler') neu();
   if (e.target.id === 'datei' && e.target.files[0]) { const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (!p.ziel || !p.tagebuch) throw 0; S = { ...leer(), ...p }; sichern(); blattZu(); zeichnen(true); meldung('Backup geladen'); } catch (x) { meldung('Das ist kein FORM.-Backup'); } }; r.readAsText(e.target.files[0]); }
 });
 
 /* ---------- Start ---------- */
-function startWeg() { const e = $('#start'); e.classList.add('weg'); ton('satz'); S.zitatTag = tag(); sichern(); setTimeout(() => { e.hidden = true; e.innerHTML = ''; halleAn(); creatinFragen(); }, 480); }
-function startZeigen() { if (S.zitatTag === tag()) return creatinFragen(); if (!$('#blatt').hidden) blattZu(); const e = $('#start'), z = zitat(); e.classList.remove('weg'); e.classList.toggle('lang', z.length > 58); e.innerHTML = `${live(trainings(), { art: 'start' })}<div><b>${datum(tag())}</b><blockquote>${esc(z)}</blockquote></div><button class="kn haupt breit">Los geht’s</button>`; e.hidden = false; breite(trainings()); halleAn(); e.onclick = startWeg; }
+function startWeg() { const e = $('#start'); e.classList.add('weg'); ton('satz'); S.zitatTag = tag(); sichern(); setTimeout(() => { e.hidden = true; e.innerHTML = ''; creatinFragen(); }, 480); }
+function startZeigen() { if (S.zitatTag === tag()) return creatinFragen(); if (!$('#blatt').hidden) blattZu(); const e = $('#start'), z = zitat(); e.classList.remove('weg'); e.classList.toggle('lang', z.length > 58); e.innerHTML = `<div><b>${datum(tag())}</b><blockquote>${esc(z)}</blockquote></div>${live(trainings())}<button class="kn haupt breit">Los geht’s</button>`; e.hidden = false; breite(trainings()); e.onclick = startWeg; }
 function ausAdresse() { const p = new URLSearchParams(location.search), w = num(p.get('weight') || 0), s = Math.round(num(p.get('steps') || 0)); if (w > 35 && w < 300) gewichtSetzen(Math.round(w * 10) / 10); if (s && s < 150000) S.schritte[tag()] = s; if (p.has('weight') || p.has('steps')) { sichern(); history.replaceState({}, '', location.pathname); meldung('Werte aus Apple Health übernommen'); } }
+/* Plus und Minus: einmal tippen ist ein Schritt, gedrückt halten läuft langsam weiter */
+let halteUhr, gehalten = false, reglerBild = 0;
+document.addEventListener('pointerdown', e => { const b = e.target.closest('[data-a=stell]'); gehalten = false; clearInterval(halteUhr); clearTimeout(halteUhr); if (!b) return; halteUhr = setTimeout(() => { gehalten = true; halteUhr = setInterval(() => A.stell(b.dataset.x), 220); }, 480); });
+['pointerup', 'pointercancel', 'pointerleave', 'scroll'].forEach(n => document.addEventListener(n, () => { clearTimeout(halteUhr); clearInterval(halteUhr); }, true));
 let heuteWar = tag();
 function aktualisieren() {
   if (document.hidden) return; const anders = abgleichen(), t = tag();
