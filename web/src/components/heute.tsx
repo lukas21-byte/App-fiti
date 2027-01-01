@@ -13,18 +13,19 @@ import type { Stand } from '@/lib/typen';
 import { geheZu, oeffne, useUI } from '@/lib/ui';
 import { Figur, Kilo } from './figur';
 import { Button } from './ui/button';
-import { Bild3D, Ring } from './ui/teile';
+import { Ding, type DingName } from './ui/ding';
+import { Ring } from './ui/teile';
 
-export interface Ziel { k: string; n: string; kurz: string; bild: string; an: number; text: string; tun: () => void }
+export interface Ziel { k: string; n: string; kurz: string; bild: DingName; an: number; text: string; tun: () => void }
 /* Was heute zählt. Antippen erledigt es direkt, wo das geht. */
 export function tagesziele(s: Stand, heute: string): Ziel[] {
   const di = wochentag(heute), p = PLAN[di], f = fortschritt(s, di, heute), plaetze = new Set((s.tagebuch[heute] ?? []).map(x => x.slot)).size, w = s.wasser[heute] ?? 0, l: Ziel[] = [];
-  if (istGym(di)) l.push({ k: 'training', n: 'Training', kurz: f.ok && !s.workouts[heute] ? `${f.ok} von ${f.n}` : 'Training', bild: 'icons/hantel', an: s.workouts[heute] ? 1 : f.n ? f.ok / f.n * .99 : 0, text: s.workouts[heute] ? 'Alles geschafft' : `${f.ok} von ${f.n}`, tun: () => geheZu('training', { plantag: null }) });
-  else if (p.type !== 'rest') { const q = s.schritte[heute] ?? 0; l.push({ k: 'schritte', n: 'Schritte', kurz: q ? zahl(q) : 'Schritte', bild: 'icons/schuh', an: Math.min(1, q / s.ziel.schritte), text: `${zahl(q)} von ${zahl(s.ziel.schritte)}`, tun: () => oeffne({ art: 'schritte' }) }); }
-  l.push({ k: 'essen', n: 'Essen', kurz: plaetze ? `${zahl(summe(s, heute).kcal)} kcal` : 'Essen', bild: 'icons/apfel', an: Math.min(1, plaetze / 2), text: plaetze ? `${zahl(summe(s, heute).kcal)} kcal` : 'Noch nichts', tun: () => oeffne({ art: 'suche', slot: slotJetzt() }) },
-    { k: 'wasser', n: 'Wasser', kurz: w ? `${zahl(w / 1000, 2)} l` : 'Wasser', bild: 'icons/flasche', an: Math.min(1, w / s.ziel.wasser), text: `${zahl(w / 1000, 2)} l`, tun: () => wasser(heute, 250) },
-    { k: 'zucker', n: 'Zucker', kurz: s.zucker[heute] === 'frei' ? 'Zuckerfrei' : 'Zucker', bild: 'icons/zucker', an: s.zucker[heute] === 'frei' ? 1 : 0, text: s.zucker[heute] === 'frei' ? 'Ohne' : s.zucker[heute] === 'doch' ? 'Mit' : 'Offen', tun: () => (s.zucker[heute] ? oeffne({ art: 'zucker' }) : zucker(heute, 'frei')) });
-  if (s.creatinAn) l.push({ k: 'creatin', n: 'Creatin', kurz: 'Creatin', bild: 'icons/scoop', an: s.creatin[heute] ? 1 : 0, text: s.creatin[heute] ? 'Genommen' : 'Offen', tun: creatin });
+  if (istGym(di)) l.push({ k: 'training', n: 'Training', kurz: f.ok && !s.workouts[heute] ? `${f.ok} von ${f.n}` : 'Training', bild: 'hantel', an: s.workouts[heute] ? 1 : f.n ? f.ok / f.n * .99 : 0, text: s.workouts[heute] ? 'Alles geschafft' : `${f.ok} von ${f.n}`, tun: () => geheZu('training', { plantag: null }) });
+  else if (p.type !== 'rest') { const q = s.schritte[heute] ?? 0; l.push({ k: 'schritte', n: 'Schritte', kurz: q ? zahl(q) : 'Schritte', bild: 'schuh', an: Math.min(1, q / s.ziel.schritte), text: `${zahl(q)} von ${zahl(s.ziel.schritte)}`, tun: () => oeffne({ art: 'schritte' }) }); }
+  l.push({ k: 'essen', n: 'Essen', kurz: plaetze ? `${zahl(summe(s, heute).kcal)} kcal` : 'Essen', bild: 'apfel', an: Math.min(1, plaetze / 2), text: plaetze ? `${zahl(summe(s, heute).kcal)} kcal` : 'Noch nichts', tun: () => oeffne({ art: 'suche', slot: slotJetzt() }) },
+    { k: 'wasser', n: 'Wasser', kurz: w ? `${zahl(w / 1000, 2)} l` : 'Wasser', bild: 'flasche', an: Math.min(1, w / s.ziel.wasser), text: `${zahl(w / 1000, 2)} l`, tun: () => wasser(heute, 250) },
+    { k: 'zucker', n: 'Zucker', kurz: s.zucker[heute] === 'frei' ? 'Zuckerfrei' : 'Zucker', bild: 'zucker', an: s.zucker[heute] === 'frei' ? 1 : 0, text: s.zucker[heute] === 'frei' ? 'Ohne' : s.zucker[heute] === 'doch' ? 'Mit' : 'Offen', tun: () => (s.zucker[heute] ? oeffne({ art: 'zucker' }) : zucker(heute, 'frei')) });
+  if (s.creatinAn) l.push({ k: 'creatin', n: 'Creatin', kurz: 'Creatin', bild: 'scoop', an: s.creatin[heute] ? 1 : 0, text: s.creatin[heute] ? 'Genommen' : 'Offen', tun: creatin });
   return l;
 }
 /* Lebensbalken: ein Feld pro Training bis zum nächsten Level */
@@ -52,14 +53,14 @@ export function Heute() {
       <button type="button" onClick={() => geheZu('bro')} className="mt-0.5 block text-left"><h1 className="sr-only">Heute</h1><Kilo n={n} figur={s.figur} className="text-[min(52px,13.4vw)] leading-none" />
         <span className="mt-2 mb-2 flex items-baseline justify-between gap-3"><span className="font-halle text-[18px]">{l.titel}</span><span className="text-[14px] font-semibold opacity-75">{l.nach ? `Level ${l.i + 1}` : 'Höchstes Level'}</span></span><LevelBalken n={n} /></button>
       <div className="relative mt-3 flex min-h-0 flex-1 flex-col items-center justify-end">
-        <Bild3D n={`dinge/${l.ding}`} className={cn('absolute right-0 w-[24%] max-w-28', haengt ? 'top-0' : 'bottom-1')} />
+        <Ding n={l.ding} className={cn('absolute right-0 w-[24%] max-w-28', haengt ? 'top-0' : 'bottom-1')} />
         <div className="z-10 mb-1 shrink-0"><Blase schmal={haengt} text={sagt ?? h.text} tun={!sagt && (h.auf || h.tab) ? () => (h.auf ? oeffne(h.auf) : geheZu(h.tab!, { plantag: null })) : undefined} /></div>
-        <div className="buehne -mb-3 min-h-0 w-full flex-1"><Figur n={n} figur={s.figur} tipp={antippen} /></div>
+        <div className="buehne -mb-3 min-h-0 w-full flex-1"><Figur n={n} figur={s.figur} froh={fertig} tipp={antippen} /></div>
       </div>
     </div>
     <div className="shrink-0 px-5 pt-4 pb-[calc(var(--leiste)+14px)]">
       <ul className="-mx-2 grid gap-1" style={{ gridTemplateColumns: `repeat(${ziele.length}, minmax(0, 1fr))` }}>{ziele.map(z => <li key={z.k}><button type="button" onClick={z.tun} aria-label={`${z.n}: ${z.text}`} className="druck grid w-full justify-items-center gap-1.5">
-        <Ring an={z.an} mass={56} dicke={4.5} farbe={z.an >= 1 ? 'var(--gruen)' : undefined}><Bild3D n={z.bild} className={cn('relative size-9', z.an >= 1 && 'plopp')} />{z.an >= 1 && <span className="plopp absolute -right-0.5 -bottom-0.5 grid size-[21px] place-items-center rounded-full bg-gruen text-grund ring-3 ring-grund"><Check className="size-3.5" strokeWidth={4.5} /></span>}</Ring>
+        <Ring an={z.an} mass={56} dicke={4.5} farbe={z.an >= 1 ? 'var(--gruen)' : undefined}><Ding n={z.bild} className={cn('relative size-9', z.an >= 1 && 'plopp')} />{z.an >= 1 && <span className="plopp absolute -right-0.5 -bottom-0.5 grid size-[21px] place-items-center rounded-full bg-gruen text-grund ring-3 ring-grund"><Check className="size-3.5" strokeWidth={4.5} /></span>}</Ring>
         <span className="text-[13px] font-semibold text-leise">{z.kurz}</span></button></li>)}</ul>
       <Button art={fertig ? 'zweit' : 'haupt'} mass="gross" className="mt-4" onClick={tun}><Ikon className="size-6" strokeWidth={2.6} fill={Ikon === Play ? 'currentColor' : 'none'} /><span className="text-left leading-tight">{knopf}<span className="block font-sans text-[13.5px] font-semibold opacity-70">{unter}</span></span></Button>
     </div>

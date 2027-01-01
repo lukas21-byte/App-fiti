@@ -37,7 +37,7 @@ export function UebungBlatt({ id, di }: { id: string; di: number }) {
 }
 export function VerlaufBlatt() {
   const { s } = useForm(), w = Object.entries(s.workouts).sort((a, b) => (a[0] < b[0] ? 1 : -1)), rek = PLAN.flatMap(p => p.exercises ?? []).filter(e => !e.mode).map(ex => ({ ex, r: rekordVorher(s, ex, '9999') })).filter(x => x.r);
-  if (!w.length && !rek.length) return <Leer bild="icons/hantel" titel="Noch kein Training">Hakst du alle Sätze eines Tages ab, steht das Training hier.</Leer>;
+  if (!w.length && !rek.length) return <Leer bild="hantel" titel="Noch kein Training">Hakst du alle Sätze eines Tages ab, steht das Training hier.</Leer>;
   return <><p className="text-leise">{mehrzahl(s.alteTrainings + w.length, 'Training', 'Trainings')} insgesamt</p><ul className="zeilen mt-1">{w.slice(0, 40).map(([d, x]) => <li key={d} className="flex items-center justify-between py-3"><span><b className="block leading-tight">{PLAN[x.di]?.shortTitle}</b><span className="text-[14px] text-leise">{datum(d)}</span></span>{x.vol ? <span className="tab font-halle text-[17px]">{zahl(x.vol)} kg</span> : null}</li>)}</ul>
     {rek.length > 0 && <><h3 className="mt-6">Bestleistungen</h3><ul className="zeilen mt-1">{rek.map(({ ex, r }) => <li key={ex.id} className="flex items-center justify-between gap-4 py-3"><span className="font-semibold">{ex.name.replace(/\s*\(Maschine\)/, '')}</span><span className="tab shrink-0 font-halle text-[17px]">{zahl(r!.kg, 1)} kg × {r!.reps}</span></li>)}</ul></>}</>;
 }

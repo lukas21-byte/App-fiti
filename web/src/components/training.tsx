@@ -4,11 +4,12 @@ import { cardioHaken } from '@/lib/aktionen';
 import { datum, montag, tag, wochentag } from '@/lib/datum';
 import { cn, mehrzahl, pfad, zahl } from '@/lib/format';
 import { useForm } from '@/lib/speicher';
-import { bewegungVon, cardioKey, exName, fortschritt, istGym, kennt, offen, PLAN, saetzeVon, titelVon, uebungenVon, wochenSerie } from '@/lib/training';
+import { bewegungVon, cardioKey, exName, fortschritt, istGym, kennt, offen, PLAN, saetzeVon, titelVon, trainings, uebungenVon, wochenSerie } from '@/lib/training';
 import type { Stand, Uebung } from '@/lib/typen';
 import { oeffne, useUI } from '@/lib/ui';
+import { Figur } from './figur';
 import { Button } from './ui/button';
-import { Balken, Bild3D, Haken, Leer } from './ui/teile';
+import { Balken, Haken, Leer } from './ui/teile';
 
 /* Ring um das Datum: grün, wenn an diesem Plantag trainiert wurde */
 function Woche({ di, setze }: { di: number; setze: (i: number) => void }) {
@@ -34,11 +35,11 @@ export function Training() {
     <section className="mt-7"><div className="flex items-end justify-between gap-3"><div><h2 className="text-[26px]">{titelVon(p)}</h2><p className="mt-1 text-[15px] text-leise">{l.length > 1 ? `${mehrzahl(l.length, 'Übung', 'Übungen')}, ${p.duration.replace('Min', 'Minuten')}` : p.type === 'steps' ? 'Kein Training, nur laufen' : p.type === 'rest' ? 'Der Muskel wächst in der Pause' : p.duration.replace(/Min\.?$/, 'Minuten')}</p></div>{f.n > 1 && p.type === 'strength' && <span className="zahl tab text-[22px]">{f.ok}<span className="text-leise">/{f.n}</span></span>}</div>
       {p.type === 'strength' && <Balken w={f.ok} z={f.n} className="mt-3" farbe="bg-gruen" name="Geschaffte Sätze" />}
       {l.length > 0 && <div className="zeilen mt-2">{l.map(ex => <Zeile key={ex.id} ex={ex} di={di} />)}</div>}
-      {p.type === 'steps' && <Leer bild="icons/schuh" titel={`${zahl(s.schritte[heute] ?? 0)} Schritte`} aktion={<Button onClick={() => oeffne({ art: 'schritte' })}>Schritte eintragen</Button>}>Ziel heute sind {zahl(s.ziel.schritte)}. Die Zahl findest du in Apple Health.</Leer>}
-      {p.type === 'rest' && <Leer bild="icons/fryer" titel="Heute kein Training" aktion={<Button onClick={() => useUI.setState({ tab: 'kueche', kueche: 'rezepte' })}>Rezepte ansehen</Button>}>Guter Tag, um Boxen für die nächsten Tage vorzukochen.</Leer>}
+      {p.type === 'steps' && <Leer bild="schuh" titel={`${zahl(s.schritte[heute] ?? 0)} Schritte`} aktion={<Button onClick={() => oeffne({ art: 'schritte' })}>Schritte eintragen</Button>}>Ziel heute sind {zahl(s.ziel.schritte)}. Die Zahl findest du in Apple Health.</Leer>}
+      {p.type === 'rest' && <Leer bild="fryer" titel="Heute kein Training" aktion={<Button onClick={() => useUI.setState({ tab: 'kueche', kueche: 'rezepte' })}>Rezepte ansehen</Button>}>Guter Tag, um Boxen für die nächsten Tage vorzukochen.</Leer>}
       {serie > 1 && <p className="mt-5 text-[15px] text-leise">Du trainierst seit {serie} Wochen mindestens dreimal. Weiter so.</p>}
     </section>
     {l.length > 0 && !fertig && naechste && <div className="fixed inset-x-0 bottom-[var(--leiste)] z-20 mx-auto max-w-[560px] bg-linear-to-t from-grund from-70% to-transparent px-5 pt-6 pb-3">{p.type === 'outdoor' ? <Button art="haupt" mass="gross" onClick={() => cardioHaken(di, 'tag')}><Check />War ich draußen</Button> : <Button art="haupt" mass="gross" onClick={() => useUI.setState({ spieler: { di, ex: naechste.id } })}><Play className="size-6" fill="currentColor" />{f.ok ? 'Weitermachen' : di === wochentag(heute) ? 'Training starten' : 'Heute stattdessen machen'}</Button>}</div>}
-    {fertig && <div className="mt-6 flex items-center gap-4 rounded-[22px] bg-gruen-hell p-4"><Bild3D n={`figur/${s.figur}-${Math.floor(Math.min(100, s.alteTrainings + Object.keys(s.workouts).length) / 10) * 10}-jubel`} className="-my-2 h-24 w-auto" /><div><h3>Alles geschafft</h3><p className="mt-1 text-[15px]">{s.workouts[heute].vol ? `${zahl(s.workouts[heute].vol)} kg bewegt. ` : ''}Jetzt essen und schlafen.</p></div></div>}
+    {fertig && <div className="mt-6 flex items-center gap-4 rounded-[22px] bg-gruen-hell p-4"><Figur n={trainings(s)} figur={s.figur} jubel still className="-my-1 h-24 shrink-0" /><div><h3>Alles geschafft</h3><p className="mt-1 text-[15px]">{s.workouts[heute].vol ? `${zahl(s.workouts[heute].vol)} kg bewegt. ` : ''}Jetzt essen und schlafen.</p></div></div>}
   </div>;
 }

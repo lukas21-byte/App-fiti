@@ -6,13 +6,13 @@
 :root {
   --grund: #ffffff; --flaeche: #f1f4f9; --linie: #e1e7f0; --text: #0b1a33; --leise: #55647e;
   --akzent: #ffc72e; --akzent-kante: #dc9f00; --auf-akzent: #0b1a33; --blau: #2a6bd0; --gruen: #16885a; --gruen-hell: #dcf3e6; --gruen-kante: #bfe3cf; --rot: #c93a2b;
-  --ton: 255; --wand-hell: .885; --wand-satt: .062; --teller: #ffffff; --teller-rand: #e6ecf5;
+  --ton: 255; --wand-hell: .885; --wand-satt: .062; --teller: #ffffff; --teller-rand: #e6ecf5; --ding: #2b4770; --ding-tief: #1b2f4b;
   --oben: env(safe-area-inset-top, 0px); --unten: env(safe-area-inset-bottom, 0px); --leiste: calc(62px + max(var(--unten), 8px));
 }
 .dunkel {
   --grund: #0a1424; --flaeche: #15233b; --linie: #24364f; --text: #ffffff; --leise: #a6b6cf;
   --blau: #78abf7; --gruen: #4bd192; --gruen-hell: #123a2f; --gruen-kante: #1d5443; --rot: #ff9384;
-  --wand-hell: .38; --wand-satt: .085; --teller: #1b2c48; --teller-rand: #2b4064;
+  --wand-hell: .38; --wand-satt: .085; --teller: #1b2c48; --teller-rand: #2b4064; --ding: #7f9ac8; --ding-tief: #55719f;
 }
 /* Jeder Raum mischt seine Wandfarbe aus dem eigenen Farbton. Helligkeit und Sättigung bleiben gleich, so passt die Schrift immer. */
 :root, [style*='--ton'] { --wand: oklch(var(--wand-hell) var(--wand-satt) var(--ton)); }
@@ -34,8 +34,8 @@
   img { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
 }
 @layer components {
-  /* Die Figur misst sich an ihrer Fläche. Feste Höhe, damit jedes Handy Körper, Bauch und Gesicht gleich übereinanderlegt. */
-  .buehne { container-type: size; display: flex; align-items: flex-end; justify-content: center; } .buehne > * { flex: none; height: min(100cqh, 118cqw, 500px); }
+  /* Die Figur misst sich an ihrer Fläche. Feste Höhe, damit alle Ebenen auf jedem Handy genau übereinanderliegen. */
+  .buehne { container-type: size; display: flex; align-items: flex-end; justify-content: center; } .buehne > * { flex: none; height: min(100cqh, 100cqw, 430px); }
   /* Tasten haben eine Unterkante und gehen beim Drücken spürbar nach unten */
   .taste { box-shadow: inset 0 -4px 0 var(--kante); padding-bottom: 4px; transition: transform .07s, box-shadow .07s; } .taste:active { transform: translateY(3px); box-shadow: inset 0 -1px 0 var(--kante); }
   .druck { transition: transform .18s var(--ease-feder); } .druck:active { transform: scale(.94); }
@@ -47,11 +47,11 @@
    Ohne Aussparung ist das Band 0 px hoch. Im dunklen Design reichen farbige Wände bis ganz nach oben, nur scrollende Seiten brauchen es. */
 .statusband { --band: #0b1a33; --rund: min(22px, var(--oben)); position: fixed; inset: 0 0 auto; z-index: 70; height: var(--oben); background: var(--band); pointer-events: none; } .statusband::after { content: ''; position: absolute; inset: 100% 0 auto; height: var(--rund); border-radius: var(--rund) var(--rund) 0 0; box-shadow: 0 0 0 var(--rund) var(--band); clip-path: inset(0); }
 .dunkel .statusband { --band: var(--grund); z-index: 30; } .dunkel .statusband[data-tab=heute] { display: none; }
-/* Die Figur: bewegt werden nur transform und opacity, das läuft auch auf alten Handys flüssig */
-.fig-bauch { transform-origin: 50% 30%; animation: atmen 3.8s ease-in-out infinite; } @keyframes atmen { 50% { transform: scale(1.02, 1.028); } }
-.fig-gesicht { background-size: 300% 100%; opacity: 0; } .fig-gesicht[data-art=zu] { opacity: 1; background-position: 0 0; } .fig-gesicht[data-art=hoch] { opacity: 1; background-position: 50% 0; } .fig-gesicht[data-art=lach] { opacity: 1; background-position: 100% 0; }
+/* Die Figur: bewegt werden nur ganze Ebenen mit transform, das läuft auch auf alten Handys flüssig */
+.fig-bauch { transform-origin: 50% 42%; } .lebt .fig-bauch { animation: atmen 3.8s ease-in-out infinite; } @keyframes atmen { 50% { transform: scale(1.018, 1.022); } }
 .huepf { animation: huepf .62s ease-out; transform-origin: 50% 94%; } @keyframes huepf { 20% { transform: scale(1.05, .94); } 45% { transform: scale(.97, 1.04) translateY(-3%); } 70% { transform: scale(1.02, .985); } }
-.huepf .fig-bauch { animation: wabbel .8s ease-out; } @keyframes wabbel { 20% { transform: scale(1.09, .95) translateY(3%); } 40% { transform: scale(.97, 1.07) translateY(-2%); } 60% { transform: scale(1.05, .98); } 80% { transform: scale(.99, 1.02); } }
+.huepf .fig-bauch { animation: wabbel .8s ease-out; } @keyframes wabbel { 20% { transform: scale(1.07, .95) translateY(2%); } 40% { transform: scale(.96, 1.05) translateY(-1%); } 60% { transform: scale(1.04, .98); } 80% { transform: scale(.99, 1.015); } }
+.huepf .fig-kopf { animation: nick .5s ease-out; } @keyframes nick { 30% { transform: translateY(2%); } 60% { transform: translateY(-1%); } }
 .sprung { animation: sprung .6s cubic-bezier(.3, 0, .5, 1) 3; } @keyframes sprung { 45% { transform: translateY(-9%); } }
 /* Alle Übergänge sind reines CSS mit transform und opacity. Sie laufen auf dem Grafikchip weiter, auch wenn die App gerade rechnet. */
 .auf-zu[data-state=open] { animation: hoch .38s cubic-bezier(.22, 1, .36, 1); } .auf-zu[data-state=closed] { animation: runter .24s cubic-bezier(.4, 0, 1, 1) forwards; } @keyframes hoch { from { transform: translateY(100%); } } @keyframes runter { from { transform: translateY(var(--zug, 0)); } to { transform: translateY(100%); } }
