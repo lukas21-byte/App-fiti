@@ -12,9 +12,11 @@ Training, Essen, Airfryer-Meal-Prep und Einkaufszettel in einer App. Läuft im B
 - `js/produkte.js`: Zutaten, Eigenmarken je Markt, Lebensmittel
 - `js/mensa-gerichte.js`: Mensa-Gerichte mit geschätzten Kalorien
 - `js/bewegungen.js`: 3D-Übungen (Haltung, Geräte, Muskeln), `js/anleitung.js`: Erklärungen dazu, `scripts/figur-bauen.mjs`: baut den Körper
+- `js/halle.js`: Turnhalle mit der lebendigen Figur, `scripts/held-bauen.mjs`: baut sie (`data/held.bin`)
+- `scripts/bilder-rendern.py` und `scripts/render3d.js`: rendern Rezeptbilder, Icons und App-Symbol in 3D. Nach neuen Rezepten einmal laufen lassen.
 - `js/plan.js`: Trainingsplan, `js/zitate.js`: 365 Zitate
 - `scripts/mensa.py`: holt den Speiseplan Campus Rotenbühl, läuft über GitHub Actions (montags und mittwochs)
 
 Persönliche Daten liegen nur im Browser, nicht im Repository.
 
-Quellen: [Open Food Facts](https://world.openfoodfacts.org) (ODbL), [Studierendenwerk Saarland](https://www.stw-saarland.de), Schriften Figtree und Big Shoulders (OFL), 3D mit [three.js](https://threejs.org) (MIT), Barcode-Leser [ZXing](https://github.com/zxing-js/library).
+Quellen: [Open Food Facts](https://world.openfoodfacts.org) (ODbL), [Studierendenwerk Saarland](https://www.stw-saarland.de), Schriften Figtree und Anybody (OFL), 3D mit [three.js](https://threejs.org) (MIT), Barcode-Leser [ZXing](https://github.com/zxing-js/library).
