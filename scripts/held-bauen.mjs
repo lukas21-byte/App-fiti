@@ -1,4 +1,4 @@
-/* Baut die Hauptfigur: node scripts/held-bauen.mjs → data/held.bin
+/* Baut die Hauptfigur: node scripts/held-bauen.mjs → scripts/held.bin (nur zum Rendern, die App lädt fertige Bilder)
    Ein Körper, zwei Formen: schlank und Feldsack. Jeder Punkt kennt beide Positionen, die App mischt dazwischen. Dazu drei Frisuren. */
 import fs from 'node:fs';
 export const KN = ['becken', 'brust', 'kopf', 'armR', 'unterR', 'armL', 'unterL', 'beinR', 'schienR', 'beinL', 'schienL'];
@@ -67,4 +67,4 @@ const frisur = {
 };
 const H = Object.values(frisur).map(S => { const m = netz(S, [-.34, .84, -.34], [46, 56, 46], .0148); return { ...m, N: m.V.map(p => grad(S, p)) }; });
 rein(new Uint32Array([n, I.length, ...H.flatMap(m => [m.V.length, m.I.length])])); rein(q16(V)); rein(q16(V1)); rein(q8(N0)); rein(q8(N1)); rein(si); rein(sw); rein(new Uint16Array(I)); H.forEach(m => { rein(q16(m.V)); rein(q8(m.N)); rein(new Uint16Array(m.I)); }); rein(si2); rein(sw2);
-fs.writeFileSync(new URL('../data/held.bin', import.meta.url), Buffer.concat(teile)); console.log(n, I.length / 3, H.map(m => m.V.length));
+fs.writeFileSync(new URL('./held.bin', import.meta.url), Buffer.concat(teile)); console.log(n, I.length / 3, H.map(m => m.V.length));
