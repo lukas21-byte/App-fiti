@@ -46,7 +46,7 @@ svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-widt
 .buehne { position: relative; margin: 0 var(--rand); border-radius: 26px; background: var(--tomate); color: var(--dunkel); padding: 22px 20px 20px; overflow: hidden; min-height: 318px; display: flex; flex-direction: column; justify-content: space-between; }
 .buehne h1 { font-size: 56px; position: relative; max-width: 6.2em; } .buehne p { position: relative; font-weight: 600; max-width: 9.5em; margin-top: 8px; }
 .buehne .bro { position: absolute; right: -52px; bottom: -14px; width: 262px; } .buehne .kn { position: relative; background: var(--dunkel); color: var(--text); box-shadow: none; align-self: flex-start; }
-.buehne.fertig { background: var(--minze); } .buehne.ruhe { background: var(--himmel); }
+.buehne.gelb { background: var(--butter); } .buehne.fertig { background: var(--minze); } .buehne.ruhe { background: var(--himmel); }
 .bro svg { display: block; width: 100%; overflow: visible; } .bro-bauch, .bro-kopf, .bro-arm { transform-box: fill-box; transform-origin: 50% 20%; }
 .wackel .bro-bauch { animation: wabbel .7s ease-out; } .wackel .bro-kopf { animation: nick .5s ease-out; }
 @keyframes wabbel { 15% { transform: scale(1.07, .94) } 35% { transform: scale(.95, 1.05) } 55% { transform: scale(1.04, .97) } 75% { transform: scale(.98, 1.02) } }
@@ -91,6 +91,10 @@ svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-widt
 
 @media (max-width: 359px) { .woche, .satz { gap: 5px; } .woche button { min-width: 0; } .feld input { padding-right: 30px; padding-left: 4px; } .vorschau { width: 76px; height: 76px; } .uebung h3 { font-size: 20px; } }
 h1, h2, h3 { overflow-wrap: anywhere; hyphens: auto; }
+
+/* Figurenwahl */
+.figuren { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; } .figuren button { background: var(--platte); border-radius: 16px; padding: 8px 4px 12px; text-align: center; border: 3px solid transparent; transition: transform .3s var(--druck); } .figuren button:active { transform: scale(.94); } .figuren .an { border-color: var(--butter); }
+[lang=vi] { font-family: system-ui, -apple-system, sans-serif; font-size: 20px; }
 
 /* Dein Tag */
 .tagreihe { display: grid; gap: 4px; margin-top: 16px; } .tagreihe button { display: grid; justify-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--leise); transition: transform .3s var(--druck); } .tagreihe button:active { transform: scale(.88); }

@@ -45,23 +45,33 @@ function korbBild(r) {
 }
 
 /* n = abgeschlossene Trainings. 0 = Feldsack, 100 = Maschine */
+/* Figuren zur Auswahl. ruf = Zuruf auf Vietnamesisch mit Übersetzung. */
+const FIGUREN = {
+  bro: { name: 'Bro', dein: 'Dein Bro', kilo: [205, 83], haut: '#F0BE94', dunkel: '#DB9F72', hemd: '#FFC83D', falte: '#D99F16', hose: '#17474C', haar: '#3B2418', band: '#FF6B4A', schuh: '#FF6B4A' },
+  minh: { name: 'Minh', dein: 'Minh', kilo: [205, 74], haut: '#E9B88A', dunkel: '#CF9868', hemd: '#D8232A', falte: '#A3141B', hose: '#1B2F4B', haar: '#17110F', band: '#FFD52E', schuh: '#F4FAF6', stern: true, ruf: [['Cố lên!', 'Gib alles!'], ['Giỏi lắm!', 'Sehr gut!']] },
+  linh: { name: 'Linh', dein: 'Linh', w: true, kilo: [165, 58], haut: '#EDC097', dunkel: '#D3A074', hemd: '#D8232A', falte: '#A3141B', hose: '#1B2F4B', haar: '#17110F', band: '#FFD52E', schuh: '#F4FAF6', stern: true, ruf: [['Cố lên!', 'Gib alles!'], ['Giỏi lắm!', 'Sehr gut!']] }
+};
+const figur = () => FIGUREN[S.figur] || FIGUREN.bro;
 let broNr = 0;
-function broKilo(n) { return Math.round(205 - 122 * Math.min(1, n / 100)); }
-function broBild(n, froh) {
+function broKilo(n, F = figur()) { return Math.round(F.kilo[0] - (F.kilo[0] - F.kilo[1]) * Math.min(1, n / 100)); }
+function sternPfad(x, y, g) { return 'M' + [...Array(10)].map((_, i) => { const w = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? g * .4 : g; return `${(+x + Math.cos(w) * q).toFixed(1)} ${(+y + Math.sin(w) * q).toFixed(1)}`; }).join('L') + 'Z'; }
+function broBild(n, froh, F = figur()) {
   const t = Math.min(1, Math.max(0, n / 100)), l = (a, b) => +(a + (b - a) * t).toFixed(1), c = 170, id = 'bro' + (++broNr);
-  const haut = '#F0BE94', dunkel = '#DB9F72', hemd = '#FFC83D', s = l(74, 66), b = l(134, 41), by = l(212, 190), un = l(284, 246), arm = l(47, 31);
+  const { haut, dunkel, hemd, falte } = F, s = F.w ? l(66, 50) : l(74, 66), b = F.w ? l(126, 34) : l(134, 41), by = l(212, 190), un = l(284, 246), arm = F.w ? l(43, 23) : l(47, 31);
   const koerper = `M${c - s} 118C${c - s - l(30, 12)} 126 ${c - b} ${l(150, 148)} ${c - b} ${by}C${c - b} ${un - 8} ${c - b * .5} ${un} ${c} ${un}C${c + b * .5} ${un} ${c + b} ${un - 8} ${c + b} ${by}C${c + b} ${l(150, 148)} ${c + s + l(30, 12)} 126 ${c + s} 118Q${c} ${l(96, 104)} ${c - s} 118Z`;
-  const bein = l(62, 34), bx = l(44, 22), saum = l(222, 262), ell = l(150, 84);
-  return `<svg viewBox="0 0 340 340" role="img" aria-label="Dein Bro nach ${n} Trainings, ${broKilo(n)} Kilo">
+  const bein = l(62, 34), bx = l(44, 22), saum = l(222, 262), ell = F.w ? l(141, 68) : l(150, 84), kx = F.w ? +l(51, 34) : +l(54, 35);
+  return `<svg viewBox="0 0 340 340" role="img" aria-label="${F.dein} nach ${n} Trainings, ${broKilo(n, F)} Kilo">
   <defs><clipPath id="${id}"><rect width="340" height="${saum}"/></clipPath></defs>
   <ellipse cx="${c}" cy="326" rx="${l(120, 66)}" ry="9" fill="#000" opacity=".28"/>
-  <g stroke-linecap="round" fill="none"><path d="M${c - bx} 262V318M${c + bx} 262V318" stroke-linecap="butt" stroke="${haut}" stroke-width="${bein}"/><path d="M${c - bx} 246V280M${c + bx} 246V280" stroke="#17474C" stroke-width="${+bein + 10}"/><path d="M${c - bx - bein / 2 + 4} 317H${c - bx + bein / 2 - 8}M${c + bx - bein / 2 + 8} 317H${c + bx + bein / 2 - 4}" stroke="#FF6B4A" stroke-width="${l(22, 18)}"/></g>
+  <g stroke-linecap="round" fill="none"><path d="M${c - bx} 262V318M${c + bx} 262V318" stroke-linecap="butt" stroke="${haut}" stroke-width="${bein}"/><path d="M${c - bx} 246V280M${c + bx} 246V280" stroke="${F.hose}" stroke-width="${+bein + 10}"/><path d="M${c - bx - bein / 2 + 4} 317H${c - bx + bein / 2 - 8}M${c + bx - bein / 2 + 8} 317H${c + bx + bein / 2 - 4}" stroke="${F.schuh}" stroke-width="${l(22, 18)}"/></g>
+  ${F.w ? `<path class="bro-kopf" d="M${c - kx - 3} 58Q${c} -4 ${c + kx + 3} 58L${c + kx + 15} ${l(168, 158)}Q${c + kx - 2} ${l(184, 172)} ${c + kx - 18} 158H${c - kx + 18}Q${c - kx + 2} ${l(184, 172)} ${c - kx - 15} ${l(168, 158)}Z" fill="${F.haar}"/>` : ''}
   <g class="bro-arm" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M${c - s + 4} 134Q${c - ell} ${l(160, 150)} ${c - ell + l(4, 0)} ${l(212, 204)}M${c + s - 4} 134Q${c + ell} ${l(160, 150)} ${c + ell - l(4, 0)} ${l(212, 204)}" stroke="${dunkel}" stroke-width="${arm}"/><path d="M${c - s + 4} 132L${c - s - l(38, 10)} ${l(150, 152)}M${c + s - 4} 132L${c + s + l(38, 10)} ${l(150, 152)}" stroke="${hemd}" stroke-width="${+arm + 6}"/></g>
   ${n >= 20 ? `<g transform="translate(${c + ell - l(4, 0)} ${l(222, 214)})"><rect x="-26" y="-4" width="52" height="8" rx="4" fill="#B9C7C8"/><rect x="-34" y="-15" width="13" height="30" rx="4" fill="#FF6B4A"/><rect x="21" y="-15" width="13" height="30" rx="4" fill="#FF6B4A"/></g>` : ''}
   <g class="bro-bauch"><path d="${koerper}" fill="${haut}"/><path d="${koerper}" fill="${hemd}" clip-path="url(#${id})"/>
-  ${t < .55 ? `<path d="M${c - b * .8} ${saum}Q${c} ${saum + 16} ${c + b * .8} ${saum}" stroke="#D99F16" stroke-width="5" fill="none"/><ellipse cx="${c}" cy="${l(254, 250)}" rx="6" ry="${l(8, 3)}" fill="${dunkel}"/><path d="M${c - 52} 163Q${c - 28} 180 ${c - 6} 164M${c + 52} 163Q${c + 28} 180 ${c + 6} 164" stroke="#D99F16" stroke-width="${l(5, 3)}" fill="none" stroke-linecap="round"/>` : `<path d="M${c - 40} 152Q${c - 20} 164 ${c - 2} 153M${c + 40} 152Q${c + 20} 164 ${c + 2} 153M${c} 158V222M${c - 18} 178H${c + 18}M${c - 17} 198H${c + 17}" stroke="#D99F16" stroke-width="4" fill="none" stroke-linecap="round" opacity="${((t - .5) * 2).toFixed(2)}"/>`}</g>
+  ${t < .55 ? `<path d="M${c - b * .8} ${saum}Q${c} ${saum + 16} ${c + b * .8} ${saum}" stroke="${falte}" stroke-width="5" fill="none"/><ellipse cx="${c}" cy="${l(254, 250)}" rx="6" ry="${l(8, 3)}" fill="${dunkel}"/><path d="M${c - 52} 163Q${c - 28} 180 ${c - 6} 164M${c + 52} 163Q${c + 28} 180 ${c + 6} 164" stroke="${falte}" stroke-width="${l(5, 3)}" fill="none" stroke-linecap="round"/>` : `<path d="M${c - 40} 152Q${c - 20} 164 ${c - 2} 153M${c + 40} 152Q${c + 20} 164 ${c + 2} 153M${c} 158V222M${c - 18} 178H${c + 18}M${c - 17} 198H${c + 17}" stroke="${falte}" stroke-width="4" fill="none" stroke-linecap="round" opacity="${((t - .5) * 2).toFixed(2)}"/>`}${F.stern ? `<path d="${sternPfad(c, l(203, 139), l(20, 11))}" fill="#FFD52E"/>` : ''}</g>
   <g class="bro-kopf">${t < .7 ? `<ellipse cx="${c}" cy="${l(106, 92)}" rx="${l(56, 26)}" ry="${l(23, 12)}" fill="${dunkel}"/>` : `<rect x="${c - 17}" y="88" width="34" height="28" rx="10" fill="${dunkel}"/>`}
-  <ellipse cx="${c}" cy="68" rx="${l(54, 35)}" ry="${l(44, 40)}" fill="${haut}"/><path d="M${c - +l(51, 33)} 54Q${c - 30} 16 ${c} 18T${c + +l(51, 33)} 54Q${c} 36 ${c - +l(51, 33)} 54Z" fill="#3B2418"/><path d="M${c - +l(52, 34)} 56Q${c} 40 ${c + +l(52, 34)} 56" stroke="#FF6B4A" stroke-width="10" fill="none"/>
+  <ellipse cx="${c}" cy="68" rx="${kx}" ry="${l(44, 40)}" fill="${haut}"/><path d="M${c - +l(51, 33)} 54Q${c - 30} 16 ${c} 18T${c + +l(51, 33)} 54Q${c} 36 ${c - +l(51, 33)} 54Z" fill="${F.haar}"/><path d="M${c - +l(52, 34)} 56Q${c} 40 ${c + +l(52, 34)} 56" stroke="${F.band}" stroke-width="10" fill="none"/>
+  ${F.w ? `<path d="M${c - kx + 2} 50C${c - kx - 14} 84 ${c - kx - 4} 112 ${c - kx - 12} ${l(158, 148)}Q${c - kx + 10} ${l(150, 140)} ${c - kx + +l(8, 4)} 106Q${c - kx + +l(2, -1)} 78 ${c - kx + +l(17, 11)} 54ZM${c + kx - 2} 50C${c + kx + 14} 84 ${c + kx + 4} 112 ${c + kx + 12} ${l(158, 148)}Q${c + kx - 10} ${l(150, 140)} ${c + kx - +l(8, 4)} 106Q${c + kx - +l(2, -1)} 78 ${c + kx - +l(17, 11)} 54Z" fill="${F.haar}"/><path d="M${c - 23} 69q2-6 8-5.500M${c + 23} 69q-2-6-8-5.500" stroke="#22150E" stroke-width="2.4" stroke-linecap="round" fill="none"/>` : ''}
   <circle cx="${c - 17}" cy="70" r="4.4" fill="#22150E"/><circle cx="${c + 17}" cy="70" r="4.4" fill="#22150E"/><ellipse cx="${c - 32 * +l(1, .7)}" cy="82" rx="8" ry="5" fill="#EE8465" opacity="${l(.75, .25)}"/><ellipse cx="${c + 32 * +l(1, .7)}" cy="82" rx="8" ry="5" fill="#EE8465" opacity="${l(.75, .25)}"/>
   <path d="${froh ? `M${c - 17} 84Q${c} 110 ${c + 17} 84Z` : t < .15 ? `M${c - 11} 92Q${c} 87 ${c + 11} 92` : `M${c - 13} 87Q${c} ${l(93, 102)} ${c + 13} 87`}" stroke="#22150E" stroke-width="4" fill="${froh ? '#FFF' : 'none'}" stroke-linecap="round"/>
   ${t < .3 && !froh ? `<path d="M${c + 60} 40q-9 13 0 17 9-4 0-17Z" fill="#8ED8E8"/><path d="M${c - 66} 62q-7 10 0 13 7-3 0-13Z" fill="#8ED8E8"/>` : ''}</g></svg>`;
@@ -78,4 +88,6 @@ const BRO_STUFEN = [
   [85, 'Fast fertig', 'Montag ist sein Lieblingstag.'],
   [100, 'Die Maschine', 'Hundert Trainings. Kein einziges geschenkt.']
 ];
-function broStufe(n) { return BRO_STUFEN.filter(s => n >= s[0]).pop(); }
+const STUFEN_LINH = { 0: ['Ganz am Anfang', 'Sie schwitzt schon beim Schuhebinden. Hol sie da raus.'], 15: ['Stammgast', 'Am Tresen grüßen sie sie mit Namen.'], 25: ['Hantel in der Hand', 'Und sie lässt sie nicht mehr fallen.'], 55: ['Kanten in Sicht', 'Jemand hat nach ihrem Plan gefragt.'], 85: ['Fast fertig', 'Montag ist ihr Lieblingstag.'] };
+const stufen = () => figur().w ? BRO_STUFEN.map(s => STUFEN_LINH[s[0]] ? [s[0], ...STUFEN_LINH[s[0]]] : s) : BRO_STUFEN;
+function broStufe(n) { return stufen().filter(s => n >= s[0]).pop(); }

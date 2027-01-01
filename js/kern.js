@@ -13,7 +13,7 @@ const zitat = () => QUOTES_365[(jahrestag() - 1) % QUOTES_365.length];
 function leer() {
   return { ziel: { kcal: 2100, p: 150, c: 200, f: 65, wasser: 3000, schritte: 10000, kg: 73 }, gewichte: [], wasser: {}, schritte: {},
     saetze: {}, cardio: {}, verlauf: {}, workouts: {}, alteTrainings: 0, notizen: {}, tausch: {}, tagebuch: {}, artikel: {}, boxen: [], plan: [], wagen: {}, eigene: [],
-    zucker: {}, abschluss: {}, creatin: {}, creatinAn: true, creatinTag: '', profil: null, startKg: {}, warm: {}, mahlzeiten: [], buch: [], vorrat: {}, produkte: {}, preise: {}, markt: 'rewe', bio: false, zitatTag: '', pause: true, health: '' };
+    zucker: {}, figur: 'bro', abschluss: {}, creatin: {}, creatinAn: true, creatinTag: '', profil: null, startKg: {}, warm: {}, mahlzeiten: [], buch: [], vorrat: {}, produkte: {}, preise: {}, markt: 'rewe', bio: false, zitatTag: '', pause: true, health: '' };
 }
 function laden() {
   const d = leer(); let roh = null, alt = null;

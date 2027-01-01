@@ -1,4 +1,4 @@
-const CACHE = 'form-v11';
+const CACHE = 'form-v12';
 const CORE = [
   "./",
   "index.html",
