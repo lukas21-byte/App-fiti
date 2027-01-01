@@ -13,7 +13,7 @@ const zitat = () => QUOTES_365[(jahrestag() - 1) % QUOTES_365.length];
 function leer() {
   return { ziel: { kcal: 2100, p: 150, c: 200, f: 65, wasser: 3000, schritte: 10000, kg: 73 }, gewichte: [], wasser: {}, schritte: {},
     saetze: {}, cardio: {}, verlauf: {}, workouts: {}, alteTrainings: 0, notizen: {}, tausch: {}, tagebuch: {}, artikel: {}, boxen: [], plan: [], wagen: {}, eigene: [],
-    zucker: {}, creatin: {}, creatinAn: true, creatinTag: '', profil: null, startKg: {}, warm: {}, mahlzeiten: [], buch: [], vorrat: {}, produkte: {}, preise: {}, markt: 'rewe', bio: false, zitatTag: '', pause: true, health: '' };
+    zucker: {}, figur: 'bro', abschluss: {}, creatin: {}, creatinAn: true, creatinTag: '', profil: null, startKg: {}, warm: {}, mahlzeiten: [], buch: [], vorrat: {}, produkte: {}, preise: {}, markt: 'rewe', bio: false, zitatTag: '', pause: true, health: '' };
 }
 function laden() {
   const d = leer(); let roh = null, alt = null;
@@ -118,6 +118,16 @@ function suessHeute(d = tag()) { return [...new Set((S.tagebuch[d] || []).filter
 const slotEintraege = (d, sl) => (S.tagebuch[d] || []).filter(x => x.slot === sl);
 function letzteMahlzeit(d, sl) { for (let i = 1; i <= 7; i++) { const t = tag(-i, d), l = slotEintraege(t, sl); if (l.length) return { t, l, kcal: l.reduce((a, x) => a + x.kcal, 0) }; } return null; }
 function mehrereEintragen(d, sl, l) { S.tagebuch[d] = (S.tagebuch[d] || []).concat(l.map(x => ({ ...x, id: uid(), slot: sl }))); }
+
+/* ---------- Dein Tag: was heute zählt ---------- */
+function tagesPunkte(d = tag()) {
+  const di = wochentag(d), p = WEEK_PLAN[di], f = d === tag() ? fortschritt(di) : { ok: 0, n: 1 }, sl = new Set((S.tagebuch[d] || []).map(x => x.slot)).size, w = S.wasser[d] || 0, l = [];
+  if (istGym(di)) l.push({ k: 'training', n: 'Training', an: S.workouts[d] ? 1 : f.n ? f.ok / f.n * .99 : 0, text: S.workouts[d] ? 'Alles abgehakt' : `${f.ok} von ${f.n}` });
+  else if (p.type !== 'rest') { const s = S.schritte[d] || 0; l.push({ k: 'schritte', n: 'Schritte', an: Math.min(1, s / S.ziel.schritte), text: `${zahl(s)} von ${zahl(S.ziel.schritte)}` }); }
+  l.push({ k: 'essen', n: 'Essen', an: Math.min(1, sl / 2), text: sl ? `${zahl(summe(d).kcal)} kcal eingetragen` : 'Nichts eingetragen' }, { k: 'wasser', n: 'Wasser', an: Math.min(1, w / S.ziel.wasser), text: `${zahl(w / 1000, 2)} von ${zahl(S.ziel.wasser / 1000, 2)} l` }, { k: 'zucker', n: 'Zucker', an: S.zucker[d] === 'frei' ? 1 : 0, text: S.zucker[d] === 'frei' ? 'Ohne Zucker' : S.zucker[d] === 'doch' ? 'Es gab welchen' : 'Nicht eingetragen' });
+  if (S.creatinAn) l.push({ k: 'creatin', n: 'Creatin', an: S.creatin[d] ? 1 : 0, text: S.creatin[d] ? 'Genommen' : 'Noch offen' });
+  return l;
+}
 
 /* ---------- Persönliche Ziele: Grundumsatz nach Mifflin-St Jeor mal Alltag ---------- */
 function zieleRechnen(p) {
